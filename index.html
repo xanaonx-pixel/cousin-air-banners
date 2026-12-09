@@ -40,6 +40,7 @@ body{background:#000;padding-bottom:48px}
 #startmenu .window-body{margin:0;display:flex}#startmenu .side{width:26px;background:linear-gradient(#000080,#1084d0);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:bold;padding:8px 4px;font-size:15px}
 #startmenu ul{list-style:none;margin:0;padding:3px;flex:1}#startmenu li button,#startmenu li a{display:block;width:100%;text-align:left;border:0;box-shadow:none;background:none;padding:6px 8px;color:#000;text-decoration:none;font-size:12px;min-height:0}
 #startmenu li button:hover,#startmenu li a:hover{background:#000080;color:#fff}
+@media(max-width:900px){#mascot{left:8px;right:8px;top:8px;bottom:auto!important}#mascot svg{width:44px}}
 #mascot{position:fixed;right:14px;bottom:52px;z-index:8;display:none;gap:8px;align-items:flex-end;max-width:min(330px,80vw)}#mascot.on{display:flex}
 #mascot .bubble{background:#ffffe1;border:1px solid #000;padding:8px 26px 8px 10px;font-size:12px;position:relative;border-radius:8px}#mascot .bubble button{position:absolute;right:2px;top:2px;min-width:0;width:20px;height:20px;padding:0}
 #mascot svg{width:70px;flex:none;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
@@ -101,7 +102,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 .f input[type=text],.f input[type=number],.f select,.f textarea{width:100%;font-size:13px}
 .f textarea{min-height:84px;resize:vertical;font-family:inherit}
 .r{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.r>.f{flex:1 1 110px}
-.msg{font-size:11px;min-height:14px}.msg.err{color:#a00}.msg.ok{color:#060}
+.msg{font-size:12px;min-height:16px;font-weight:bold}.msg.err{color:#a00}.msg.ok{color:#060}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .thumbs button{padding:2px;min-width:0;height:auto;display:grid;gap:2px;font-size:11px}
 .thumbs button canvas{width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;display:block}
@@ -480,18 +481,21 @@ function thumbs(){
   t.imageSmoothingEnabled=false;t.drawImage(background(450,150,k),0,0,150,50)});
 }
 function slotsUI(){
- $('slots').innerHTML=S.slots.map((sl,i)=>`<div class="slot" data-i="${i}"><div class="f"><label>NFT ${i+1}</label><select data-k="coll"><option value="rcc">Retardio Cousins Classic</option><option value="milady">Milady</option><option value="remilio">Remilio</option><option value="other">Other / upload only</option></select></div><div class="f"><label>Number</label><input type="number" data-k="num" min="0" inputmode="numeric" placeholder="1189"></div><button type="button" data-a="find">Find</button><button type="button" data-a="del" aria-label="Remove NFT ${i+1}" ${S.slots.length<2?'disabled':''}>✕</button><input type="file" accept="image/*" data-a="file" aria-label="Upload picture for NFT ${i+1}"></div>`).join('');
- [...$('slots').children].forEach((row,i)=>{row.querySelector('[data-k=coll]').value=S.slots[i].coll;const n=row.querySelector('[data-k=num]');n.value=S.slots[i].num;n.max=COLLS[S.slots[i].coll].max;row.querySelector('[data-a=find]').disabled=S.slots[i].coll==='other'});
+ $('slots').innerHTML=S.slots.map((sl,i)=>`<div class="slot" data-i="${i}"><div class="f"><label>NFT ${i+1}</label><select data-k="coll"><option value="rcc">Retardio Cousins Classic</option><option value="milady">Milady</option><option value="remilio">Remilio</option><option value="other">Other / upload only</option></select></div><div class="f"><label>Number</label><input type="text" data-k="num" inputmode="numeric" autocomplete="off" placeholder="1189"></div><button type="button" data-a="find">Find</button><button type="button" data-a="del" aria-label="Remove NFT ${i+1}" ${S.slots.length<2?'disabled':''}>✕</button><input type="file" accept="image/*" data-a="file" aria-label="Upload picture for NFT ${i+1}"></div>`).join('');
+ [...$('slots').children].forEach((row,i)=>{row.querySelector('[data-k=coll]').value=S.slots[i].coll;const n=row.querySelector('[data-k=num]');n.value=S.slots[i].num;row.querySelector('[data-a=find]').disabled=S.slots[i].coll==='other'});
  $('addslot').disabled=S.slots.length>=4;
 }
 function setImg(i,src){const im=new Image();im.onload=()=>{im._id=++IMGID;IMGS[i]=im;IMG=IMGS.find(Boolean)||null;thumbs();render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
+const toDigits=v=>String(v||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[^0-9]/g,'');
 async function find(i){
+ S.slots[i].num=toDigits(S.slots[i].num);const inp=document.querySelectorAll('#slots [data-k=num]')[i];if(inp)inp.value=S.slots[i].num;
  const sl=S.slots[i],n=parseInt(sl.num,10),C=COLLS[sl.coll];
  if(!Number.isFinite(n)||n<0||n>C.max){msg(`NFT ${i+1}: number must be 0–${C.max}.`,'err');return}
  if(!HOSTED){msg('Number lookup works on the hosted site. Here, upload the picture.','err');return}
  msg(`Searching… ${C.n} #${n}`);
- try{const r=await fetch(`/api/${sl.coll}/${n}`);if(!r.ok)throw new Error(await r.text()||r.status);setImg(i,URL.createObjectURL(await r.blob()));msg(`Loaded ${C.n} #${n}`,'ok')}
- catch(e){msg('Error: '+String(e.message||e).slice(0,70),'err')}
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+ try{const r=await fetch(`/api/${sl.coll}/${n}`,{signal:ac.signal});if(!r.ok)throw new Error(await r.text()||r.status);setImg(i,URL.createObjectURL(await r.blob()));msg(`Loaded ${C.n} #${n} ✓`,'ok');if(innerWidth<900)$('out').scrollIntoView({behavior:'smooth',block:'center'})}
+ catch(e){msg(e.name==='AbortError'?'Connection too slow — tap Find again.':'Not found: '+String(e.message||e).slice(0,70),'err')}finally{clearTimeout(to)}
 }
 function ui(){
  slotsUI();
@@ -501,7 +505,7 @@ function ui(){
  $('t-post').checked=S.tpost;$('t-err').checked=S.terr;$('t-cmd').checked=S.tcmd;$('t-hack').checked=S.thack;
  document.querySelectorAll('input[name=size]').forEach(r=>r.checked=r.value===S.size);
 }
-$('slots').addEventListener('input',e=>{const row=e.target.closest('.slot');if(!row||e.target.dataset.k!=='num')return;S.slots[+row.dataset.i].num=e.target.value;render()});
+$('slots').addEventListener('input',e=>{const row=e.target.closest('.slot');if(!row||e.target.dataset.k!=='num')return;S.slots[+row.dataset.i].num=toDigits(e.target.value);render()});
 $('slots').addEventListener('change',e=>{const row=e.target.closest('.slot');if(!row)return;const i=+row.dataset.i;
  if(e.target.dataset.k==='coll'){S.slots[i].coll=e.target.value;slotsUI();render()}
  if(e.target.dataset.a==='file'){const f=e.target.files[0];if(f&&f.type.startsWith('image/'))setImg(i,URL.createObjectURL(f))}});
@@ -570,7 +574,7 @@ ui();thumbs();render();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 {const t=$('splt'),cols=['#ff3b3b','#ff9f1a','#ffe600','#2bd94f','#2f7bff','#b44dff'];t.innerHTML=[...'COUSIN'].map((ch,i)=>`<span style="color:${cols[i%6]};animation-delay:${i*.08}s">${ch}</span>`).join('');
  requestAnimationFrame(()=>$('splbar').style.width='100%');setTimeout(()=>$('enter').style.visibility='visible',RM?0:1700);
- $('enter').onclick=()=>{$('splash').remove();snd('gen');setTimeout(()=>tip(),2500)}}
+ $('enter').onclick=()=>{$('splash').remove();snd('gen');if(innerWidth>=900)setTimeout(()=>tip(),2500)}}
 // matrix rain
 {const cv=$('rain'),x=cv.getContext('2d'),ch='01アイウエオカキクケコサシスセソ<>/{}#$%&ABCDEF★';let cols=[],fs=16;
  const fit=()=>{cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs)};fit();addEventListener('resize',fit);
@@ -604,7 +608,7 @@ $('tick').textContent=('★ cousin banners ★ '+POOL.slice(0,24).join(' ★ ')+
 // mascot tips
 const TIPS=["It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate."];
 let tipT=0;function tip(){$('mtext').textContent=TIPS[tipT++%TIPS.length];$('mascot').classList.add('on');snd('drop')}
-$('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(!$('mascot').classList.contains('on'))tip()},45000);
+$('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(innerWidth>=900&&!$('mascot').classList.contains('on'))tip()},45000);
 // live prices
 const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(Math.round(n));
 const fp=p=>p>=1?p.toFixed(2):p>=0.01?p.toFixed(4):p.toPrecision(3);
