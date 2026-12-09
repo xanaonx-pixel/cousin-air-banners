@@ -1,6 +1,6 @@
 // Retardio Banners — small server: serves the site and looks up NFT images by number.
 // Needs Node 18+. Put SHYFT_KEY=your_key in a .env file next to this script, then: node server.js (open http://localhost:8080)
-const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync, execFile } = require('child_process');
 // Reads keys from a .env file next to this script (KEY=value per line), if present
 try { for (const l of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; } } catch {}
 
@@ -94,6 +94,13 @@ const getHoly = async () => {
 };
 setTimeout(getHoly, 3000);
 
+// ===== "Remove NFT background": AI cut-out with rembg (set up once with setup-cutout.sh) =====
+const CUT_PY = process.env.CUT_PY || '/opt/rembg/bin/python', CUT_MODEL = process.env.CUT_MODEL || 'isnet-general-use';
+let cutChain = Promise.resolve();
+const runCut = (inp, out) => (cutChain = cutChain.catch(() => {}).then(() => new Promise((ok, bad) =>
+  execFile(CUT_PY, [path.join(DIR, 'cutout.py'), inp, out, CUT_MODEL], { timeout: 240000, env: { ...process.env, U2NET_HOME: process.env.U2NET_HOME || '/opt/rembg/models' } },
+    (e, so, se) => (e ? bad(new Error(String(se || e.message).slice(-300))) : ok())))));
+
 const rpc = async (method, params) => {
   if (!RPC_URL) throw new Error('No Solana key yet: put SHYFT_KEY=... in the .env file');
   const r = await fetch(RPC_URL, {
@@ -170,6 +177,21 @@ http.createServer(async (req, res) => {
         PRICE = { t: Date.now(), data: { retardio, cult } };
       }
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(PRICE.data));
+    }
+    if (u.pathname === '/api/cutout' && req.method === 'POST') {
+      const chunks = []; let size = 0;
+      for await (const ch of req) { size += ch.length; if (size > 8e6) { res.writeHead(413); return res.end('Picture too big'); } chunks.push(ch); }
+      const buf = Buffer.concat(chunks), h = crypto.createHash('sha1').update(buf).digest('hex'), out = path.join(CACHE, 'cut-' + h + '.png');
+      if (!fs.existsSync(out)) {
+        if (!fs.existsSync(CUT_PY)) { res.writeHead(503, { 'content-type': 'text/plain' }); return res.end('AI cut-out is not set up on this server yet'); }
+        const inp = path.join(CACHE, 'cutin-' + h + '.png'); fs.writeFileSync(inp, buf);
+        const t0 = Date.now();
+        try { await runCut(inp, out); log('cutout ok', h.slice(0, 8), (Date.now() - t0) + 'ms'); }
+        catch (e) { log('cutout error', e.message); res.writeHead(500, { 'content-type': 'text/plain' }); return res.end('Cut-out failed'); }
+        finally { try { fs.unlinkSync(inp); } catch {} }
+      }
+      const ob = fs.readFileSync(out);
+      res.writeHead(200, { 'content-type': 'image/png', 'content-length': ob.length, 'cache-control': 'no-store' }); return res.end(ob);
     }
     if (u.pathname === '/api/holy') { if (holyList().length < HOLY_LIST.length) getHoly(); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(holyList())); }
     const hm = u.pathname.match(/^\/holy\/([a-z0-9-]+\.jpg)$/);
