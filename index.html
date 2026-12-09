@@ -3,205 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cousin Air Banners</title>
-<meta name="claude:search" content="A banner maker that turns an NFT into a boarding-pass style header for X or LinkedIn. Pick a collection, enter your NFT number or upload the picture, choose a route, seat and airline style, and the ticket prints onto a sky background. Like a fake airline ticket generator or travel-themed profile header maker.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>/cz/ - Cousin Banners</title>
+<meta name="claude:search" content="An imageboard-style banner maker for NFT holders. Fill a post form with your name, NFT number or picture, greentext and replies, press Post, and the banner appears in a thread as a header image for X or LinkedIn. Looks like a classic anonymous image board with peach posts, green names and greentext.">
 <style>
-/* VOICE: cheerful airport, a bit silly, clean like real airline print
-   IDEA: an airline check-in kiosk that prints your NFT a boarding pass
-   PICTURE: the printed banner, large, coming out of a kiosk slot
-   COLOUR and TYPE: sky blue ground, ticket white, signal orange accent; Oswald for big codes, Inter for text
-   LAYOUT: kiosk slot + banner on top, three numbered check-in steps below, stacked on phones */
-:root{color-scheme:light dark;--bg:light-dark(#8fd0ff,#0c1830);--sky2:light-dark(#d9f0ff,#162a4d);--card:light-dark(#fff,#13213b);--ink:light-dark(#0e2340,#eaf2ff);--muted:light-dark(#4d6380,#9db2d1);--line:light-dark(#c9dbee,#2a3f63);--acc:#ff6a1a;--acc2:light-dark(#0e2340,#ffd23f)}
+/* VOICE: deadpan anonymous imageboard, dense, a little unhinged
+   IDEA: the page is a board thread; the post form is the generator, the banner is the posted file
+   PICTURE: the banner shown as the OP's attached image, click to expand
+   COLOUR and TYPE: pale cream ground, maroon text, tan posts, green names and greentext; Arial/Helvetica small like the boards
+   LAYOUT: board nav, title, centered post form, hr, thread with posts stacking under */
+:root{color-scheme:light dark;--bg:light-dark(#ffffee,#1d1f21);--ink:light-dark(#800000,#c5c8c6);--post:light-dark(#f0e0d6,#282a2e);--bd:light-dark(#d9bfb7,#111);--name:light-dark(#117743,#c5c8c6);--subj:light-dark(#cc1105,#b294bb);--green:light-dark(#789922,#b5bd68);--ql:light-dark(#d00,#5f89ac);--lbl:light-dark(#ea8,#282a2e);--lblb:light-dark(#800,#111);--txt:light-dark(#000,#c5c8c6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(var(--bg),var(--sky2) 70%);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
-.wrap{max-width:1240px;margin:0 auto}
-button,select,input{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
-button.go{background:var(--acc);border-color:var(--acc);color:#fff}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 Arial,Helvetica,sans-serif;overflow-x:clip;padding:6px max(2vw,8px) 40px}
+a{color:var(--ql)}
+hr{border:0;border-top:1px solid var(--bd);margin:10px 0}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--txt)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-h1{font:700 clamp(32px,5vw,52px)/1.05 Oswald,Impact,sans-serif;margin:0 0 6px;text-wrap:balance;text-transform:none}
-.lede{margin:0 0 20px;max-width:60ch;color:var(--muted)}
-.kiosk{background:linear-gradient(light-dark(#e9eef5,#1a2944),light-dark(#cfd8e4,#111c31));border-radius:22px;padding:18px 18px 22px;box-shadow:0 18px 40px #0e234033,inset 0 2px 0 #fff6}
-.slot{height:14px;border-radius:7px;background:light-dark(#2b3a52,#050a14);margin:0 6% -6px;position:relative;z-index:2;box-shadow:inset 0 3px 6px #000a}
-.paper{overflow:hidden;border-radius:0 0 10px 10px;margin:0 7%}
-.paper img{display:block;width:100%;height:auto;aspect-ratio:3/1;background:light-dark(#dfe9f5,#0b1424)}
-.paper img.print{animation:print .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes print{from{transform:translateY(-100%)}to{transform:none}}
-.save{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
-@media(max-width:600px){.paper{margin:0 2%}.slot{margin:0 1% -6px}}
+.nav{font-size:13px;color:light-dark(#89a,#81a2be);display:flex;flex-wrap:wrap;gap:4px 10px}
+.nav b{font-weight:400}
+.head{text-align:center;margin:14px 0 6px}
+.head .bnr{display:block;margin:0 auto 8px;width:min(300px,80vw);aspect-ratio:3/1;border:1px solid var(--bd);background:var(--post);overflow:hidden}
+.head .bnr img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;font:700 clamp(24px,4vw,30px)/1.1 Tahoma,Arial,sans-serif;color:var(--ink);letter-spacing:-1px}
+.tag{font-size:13px;color:var(--ink);margin:2px 0 0}
 </style>
-<section class="band">
-<div class="wrap">
-<h1>Cousin Air — banner check-in</h1>
-<p class="lede">Your NFT gets a boarding pass. Pick the collection, enter the number, choose where it’s flying, and print a header for X or LinkedIn.</p>
-<div class="kiosk">
-<div class="slot"></div>
-<div class="paper"><img id="out" alt="Boarding pass banner preview"></div>
-<div class="save"><span id="dims">1500 × 500 px</span><span>Save: right-click the ticket → Save image (long-press on phone)</span><button id="copy" type="button">Copy image</button></div>
+<div class="nav"><span>[<b>cz</b> / <b>rc</b> / <b>mil</b> / <b>jpg</b> / <b>gm</b>]</span><span>[<b>Home</b>]</span><span style="margin-inline-start:auto">[<b id="clock"></b>]</span></div>
+<div class="head">
+<span class="bnr"><img id="mini" alt=""></span>
+<h1>/cz/ - Cousin Banners</h1>
+<p class="tag">post your number. get your banner. no mods.</p>
 </div>
-</div>
-</section>
+<hr>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.step{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:12px;align-content:start;border:1px solid var(--line)}
-.step h2{margin:0;font:700 22px/1.1 Oswald,Impact,sans-serif;display:flex;gap:10px;align-items:center}
-.step h2 span{width:32px;height:32px;border-radius:50%;background:var(--acc2);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
-label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
-select,input[type=text],input[type=number]{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f6faff,#0d182b);width:100%}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.seg button{border-radius:10px;padding:0 6px;font-size:14px;border-width:1px;border-color:var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}
-.msg{font-size:14px;margin:0;min-height:1.5em;color:var(--muted)}.msg.err{color:#d63b2b}.msg.ok{color:#1e8a4c}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer;font-size:14px;color:var(--muted)}
-.drop canvas{width:64px;height:64px;border-radius:10px;background:var(--line);flex:none}
-.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)}.chk input{width:20px;height:20px}
-.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.sw button{border-radius:10px;padding:4px;font-size:12px;min-height:56px;border-width:2px;border-color:transparent;display:grid;gap:4px;justify-items:center}
-.sw button i{width:100%;height:22px;border-radius:6px}
-.sw button[aria-pressed=true]{border-color:var(--acc)}
-.fine{font-size:13px;color:var(--muted);margin:0}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.form{display:table;margin:0 auto;border-spacing:1px;max-width:100%}
+.fr{display:table-row}
+.fr>label,.fr>span{display:table-cell;background:var(--lbl);border:1px solid var(--lblb);color:light-dark(#000,#c5c8c6);font-weight:700;padding:0 8px;vertical-align:middle;font-size:13px;white-space:nowrap}
+.fr>div{display:table-cell;padding:1px 0}
+.form input[type=text],.form input[type=number],.form select,.form textarea{width:min(320px,62vw);min-height:32px;border:1px solid light-dark(#aaa,#333);background:light-dark(#fff,#1d1f21);padding:2px 6px;border-radius:0}
+.form textarea{min-height:92px;resize:vertical;display:block}
+.inl{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.inl input[type=number]{width:120px}
+.btn{min-height:32px;padding:0 12px;border:1px solid light-dark(#aaa,#333);background:light-dark(#eee,#373b41);cursor:pointer;border-radius:2px}
+.btn:focus-visible,.form :focus-visible{outline:2px solid var(--ql);outline-offset:1px}
+.chk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.chk label{display:flex;gap:4px;align-items:center}
+.msg{font-size:13px;display:block;min-height:1.3em}.msg.err{color:#d00}.msg.ok{color:var(--name)}
+.rules{max-width:460px;margin:8px auto 0;font-size:12px;color:var(--ink);padding-inline-start:18px}
+@media(max-width:560px){.form,.fr,.fr>label,.fr>span,.fr>div{display:block}.fr>label,.fr>span{border:0;background:none;padding:6px 0 2px;color:var(--ink)}.form input[type=text],.form select,.form textarea{width:100%}}
 </style>
-<section class="band" style="padding-top:0">
-<div class="wrap steps">
-<div class="step">
-<h2><span>1</span>Passenger</h2>
-<div class="seg" id="coll" role="group" aria-label="Collection"></div>
-<div class="row"><label>NFT number<input type="number" id="num" min="0" inputmode="numeric" placeholder="e.g. 1189"></label><button id="find" type="button" class="go" style="flex:0 0 auto;align-self:end">Find</button></div>
-<p class="msg" id="msg"></p>
-<div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload image instead"><canvas id="thumb" width="128" height="128"></canvas><div><b style="color:var(--ink)">Or upload the picture</b><br>PNG / JPG, stays in your browser</div></div>
-<input type="file" id="file" accept="image/*" hidden>
-<label>Passenger name<input type="text" id="pname" maxlength="22"></label>
-</div>
-<div class="step">
-<h2><span>2</span>Flight</h2>
-<label>Route<select id="route"></select></label>
-<div class="row"><label>Seat<input type="text" id="seat" maxlength="4"></label><label>Gate<input type="text" id="gate" maxlength="4"></label><label>Boarding<input type="text" id="time" maxlength="5"></label></div>
-<label>Crew note<input type="text" id="note" maxlength="60"></label>
-<button id="shuffle" type="button">Shuffle the trip</button>
-<p class="fine">Routes and notes are sample text made for this tool — write your own.</p>
-</div>
-<div class="step">
-<h2><span>3</span>Airline style</h2>
-<div class="sw" id="styles"></div>
-<label>Size<select id="size"><option value="1500x500">X / Twitter — 1500 × 500</option><option value="1584x396">LinkedIn — 1584 × 396</option></select></label>
-<label class="chk"><input type="checkbox" id="safe" checked> Keep bottom-left clear for profile picture</label>
-<label class="chk"><input type="checkbox" id="stamp" checked> Add “approved” stamp</label>
-</div>
-</div>
-</section>
+<form class="form" id="form" autocomplete="off">
+<div class="fr"><label for="name">Name</label><div><input type="text" id="name" maxlength="24" placeholder="Anonymous"></div></div>
+<div class="fr"><label for="coll">Board</label><div><select id="coll"><option value="rcc">/rc/ - Retardio Cousins Classic</option><option value="milady">/mil/ - Milady</option><option value="other">/jpg/ - Other</option></select></div></div>
+<div class="fr"><label for="num">NFT No.</label><div><div class="inl"><input type="number" id="num" min="0" inputmode="numeric" placeholder="1189"><button type="button" class="btn" id="find">Find</button></div><span class="msg" id="msg"></span></div></div>
+<div class="fr"><label for="file">File</label><div><input type="file" id="file" accept="image/*"></div></div>
+<div class="fr"><label for="subj">Subject</label><div><input type="text" id="subj" maxlength="32"></div></div>
+<div class="fr"><label for="com">Comment</label><div><textarea id="com" maxlength="300"></textarea></div></div>
+<div class="fr"><label for="reps">Replies</label><div><textarea id="reps" maxlength="240" style="min-height:64px"></textarea></div></div>
+<div class="fr"><label for="sty">Style</label><div><select id="sty"><option value="peach">Peach</option><option value="blue">Blue board</option><option value="dark">Night</option><option value="grey">Grey</option></select></div></div>
+<div class="fr"><label for="size">Size</label><div><select id="size"><option value="1500x500">X header 1500×500</option><option value="1584x396">LinkedIn 1584×396</option></select></div></div>
+<div class="fr"><span>Options</span><div class="chk"><label><input type="checkbox" id="safe" checked> clear bottom-left for pfp</label><label><input type="checkbox" id="tilt"> spoiler stamp</label></div></div>
+<div class="fr"><span></span><div class="inl"><button type="submit" class="btn" style="font-weight:700">Post</button><button type="button" class="btn" id="rnd">Random greentext</button></div></div>
+</form>
+<ul class="rules"><li>Lines starting with &gt; turn green. One reply per line.</li><li>Sample greentext and replies are made up for this tool — write your own.</li><li>Number lookup works on the hosted site; here, attach the picture as File.</li></ul>
+<hr>
+
+<style>
+.thread{max-width:1300px}
+.op{overflow:hidden;padding:2px 0 6px}
+.finfo{font-size:13px;margin:0 0 2px 2px}.finfo a{cursor:pointer}
+.op img.att{float:left;margin:3px 18px 6px 2px;max-width:min(380px,100%);height:auto;cursor:zoom-in;border:0}
+.op img.att.big{float:none;display:block;max-width:100%;cursor:zoom-out;margin:3px 0 8px}
+.ph{font-size:13px;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
+.ph .s{color:var(--subj);font-weight:700}.ph .n{color:var(--name);font-weight:700}.ph .no{color:var(--txt)}
+.bq{margin:12px 40px 12px 24px;font-size:14px;overflow-wrap:anywhere}
+.gt{color:var(--green)}.ql{color:var(--ql);text-decoration:underline}
+.rep{display:table;background:var(--post);border:1px solid var(--bd);border-left:none;border-top:none;padding:4px 8px 6px;margin:4px 0 0 0;max-width:100%}
+.rw{display:flex;gap:4px;align-items:flex-start}.rw::before{content:'>>';color:light-dark(#b7c5d9,#555);font-size:13px;padding-top:6px}
+.rep .bq{margin:6px 12px 4px 18px}
+.rep img{max-width:min(250px,60vw);height:auto;float:left;margin:4px 14px 4px 4px;cursor:zoom-in}
+.rep img.big{float:none;display:block;max-width:100%;cursor:zoom-out}
+.hint{font-size:12px;color:var(--ink);margin:4px 0 0 2px}
+.copy{font-size:12px;background:none;border:0;color:var(--ql);text-decoration:underline;cursor:pointer;padding:0;min-height:0}
+@media(max-width:560px){.op img.att{float:none;display:block;max-width:100%}.bq{margin:10px 6px}}
+</style>
+<div class="thread" id="thread"></div>
 
 <script>
 {
-const COLLS={rcc:{n:'Retardio Classic',code:'RCC',max:3332},milady:{n:'Milady',code:'MIL',max:9999},other:{n:'Other',code:'NFT',max:99999}};
-const STYLES={
- day:{n:'Day sky',sky:['#59b8ff','#d6f0ff'],tk:'#ffffff',ink:'#0e2340',acc:'#ff6a1a',stub:'#ff6a1a',cloud:'#ffffff'},
- sunset:{n:'Sunset',sky:['#ff7a59','#ffd36e'],tk:'#fff8ef',ink:'#3a1408',acc:'#7a2bd6',stub:'#3a1408',cloud:'#ffe7cf'},
- night:{n:'Red-eye',sky:['#060b1f','#26306b'],tk:'#11183a',ink:'#f2f5ff',acc:'#ffd23f',stub:'#ffd23f',cloud:'#3a4688'},
- mint:{n:'Mint charter',sky:['#2fc9a7','#d7fff2'],tk:'#ffffff',ink:'#08362c',acc:'#ff3d7f',stub:'#08362c',cloud:'#ffffff'}
+const COLLS={rcc:{b:'rc',n:'Retardio Cousins Classic',max:3332,f:'cousin'},milady:{b:'mil',n:'Milady',max:9999,f:'milady'},other:{b:'jpg',n:'NFT',max:99999,f:'nft'}};
+const ST={
+ peach:{bg:'#ffffee',post:'#f0e0d6',bd:'#d9bfb7',ink:'#800000',txt:'#000000',name:'#117743',subj:'#cc1105',green:'#789922',ql:'#dd0000',meta:'#34345c'},
+ blue:{bg:'#eef2ff',post:'#d6daf0',bd:'#b7c5d9',ink:'#0f0c5d',txt:'#000000',name:'#117743',subj:'#0f0c5d',green:'#789922',ql:'#dd0000',meta:'#34345c'},
+ dark:{bg:'#1d1f21',post:'#282a2e',bd:'#111111',ink:'#c5c8c6',txt:'#c5c8c6',name:'#c5c8c6',subj:'#b294bb',green:'#b5bd68',ql:'#5f89ac',meta:'#81a2be'},
+ grey:{bg:'#eeeeee',post:'#dddddd',bd:'#cccccc',ink:'#333333',txt:'#333333',name:'#004a99',subj:'#111111',green:'#789922',ql:'#ff6600',meta:'#555555'}
 };
-const ROUTES=[['FLR','MOON','Floor','The Moon'],['GM','GN','Good morning','Good night'],['BED','ATH','My bed','All-time high'],['RUG','RICH','Rugged','Rich'],['JPG','PFP','A JPEG','Your PFP'],['DIP','BUY','The dip','Buying it'],['DM','GC','The DMs','Group chat'],['FUD','FUN','FUD','Fun again']];
-const NOTES=['No refunds, only vibes.','Seat belt optional, diamond hands required.','Please keep your JPEG in the upright position.','Snacks served at floor price.','Turbulence expected near the charts.','Crew will not explain the joke.','Window seat reserved for the main character.','Arrival time: soon™'];
-const DEF={coll:'rcc',num:'',pname:'COUSIN',route:0,seat:'4A',gate:'G7',time:'04:20',note:NOTES[0],style:'day',size:'1500x500',safe:true,stamp:true};
-let S=Object.assign({},DEF),IMG=null,HOSTED=false;
-try{Object.assign(S,JSON.parse(localStorage.getItem('cousinair')||'{}'))}catch(e){}
+const GT=[['>be me','>buy a cousin','>floor dips','>buy another one','>mfw I am the floor now'],['>wake up','>check wallet','>still holding','>gm anyway'],['>wife asks where the money went','>show her the jpeg','>she gets it now','>she doesn\'t get it'],['>tfw no rare traits','>still my favorite','>never selling'],['>post cousin','>get banner','>leave thread','>come back tomorrow']];
+const RP=[['nice cousin anon','checked','where did you get that background','post more'],['based and floor-pilled','this is the one','stop posting my cousin'],['saved','kek','anon you have taste']];
+const DEF={name:'',coll:'rcc',num:'',subj:'Cousin General',com:GT[0].join('\n'),reps:RP[0].join('\n'),sty:'peach',size:'1500x500',safe:true,tilt:false};
+let S=Object.assign({},DEF),IMG=null,HOSTED=false,POSTS=[];
+try{Object.assign(S,JSON.parse(localStorage.getItem('czboard')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const save=()=>{try{localStorage.setItem('cousinair',JSON.stringify(S))}catch(e){}};
+const keep=()=>{try{localStorage.setItem('czboard',JSON.stringify(S))}catch(e){}};
 const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className='msg '+c};
-
-$('route').innerHTML=ROUTES.map((r,i)=>`<option value="${i}">${r[0]} → ${r[1]} · ${esc(r[2])} to ${esc(r[3])}</option>`).join('');
-function ui(){
- $('coll').innerHTML=Object.entries(COLLS).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${S.coll===k}">${v.n}</button>`).join('');
- $('styles').innerHTML=Object.entries(STYLES).map(([k,v])=>`<button type="button" data-s="${k}" aria-pressed="${S.style===k}"><i style="background:linear-gradient(90deg,${v.sky[0]},${v.sky[1]})"></i>${v.n}</button>`).join('');
- for(const k of ['num','pname','seat','gate','time','note'])$(k).value=S[k];
- $('route').value=S.route;$('size').value=S.size;$('safe').checked=S.safe;$('stamp').checked=S.stamp;
- $('num').max=COLLS[S.coll].max;$('find').disabled=S.coll==='other';
-}
+const pad=n=>String(n).padStart(2,'0');
+const stamp=d=>`${pad(d.getMonth()+1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}(${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]})${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const postNo=()=>'4'+String(+S.num||0).padStart(5,'0')+String(Math.floor(Math.random()*90+10));
+const F=['name','num','subj','com','reps'];
+function ui(){for(const k of F)$(k).value=S[k];$('coll').value=S.coll;$('sty').value=S.sty;$('size').value=S.size;$('safe').checked=S.safe;$('tilt').checked=S.tilt;$('num').max=COLLS[S.coll].max;$('find').disabled=S.coll==='other'}
 function cover(c,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h)}
-function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
-function fit(c,t,max,size,font){let s=size;do{c.font=`${font} ${s}px ${font.includes('700')||font.includes('500')?'Oswald':'Inter'}, sans-serif`;s--}while(c.measureText(t).width>max&&s>8);return s+1}
-function render(anim){
- const [W,H]=S.size.split('x').map(Number),T=STYLES[S.style],C=COLLS[S.coll],R=ROUTES[S.route];
- const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T.sky[0]);g.addColorStop(1,T.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
- if(S.style==='night'){c.fillStyle='#fff';let s=3;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<120;i++){c.globalAlpha=.3+r()*.7;c.fillRect(r()*W,r()*H*.8,2,2)}c.globalAlpha=1}
- c.fillStyle=T.cloud;c.globalAlpha=.75;[[.08,.2,1],[.33,.82,.8],[.62,.12,.7],[.9,.78,1.1],[.5,.95,1.3]].forEach(([x,y,k])=>{const cx=x*W,cy=y*H,s=H*.09*k;c.beginPath();c.arc(cx,cy,s,0,7);c.arc(cx+s*1.1,cy-s*.4,s*1.2,0,7);c.arc(cx+s*2.3,cy,s*.9,0,7);c.rect(cx,cy,s*2.3,s*.9);c.fill()});c.globalAlpha=1;
- c.strokeStyle=T.cloud;c.globalAlpha=.6;c.lineWidth=H*.012;c.setLineDash([H*.05,H*.03]);c.beginPath();c.moveTo(W*.02,H*.92);c.quadraticCurveTo(W*.45,H*.55,W*.98,H*.06);c.stroke();c.setLineDash([]);c.globalAlpha=1;
- const left=S.safe?Math.min(W*.2,320):W*.05,tx=left,ty=H*.12,tw=W-left-W*.04,th=H*.76,stubW=tw*.22,mw=tw-stubW,rad=th*.07;
- c.save();c.shadowColor='#0005';c.shadowBlur=H*.06;c.shadowOffsetY=H*.025;c.fillStyle=T.tk;rr(c,tx,ty,tw,th,rad);c.fill();c.restore();
- c.save();rr(c,tx,ty,tw,th,rad);c.clip();c.fillStyle=T.stub;c.fillRect(tx+mw,ty,stubW,th);c.fillStyle=T.acc;c.fillRect(tx,ty,mw,th*.16);c.restore();
- c.fillStyle=T.sky[0];[ty,ty+th].forEach(y=>{c.beginPath();c.arc(tx+mw,y,th*.06,0,7);c.fill()});
- c.strokeStyle=T.ink;c.globalAlpha=.35;c.lineWidth=3;c.setLineDash([10,10]);c.beginPath();c.moveTo(tx+mw,ty+th*.08);c.lineTo(tx+mw,ty+th*.92);c.stroke();c.setLineDash([]);c.globalAlpha=1;
- const hb=th*.16;c.fillStyle='#fff';c.textBaseline='middle';c.font=`700 ${hb*.5}px Oswald, sans-serif`;c.fillText('✈  COUSIN AIR',tx+th*.07,ty+hb/2);
- c.textAlign='right';c.font=`600 ${hb*.32}px Inter, sans-serif`;c.fillText('BOARDING PASS · '+(S.style==='night'?'RED-EYE':'ECONOMY PLUS VIBES'),tx+mw-th*.07,ty+hb/2);c.textAlign='left';
- const pp=th*.62,px=tx+th*.07,py=ty+hb+(th-hb-pp)/2;
- c.save();rr(c,px,py,pp,pp,pp*.08);c.clip();if(IMG)cover(c,IMG,px,py,pp,pp);else{c.fillStyle=T.sky[1];c.fillRect(px,py,pp,pp);c.fillStyle=T.ink;c.textAlign='center';c.font=`600 ${pp*.09}px Inter`;c.fillText('your NFT',px+pp/2,py+pp/2);c.textAlign='left'}c.restore();
- c.strokeStyle=T.ink;c.lineWidth=3;rr(c,px,py,pp,pp,pp*.08);c.stroke();
- const fx=px+pp+th*.08,fw=tx+mw-th*.07-fx,lab=th*.055,val=th*.095;
- const field=(l,v,x,y,w,big)=>{c.fillStyle=T.ink;c.globalAlpha=.6;c.font=`600 ${lab}px Inter, sans-serif`;c.fillText(l,x,y);c.globalAlpha=1;const s=fit(c,v,w,big||val,'700');c.font=`700 ${s}px Oswald, sans-serif`;c.fillText(v,x,y+lab*.6+s*.62)};
- const r1=py+lab*.6;
- field('PASSENGER',(S.pname||'COUSIN').toUpperCase(),fx,r1,fw*.62);
- field('FLIGHT',`${C.code} ${S.num||'000'}`,fx+fw*.66,r1,fw*.34);
- const r2=py+pp*.3,code=th*.26;
- c.fillStyle=T.ink;c.font=`700 ${code}px Oswald, sans-serif`;c.fillText(R[0],fx,r2+code*.55);
- const aw=c.measureText(R[0]).width;c.textAlign='right';c.fillText(R[1],fx+fw,r2+code*.55);const bw=c.measureText(R[1]).width;c.textAlign='left';
- const ax1=fx+aw+th*.05,ax2=fx+fw-bw-th*.05,ay=r2+code*.5;
- c.strokeStyle=T.acc;c.lineWidth=4;c.setLineDash([8,8]);c.beginPath();c.moveTo(ax1,ay);c.lineTo(ax2,ay);c.stroke();c.setLineDash([]);
- c.fillStyle=T.acc;c.font=`${th*.1}px sans-serif`;c.textAlign='center';c.fillText('✈',(ax1+ax2)/2,ay);c.textAlign='left';
- c.fillStyle=T.ink;c.globalAlpha=.7;c.font=`600 ${lab}px Inter, sans-serif`;c.fillText(R[2],fx,r2+code*1.12);c.textAlign='right';c.fillText(R[3],fx+fw,r2+code*1.12);c.textAlign='left';c.globalAlpha=1;
- const r3=py+pp*.78,cw=fw/3;[['SEAT',S.seat||'—'],['GATE',S.gate||'—'],['BOARDING',S.time||'—']].forEach((f,i)=>field(f[0],f[1].toUpperCase(),fx+i*cw,r3,cw-10,val*.9));
- const ny=ty+th-th*.07;c.fillStyle=T.ink;c.globalAlpha=.75;const ns=fit(c,'“'+(S.note||'')+'”',mw-th*.14,lab*1.05,'italic 400');c.font=`italic ${ns}px Inter, sans-serif`;c.fillText('“'+(S.note||'')+'”',px,ny);c.globalAlpha=1;
- const sx=tx+mw,sc=sx+stubW/2,si=T.stub===T.acc||S.style==='night'?T.tk:'#fff';
- c.fillStyle=si;c.textAlign='center';c.font=`700 ${th*.07}px Oswald, sans-serif`;c.fillText('SEAT',sc,ty+th*.14);c.font=`700 ${th*.24}px Oswald, sans-serif`;c.fillText((S.seat||'—').toUpperCase(),sc,ty+th*.33);
- c.font=`600 ${lab}px Inter, sans-serif`;c.fillText(`${R[0]} → ${R[1]}`,sc,ty+th*.5);
- const bx=sx+stubW*.14,bwid=stubW*.72,by=ty+th*.6,bh=th*.26;let seed=(+S.num||7)*31+S.route*7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- for(let x=0;x<bwid;){const w=1+Math.floor(rnd()*4);if(rnd()>.4)c.fillRect(bx+x,by,w*1.6,bh);x+=w*1.6+2}
- c.font=`600 ${lab*.85}px Inter, sans-serif`;c.fillText(`${C.code}-${String(S.num||0).padStart(4,'0')}-${R[1]}`,sc,by+bh+lab*.9);c.textAlign='left';
- if(S.stamp){c.save();c.translate(px+pp*.86,py+pp*.88);c.rotate(-.25);c.strokeStyle=T.acc;c.fillStyle=T.acc;c.globalAlpha=.85;c.lineWidth=4;const sr=pp*.2;c.beginPath();c.arc(0,0,sr,0,7);c.stroke();c.beginPath();c.arc(0,0,sr*.8,0,7);c.stroke();c.textAlign='center';c.font=`700 ${sr*.36}px Oswald, sans-serif`;c.fillText('CLEARED',0,0);c.font=`600 ${sr*.2}px Inter`;c.fillText('FOR TAKEOFF',0,sr*.36);c.restore()}
- const o=$('out');o.src=cv.toDataURL('image/png');o.style.aspectRatio=`${W}/${H}`;$('dims').textContent=`${W} × ${H} px`;
- if(anim){o.classList.remove('print');void o.offsetWidth;o.classList.add('print')}
- window.__cv=cv;save();
+function wrapLines(c,lines,maxW){const out=[];for(const raw of lines){const words=raw.split(' ');let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push([cur,raw]);cur=w}else cur=t}out.push([cur,raw])}return out}
+function render(no,when){
+ const [W,H]=S.size.split('x').map(Number),T=ST[S.sty],C=COLLS[S.coll],u=H/500;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.textBaseline='alphabetic';
+ c.fillStyle=T.bg;c.fillRect(0,0,W,H);
+ c.fillStyle=T.ink;c.font=`bold ${30*u}px Tahoma, Arial, sans-serif`;c.textAlign='center';c.fillText(`/${C.b}/ - ${C.n}`,W/2,46*u);c.textAlign='left';
+ c.fillStyle=T.bd;c.fillRect(24*u,62*u,W-48*u,2*u);
+ const x0=S.safe?Math.min(W*.2,300*u):36*u,top=84*u,name=S.name.trim()||'Anonymous',fname=`${C.f}_${S.num||'0000'}.png`;
+ c.font=`${17*u}px Arial, sans-serif`;c.fillStyle=T.txt;c.fillText('File: ',x0,top+14*u);const fw=c.measureText('File: ').width;c.fillStyle=T.ql;c.fillText(fname,x0+fw,top+14*u);
+ const lw=c.measureText(fname).width;c.fillStyle=T.txt;c.fillText(` (${Math.round(380+(+S.num||7)%600)} KB, ${W}x${H})`,x0+fw+lw,top+14*u);
+ const ts=Math.min(H-top-60*u,300*u),ty=top+26*u;
+ if(IMG)cover(c,IMG,x0,ty,ts,ts);else{c.fillStyle=T.post;c.fillRect(x0,ty,ts,ts);c.fillStyle=T.ink;c.textAlign='center';c.font=`${18*u}px Arial`;c.fillText('[no file]',x0+ts/2,ty+ts/2);c.textAlign='left'}
+ if(S.tilt){c.save();c.translate(x0+ts/2,ty+ts/2);c.rotate(-.18);c.fillStyle='#000c';c.fillRect(-ts*.48,-22*u,ts*.96,44*u);c.fillStyle='#fff';c.textAlign='center';c.font=`bold ${24*u}px Arial`;c.fillText('SPOILER',0,9*u);c.restore()}
+ const repX=W*.66,cx=x0+ts+22*u,cw=repX-cx-30*u;
+ let hx=cx,hy=ty+20*u;c.font=`bold ${20*u}px Arial, sans-serif`;
+ const seg=(t,col,b)=>{c.font=`${b?'bold ':''}${17*u}px Arial, sans-serif`;if(hx+c.measureText(t).width>cx+cw){hx=cx;hy+=26*u}c.fillStyle=col;c.fillText(t,hx,hy);hx+=c.measureText(t+' ').width};
+ c.strokeStyle=T.txt;c.lineWidth=1.5*u;c.strokeRect(hx,hy-14*u,14*u,14*u);hx+=22*u;
+ if(S.subj.trim())seg(S.subj.trim(),T.subj,1);seg(name,T.name,1);seg(stamp(when),T.txt);seg('No.'+no,T.txt);
+ c.font=`${21*u}px Arial, sans-serif`;const lines=wrapLines(c,(S.com||'').split('\n').filter(Boolean).slice(0,8),cw);let ly=hy+40*u;
+ for(const [l,raw] of lines){if(ly>H-24*u)break;c.fillStyle=raw.startsWith('>')&&!raw.startsWith('>>')?T.green:raw.startsWith('>>')?T.ql:T.txt;c.fillText(l,cx+8*u,ly);ly+=28*u}
+ const reps=(S.reps||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);let ry=top;const rw=W-repX-28*u,rh=Math.min(118*u,(H-top-24*u-(reps.length-1)*12*u)/Math.max(reps.length,1));
+ reps.forEach((r,i)=>{c.fillStyle=T.bd;c.font=`${18*u}px Arial`;c.fillText('>>',repX-26*u,ry+26*u);
+  c.fillStyle=T.post;c.fillRect(repX,ry,rw,rh);c.fillStyle=T.bd;c.fillRect(repX,ry+rh-2*u,rw,2*u);c.fillRect(repX+rw-2*u,ry,2*u,rh);
+  c.font=`bold ${17*u}px Arial`;c.fillStyle=T.name;c.fillText('Anonymous',repX+12*u,ry+26*u);const aw=c.measureText('Anonymous ').width;c.font=`${17*u}px Arial`;c.fillStyle=T.txt;c.fillText('No.'+(+no+i*7+3),repX+12*u+aw,ry+26*u);
+  c.fillStyle=T.ql;c.font=`${18*u}px Arial`;c.fillText(`>>${no} (OP)`,repX+24*u,ry+54*u);
+  const rl=wrapLines(c,[r],rw-40*u).slice(0,Math.max(1,Math.floor((rh-62*u)/(24*u))));c.font=`${19*u}px Arial`;rl.forEach(([l],k)=>{c.fillStyle=r.startsWith('>')?T.green:T.txt;c.fillText(l,repX+24*u,ry+80*u+k*24*u)});
+  ry+=rh+12*u});
+ return cv;
 }
-function setImg(src,rev){const im=new Image();im.onload=()=>{IMG=im;const t=$('thumb').getContext('2d');t.clearRect(0,0,128,128);cover(t,im,0,0,128,128);render(true);if(rev)URL.revokeObjectURL(src)};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
+function post(){
+ const when=new Date(),no=postNo(),cv=render(no,when),url=cv.toDataURL('image/png'),C=COLLS[S.coll];
+ POSTS.unshift({url,no,when,name:S.name.trim()||'Anonymous',subj:S.subj,com:S.com,file:`${C.f}_${S.num||'0000'}.png`,dim:S.size.replace('x','×'),cv});
+ POSTS=POSTS.slice(0,6);$('mini').src=url;draw();keep();
+}
+const fmt=t=>esc(t).split('\n').map(l=>l.startsWith('&#62;&#62;')?`<span class="ql">${l}</span>`:l.startsWith('&#62;')?`<span class="gt">${l}</span>`:l).join('<br>');
+function draw(){
+ const [op,...rest]=POSTS;if(!op){$('thread').innerHTML='';return}
+ const ph=p=>`<div class="ph"><input type="checkbox" aria-label="select post">${p.subj?`<span class="s">${esc(p.subj)}</span>`:''}<span class="n">${esc(p.name)}</span><span class="no">${stamp(p.when)} No.${p.no}</span></div>`;
+ $('thread').innerHTML=`<div class="op"><p class="finfo">File: <a data-i="0">${esc(op.file)}</a> (${op.dim}) · <button class="copy" type="button" data-c="0">copy image</button></p><img class="att" src="${op.url}" alt="Your banner" data-i="0">${ph(op)}<blockquote class="bq">${fmt(op.com)}</blockquote><p class="hint">Click the image to expand. Save it: right-click → Save image (long-press on phone).</p></div>`+
+ rest.map((p,k)=>`<div class="rw"><div class="rep">${ph(p)}<p class="finfo">File: <a data-i="${k+1}">${esc(p.file)}</a> (${p.dim}) · <button class="copy" type="button" data-c="${k+1}">copy image</button></p><img src="${p.url}" alt="Earlier banner" data-i="${k+1}"><blockquote class="bq">${fmt(p.com)}</blockquote></div></div>`).join('');
+}
+function setImg(src){const im=new Image();im.onload=()=>{IMG=im;post()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
 async function find(){
  const n=parseInt($('num').value,10),C=COLLS[S.coll];
- if(!Number.isFinite(n)||n<0||n>C.max){msg(`Enter a number from 0 to ${C.max}.`,'err');return}
+ if(!Number.isFinite(n)||n<0||n>C.max){msg(`Number must be 0–${C.max}.`,'err');return}
  S.num=String(n);
- if(!HOSTED){msg('Number lookup works on the hosted version of this site. Here, upload the picture below.','err');render(true);return}
- msg('Looking up #'+n+'…');$('find').disabled=true;
- try{const r=await fetch(`/api/${S.coll}/${n}`);if(!r.ok)throw new Error((await r.text())||r.status);const b=await r.blob();setImg(URL.createObjectURL(b),true);msg(`Found ${C.n} #${n} ✓`,'ok')}
- catch(e){msg('Not found: '+String(e.message||e).slice(0,80),'err')}
- finally{$('find').disabled=false}
+ if(!HOSTED){msg('Lookup only works on the hosted site. Attach the picture as File.','err');return}
+ msg('Fetching #'+n+'…');$('find').disabled=true;
+ try{const r=await fetch(`/api/${S.coll}/${n}`);if(!r.ok)throw new Error(await r.text()||r.status);setImg(URL.createObjectURL(await r.blob()));msg(`Got ${C.n} #${n}`,'ok')}
+ catch(e){msg('404: '+String(e.message||e).slice(0,70),'err')}finally{$('find').disabled=false}
 }
 fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok)}).catch(()=>{});
-$('coll').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;S.coll=b.dataset.c;ui();render()};
-$('styles').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;S.style=b.dataset.s;ui();render(true)};
-$('find').onclick=find;$('num').onkeydown=e=>{if(e.key==='Enter')find()};
-$('num').oninput=e=>{S.num=e.target.value;render()};
-for(const k of ['pname','seat','gate','time','note'])$(k).oninput=e=>{S[k]=e.target.value;render()};
-$('route').onchange=e=>{S.route=+e.target.value;render()};
-$('size').onchange=e=>{S.size=e.target.value;render(true)};
-$('safe').onchange=e=>{S.safe=e.target.checked;render()};$('stamp').onchange=e=>{S.stamp=e.target.checked;render()};
+for(const k of F)$(k).oninput=e=>{S[k]=e.target.value;keep()};
+$('coll').onchange=e=>{S.coll=e.target.value;ui();keep()};
+for(const k of ['sty','size'])$(k).onchange=e=>{S[k]=e.target.value;keep();if(POSTS.length)post()};
+for(const k of ['safe','tilt'])$(k).onchange=e=>{S[k]=e.target.checked;keep();if(POSTS.length)post()};
+$('find').onclick=find;$('num').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
+$('file').onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))setImg(URL.createObjectURL(f))};
+$('form').onsubmit=e=>{e.preventDefault();post()};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-$('shuffle').onclick=()=>{S.route=Math.floor(Math.random()*ROUTES.length);S.note=pick(NOTES);S.seat=(1+Math.floor(Math.random()*40))+pick('ABCDEF');S.gate=pick('ABCGM')+(1+Math.floor(Math.random()*30));S.time=String(Math.floor(Math.random()*24)).padStart(2,'0')+':'+pick(['00','15','20','45']);ui();render(true)};
-const load=f=>{if(f&&f.type.startsWith('image/'))setImg(URL.createObjectURL(f),true)};
-$('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
-$('file').onchange=e=>load(e.target.files[0]);
-$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])};
-$('copy').onclick=async()=>{const b=$('copy');try{const blob=await new Promise(r=>window.__cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copied ✓'}catch(e){b.textContent='Not allowed here — right-click to save'}setTimeout(()=>b.textContent='Copy image',2500)};
-ui();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>render(true));
+$('rnd').onclick=()=>{S.com=pick(GT).join('\n');S.reps=pick(RP).join('\n');ui();keep();post()};
+$('thread').onclick=async e=>{const i=e.target.dataset.i,cp=e.target.dataset.c;
+ if(i!=null){const img=$('thread').querySelector(`img[data-i="${i}"]`);img.classList.toggle('big')}
+ if(cp!=null){const b=e.target;try{const blob=await new Promise(r=>POSTS[+cp].cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='copied'}catch(err){b.textContent='not allowed, right-click to save'}}};
+const tick=()=>$('clock').textContent=stamp(new Date());tick();setInterval(tick,1000);
+ui();post();
 }
 </script>
 </body>

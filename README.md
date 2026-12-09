@@ -1,7 +1,7 @@
-# Cousin Air Banners
+# /cz/ - Cousin Banners
 
-Boarding-pass style banner maker for NFTs (Retardio Cousins Classic on Solana, and Milady).
-Pick a collection, enter the NFT number, choose a route and style, then save the banner (1500×500 for X, 1584×396 for LinkedIn).
+Imageboard-style banner maker for NFTs (Retardio Cousins Classic on Solana, and Milady).
+Pick a collection, enter the NFT number, write greentext and replies, press Post, then save the banner (1500×500 for X, 1584×396 for LinkedIn).
 
 ## Run
 
