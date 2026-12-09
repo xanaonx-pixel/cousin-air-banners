@@ -84,8 +84,9 @@ http.createServer(async (req, res) => {
       const name = path.basename(decodeURIComponent(bg[1])), file = path.join(BGS, name);
       if (!/\.(png|jpe?g|webp|gif)$/i.test(name) || !fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
       const ext = name.split('.').pop().toLowerCase();
-      res.writeHead(200, { 'content-type': { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }[ext] });
-      return fs.createReadStream(file).pipe(res);
+      const buf = fs.readFileSync(file);
+      res.writeHead(200, { 'content-type': { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }[ext], 'content-length': buf.length });
+      return res.end(buf);
     }
     const m = u.pathname.match(/^\/api\/(milady|rcc)\/(\d{1,5})$/);
     if (m) {
@@ -97,12 +98,14 @@ http.createServer(async (req, res) => {
         fs.writeFileSync(file + '.type', r.headers.get('content-type') || 'image/png');
         log('cached', coll, n);
       }
-      res.writeHead(200, { 'content-type': fs.readFileSync(file + '.type', 'utf8'), 'cache-control': 'public, max-age=86400' });
-      return fs.createReadStream(file).pipe(res);
+      const buf = fs.readFileSync(file);
+      res.writeHead(200, { 'content-type': fs.readFileSync(file + '.type', 'utf8').trim() || 'image/png', 'content-length': buf.length, 'cache-control': 'public, max-age=86400' });
+      return res.end(buf);
     }
     if (u.pathname === '/' || u.pathname === '/index.html') {
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      return fs.createReadStream(path.join(DIR, 'index.html')).pipe(res);
+      const buf = fs.readFileSync(path.join(DIR, 'index.html'));
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': buf.length });
+      return res.end(buf);
     }
     res.writeHead(404); res.end('Not found');
   } catch (e) {
