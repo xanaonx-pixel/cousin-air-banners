@@ -33,7 +33,7 @@ body{margin:0;background:#000;color:#000;overflow-x:clip;min-height:100vh;paddin
 <div class="window-body">
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
 <div class="screen"><img id="out" alt="Banner preview"></div>
-<div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
+<div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled>◀ Previous</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
 
 <style>
 .panes{margin-top:8px}
@@ -89,8 +89,8 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="field-row"><input type="checkbox" id="spark" checked><label for="spark">Sparkles</label></div>
 </fieldset>
 <fieldset><legend>NFT layout</legend>
-<div class="f"><label for="nlay">How your NFTs sit on the banner</label><select id="nlay"><option value="win">Image windows (Win98)</option><option value="pol">Polaroids</option><option value="row">Clean row</option><option value="none">Hidden (only in the post)</option></select></div>
-<p style="margin:0;font-size:11px">Tip: “NFT zoom blur” background + Image windows looks cleanest.</p>
+<div class="f"><label for="nlay">NFT frame</label><select id="nlay"><option value="plain">No frame (just the NFT)</option><option value="round">Rounded corners</option><option value="circle">Circles</option><option value="sticker">Stickers (white outline)</option><option value="row">Thin white border</option><option value="win">Image windows (Win98)</option><option value="pol">Polaroids</option><option value="none">Hidden (only in the post)</option></select></div>
+
 </fieldset>
 <fieldset><legend>Post card</legend>
 <div class="f"><label for="card">Style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option></select></div>
@@ -140,7 +140,7 @@ const POOL=[
 const pickLines=n=>{const a=[...POOL].sort(()=>Math.random()-.5);return a.slice(0,n)};
 
 const BGS=[['chaos','4chan chaos'],['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nftext','NFT background (wide)'],['nftzoom','NFT zoom blur'],['nft','NFT colour'],['upload','Your picture']];
-const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'win',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
+const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
 let S=Object.assign({},DEF),IMGS=[],IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
 try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
 if(!Array.isArray(S.slots)||!S.slots.length)S.slots=[{coll:S.coll||'rcc',num:S.num||''}];S.slots=S.slots.slice(0,4);
@@ -322,7 +322,7 @@ function drawPost(c,[X,Y,W,H],lines,u){
 }
 function drawNFTs(c,[X,Y,RW,RH],u){
  const items=IMGS.map((im,i)=>im?{im,sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return;
- const mode=S.nlay,ov=mode==='row'?-.06:.16,tb=mode==='win'?24*u:0,pad=mode==='pol'?14*u:mode==='win'?5*u:0,bottom=mode==='pol'?46*u:0;
+ const mode=S.nlay,ov=({row:-.06,circle:.08,sticker:.1,round:.06,plain:.1})[mode]??.16,tb=mode==='win'?24*u:0,pad=mode==='pol'?14*u:mode==='win'?5*u:mode==='sticker'?8*u:0,bottom=mode==='pol'?46*u:0;
  let s=Math.min(RH-tb-pad*2-bottom-14*u,(RW)/(n-ov*(n-1))-pad*2);s=Math.max(60*u,s);
  const step=(s+pad*2)*(1-ov),total=step*(n-1)+s+pad*2,x0=X+(RW-total)/2,R=rng(+S.no||9);
  items.forEach(({im,sl},i)=>{
@@ -331,9 +331,16 @@ function drawNFTs(c,[X,Y,RW,RH],u){
   c.save();
   if(mode==='pol'){c.translate(x+fw/2,y+fh/2);c.rotate((R()-.5)*.14);c.translate(-fw/2,-fh/2);
    c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=16*u;c.shadowOffsetY=6*u;c.fillStyle='#fbfaf5';c.fillRect(0,0,fw,fh);c.shadowColor='transparent';
-   c.drawImage(im,pad,pad,s,s);c.fillStyle='#222';c.font=`${Math.min(22*u,s/9)}px "Comic Sans MS", "Segoe Print", cursive`;c.textAlign='center';c.fillText(`#${sl.num||'????'}`,fw/2,pad+s+bottom*.65);c.textAlign='left'}
+   c.drawImage(im,pad,pad,s,s);c.fillStyle='#222';c.font=`${Math.min(22*u,s/9)}px "Comic Sans MS", "Segoe Print", cursive`;c.textAlign='center';c.fillText(sl.num?`#${sl.num}`:C.f,fw/2,pad+s+bottom*.65);c.textAlign='left'}
   else if(mode==='win'){const top=win98(c,x,y,fw,fh,name,u);c.drawImage(im,x+pad,top+pad,s,s);
    c.strokeStyle='#808080';c.lineWidth=u;c.strokeRect(x+pad-.5,top+pad-.5,s+1,s+1)}
+  else if(mode==='plain'){c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=22*u;c.shadowOffsetY=8*u;c.drawImage(im,x,y,s,s)}
+  else if(mode==='round'||mode==='circle'||mode==='sticker'){const r=mode==='circle'?s/2:s*.12,bx=x+pad,by=y+pad;
+   const path=()=>{c.beginPath();if(mode==='circle')c.arc(bx+s/2,by+s/2,s/2,0,7);else c.roundRect(bx,by,s,s,r)};
+   if(mode==='sticker'){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14*u;c.shadowOffsetY=6*u;c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,fw,fw,r+pad);c.fill();c.shadowColor='transparent'}
+   else{c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=20*u;c.shadowOffsetY=8*u;c.fillStyle='#000';path();c.fill();c.shadowColor='transparent'}
+   c.save();path();c.clip();c.drawImage(im,bx,by,s,s);c.restore();
+   if(mode==='circle'){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=4*u;path();c.stroke()}}
   else{c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14*u;c.shadowOffsetY=5*u;c.fillStyle='#fff';c.fillRect(x-2*u,y-2*u,s+4*u,s+4*u);c.shadowColor='transparent';c.drawImage(im,x,y,s,s)}
   c.restore()});
 }
@@ -424,6 +431,17 @@ $('rerollNo').onclick=()=>{S.no=newNo();render()};
 const fname=()=>`banner_${S.slots.map(s=>s.coll+'-'+(s.num||'x')).join('_')}.png`;
 $('dl').onclick=()=>{CV.toBlob(b=>{const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('dlmsg').textContent=HOSTED?'Saved to your Downloads.':'If nothing downloaded: right-click the screen → Save image as…'},'image/png')};
 $('openimg').onclick=()=>{CV.toBlob(b=>{const w=window.open(URL.createObjectURL(b),'_blank');if(!w)$('dlmsg').textContent='Pop-up blocked — use Download instead.'},'image/png')};
+const HIST=[];
+const rnd=a=>a[Math.floor(Math.random()*a.length)],chance=p=>Math.random()<p;
+$('gen').onclick=()=>{HIST.push(JSON.stringify(S));if(HIST.length>30)HIST.shift();$('back').disabled=false;
+ const has=IMGS.some(Boolean),bgs=BGS.map(b=>b[0]).filter(k=>k!=='upload'&&(has||!k.startsWith('nft')));
+ S.bgs=has&&chance(.45)?rnd(['nftzoom','nftzoom','nftext','nft']):rnd(bgs);
+ S.nlay=S.bgs==='nftext'?'none':rnd(['plain','plain','round','circle','sticker','row','win','pol']);
+ S.card=rnd(Object.keys(CARDS));S.pos=chance(.75)?'r':'l';S.dith=rnd(['0','1','1','2','3']);S.scan=chance(.3);S.spark=chance(.6);
+ S.scale=90+Math.floor(Math.random()*25);S.no=newNo();S.com=pickLines(12).join('\n');
+ const k=['tpost','terr','tcmd','thack'];k.forEach(x=>S[x]=false);S.tpost=chance(.7);const extra=k.slice(1).sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*2));extra.forEach(x=>S[x]=chance(.8));if(!k.some(x=>S[x]))S.tpost=true;
+ ui();thumbs();render()};
+$('back').onclick=()=>{if(!HIST.length)return;Object.assign(S,JSON.parse(HIST.pop()));$('back').disabled=!HIST.length;ui();thumbs();render()};
 $('copy').onclick=async()=>{const b=$('copy');try{const blob=await new Promise(r=>CV.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copied!'}catch(e){b.textContent='Not allowed — right-click'}setTimeout(()=>b.textContent='Copy image',2500)};
 fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok);if(HOSTED)return fetch('/api/backgrounds').then(r=>r.json()).then(l=>{LIB=l;thumbs()})}).catch(()=>{});
 ui();thumbs();render();
