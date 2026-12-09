@@ -88,7 +88,7 @@ const getHoly = async () => {
         fs.writeFileSync(HOLY_INFO, JSON.stringify(have, null, 1));
         log('holy saved', title, '—', lic);
       } catch (e) { log('holy error', title, e.message); }
-      await new Promise(r => setTimeout(r, 1200));
+      await new Promise(r => setTimeout(r, 4000));
     }
   } finally { HOLY_BUSY = false; }
 };
