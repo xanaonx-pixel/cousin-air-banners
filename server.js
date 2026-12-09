@@ -1,6 +1,6 @@
 // Cousin Air Banners — small server: serves the site and looks up NFT images by number.
 // Needs Node 18+. Put SHYFT_KEY=your_key in a .env file next to this script, then: node server.js (open http://localhost:8080)
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 // Reads keys from a .env file next to this script (KEY=value per line), if present
 try { for (const l of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; } } catch {}
 
@@ -94,8 +94,14 @@ http.createServer(async (req, res) => {
       if (!fs.existsSync(file)) {
         const src = await imageUrl(coll, n);
         const r = await fetch(src); if (!r.ok) throw new Error('Image download failed (' + r.status + ')');
-        fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
-        fs.writeFileSync(file + '.type', r.headers.get('content-type') || 'image/png');
+        const raw = file + '.raw';
+        fs.writeFileSync(raw, Buffer.from(await r.arrayBuffer()));
+        try { // shrink to 512px JPEG (needs ImageMagick); keeps downloads small
+          execFileSync('convert', [raw + '[0]', '-resize', '512x512>', '-quality', '88', 'jpg:' + file], { timeout: 20000 });
+          fs.writeFileSync(file + '.type', 'image/jpeg'); fs.unlinkSync(raw);
+        } catch (e) {
+          fs.renameSync(raw, file); fs.writeFileSync(file + '.type', r.headers.get('content-type') || 'image/png');
+        }
         log('cached', coll, n);
       }
       const buf = fs.readFileSync(file);
