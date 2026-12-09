@@ -261,7 +261,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <canvas id="viz" width="270" height="44" style="width:100%;height:44px;background:#000;display:block;margin-bottom:4px"></canvas>
 <div id="fmlyr" style="height:34px;overflow:hidden;background:#000;color:#ffd6f5;font:bold 12px Tahoma,Arial,sans-serif;text-align:center;padding:3px 4px;margin-bottom:4px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;line-height:14px">🎤 lyrics show here</div>
 <select id="fmtrack" style="width:100%;margin-bottom:4px" aria-label="Song"><option>Loading songs…</option></select>
-<div style="display:flex;gap:3px;align-items:center"><button id="fmprev" type="button" title="Previous" style="min-width:0;padding:0 6px">⏮</button><button id="fmplay" type="button">► Play</button><button id="fmnext" type="button" title="Next" style="min-width:0;padding:0 6px">⏭</button><button id="fmshuf" type="button" title="Shuffle" style="min-width:0;padding:0 6px">🔀</button><button id="fmloop" type="button" title="Repeat" style="min-width:0;padding:0 6px">🔁</button><input type="range" id="fmvol" min="0" max="100" value="45" style="flex:1" aria-label="Volume"></div>
+<div style="display:flex;gap:3px;align-items:center"><button id="fmprev" type="button" title="Previous" style="min-width:0;padding:0 6px">⏮</button><button id="fmplay" type="button">► Play</button><button id="fmnext" type="button" title="Next" style="min-width:0;padding:0 6px">⏭</button><button id="fmshuf" type="button" title="Shuffle" style="min-width:0;padding:0 6px">Mix</button><button id="fmloop" type="button" title="Repeat all" style="min-width:0;padding:0 6px;font-weight:bold">Loop</button><input type="range" id="fmvol" min="0" max="100" value="45" style="flex:1" aria-label="Volume"></div>
 <div style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:10px"><span id="fmt">0:00</span><input type="range" id="fmseek" min="0" max="1000" value="0" style="flex:1" aria-label="Seek"><span id="fmd">0:00</span></div>
 <p id="fmcredit" style="margin:4px 0 0;font-size:10px">Songs with vocals · free (CC0, no copyright)</p></div></div>
 <div class="window" id="ctx" role="menu" aria-label="Menu"><div class="window-body" id="ctxb"></div></div>
@@ -1080,7 +1080,7 @@ setTimeout(prices,800);setInterval(prices,60000);
  $('fmnext').onclick=()=>{init();next()};$('fmprev').onclick=()=>{init();if(audio&&audio.currentTime>4){audio.currentTime=0;return}playIdx(cur-1)};
  $('fmtrack').onchange=e=>{init();playIdx(+e.target.value)};
  $('fmshuf').onclick=()=>{shuf=!shuf;$('fmshuf').style.fontWeight=shuf?'bold':'normal';$('fmshuf').setAttribute('aria-pressed',shuf);ui2(shuf?'♪ shuffle on ♪':'♪ shuffle off ♪')};
- $('fmloop').onclick=()=>{rep=!rep;$('fmloop').textContent=rep?'🔁':'➡️';$('fmloop').title=rep?'Repeat all':'Play once'};
+ $('fmloop').onclick=()=>{rep=!rep;$('fmloop').style.fontWeight=rep?'bold':'normal';$('fmloop').title=rep?'Repeat all':'Play once';ui2(rep?'♪ repeat on ♪':'♪ repeat off ♪')};
  $('fmseek').oninput=e=>{if(audio&&audio.duration)audio.currentTime=e.target.value/1000*audio.duration};
  $('fmvol').oninput=e=>{if(master)master.gain.value=e.target.value/100};
  load();
