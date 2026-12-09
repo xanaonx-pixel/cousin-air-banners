@@ -69,7 +69,10 @@ h1{margin:0;font:700 clamp(24px,4vw,30px)/1.1 Tahoma,Arial,sans-serif;color:var(
 <optgroup label="Scenes"><option value="sunset">Desert sunset</option><option value="mountain">Mountain lake</option><option value="city">Night city</option><option value="casino">Neon casino</option><option value="street">Dusk street</option></optgroup>
 <optgroup label="Old desktop"><option value="hills">Green hills</option><option value="teal">Teal desktop</option><option value="aqua">Aqua swoosh</option><option value="bubbles">Y2K bubbles</option></optgroup>
 <optgroup label="From your NFT"><option value="nft">NFT background color</option></optgroup>
+<optgroup label="Your image"><option value="upload">Upload a background…</option></optgroup>
+<optgroup label="Library" id="lib"></optgroup>
 </select></div></div>
+<div class="fr" id="bgrow" hidden><label for="bgfile">BG file</label><div><input type="file" id="bgfile" accept="image/*"><span class="msg">Use pictures you made or that are free to use.</span></div></div>
 <div class="fr"><label for="size">Size</label><div><select id="size"><option value="1500x500">X header 1500×500</option><option value="1584x396">LinkedIn 1584×396</option></select></div></div>
 <div class="fr"><span>Options</span><div class="chk"><label><input type="checkbox" id="safe" checked> clear bottom-left for pfp</label><label><input type="checkbox" id="tilt"> spoiler stamp</label></div></div>
 <div class="fr"><span></span><div class="inl"><button type="submit" class="btn" style="font-weight:700">Post</button><button type="button" class="btn" id="rnd">Random greentext</button></div></div>
@@ -110,8 +113,9 @@ const ST={
 const GT=[['>be me','>buy a cousin','>floor dips','>buy another one','>mfw I am the floor now'],['>wake up','>check wallet','>still holding','>gm anyway'],['>wife asks where the money went','>show her the jpeg','>she gets it now','>she doesn\'t get it'],['>tfw no rare traits','>still my favorite','>never selling'],['>post cousin','>get banner','>leave thread','>come back tomorrow']];
 const RP=[['nice cousin anon','checked','where did you get that background','post more'],['based and floor-pilled','this is the one','stop posting my cousin'],['saved','kek','anon you have taste']];
 const DEF={name:'',coll:'rcc',num:'',subj:'Cousin General',com:GT[0].join('\n'),reps:RP[0].join('\n'),sty:'peach',bgs:'board',size:'1500x500',safe:true,tilt:false};
-let S=Object.assign({},DEF),IMG=null,HOSTED=false,POSTS=[];
+let BGIMG=null,S=Object.assign({},DEF),IMG=null,HOSTED=false,POSTS=[];
 try{Object.assign(S,JSON.parse(localStorage.getItem('czboard')||'{}'))}catch(e){}
+if(S.bgs==='upload'||String(S.bgs).startsWith('lib:'))S.bgs='board';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const keep=()=>{try{localStorage.setItem('czboard',JSON.stringify(S))}catch(e){}};
 const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className='msg '+c};
@@ -129,6 +133,7 @@ function nftColor(){if(!IMG)return null;const t=document.createElement('canvas')
 function paintBG(c,W,H,T){
  const k=S.bgs,R=rng(42),u=H/500;
  if(k==='board')return false;
+ if(k==='upload'||k.startsWith('lib:')){if(!BGIMG){c.fillStyle=T.bg;c.fillRect(0,0,W,H);return false}cover(c,BGIMG,0,0,W,H);return true}
  if(k==='nft'){const col=nftColor();if(!col){c.fillStyle=T.bg;c.fillRect(0,0,W,H);return false}const [r,g,b]=col,dk=`rgb(${r*.78|0},${g*.78|0},${b*.78|0})`;c.fillStyle=grad(c,H,[`rgb(${r},${g},${b})`,dk]);c.fillRect(0,0,W,H);c.globalAlpha=.08;c.fillStyle='#fff';for(let y=0;y<H;y+=6*u)c.fillRect(0,y,W,2*u);c.globalAlpha=1;return true}
  if(k==='sunset'){c.fillStyle=grad(c,H,['#ff7e5f','#ffb36b','#ffe3a3']);c.fillRect(0,0,W,H);c.fillStyle='#fff3c4';c.beginPath();c.arc(W*.8,H*.62,H*.22,0,7);c.fill();
   c.fillStyle='#b4553f';c.beginPath();c.moveTo(0,H*.72);c.lineTo(W*.12,H*.72);c.lineTo(W*.14,H*.5);c.lineTo(W*.3,H*.5);c.lineTo(W*.32,H*.72);c.lineTo(W*.55,H*.74);c.lineTo(W*.58,H*.58);c.lineTo(W*.68,H*.58);c.lineTo(W*.7,H*.74);c.lineTo(W,H*.74);c.lineTo(W,H);c.lineTo(0,H);c.fill();
@@ -212,10 +217,14 @@ async function find(){
  try{const r=await fetch(`/api/${S.coll}/${n}`);if(!r.ok)throw new Error(await r.text()||r.status);setImg(URL.createObjectURL(await r.blob()));msg(`Got ${C.n} #${n}`,'ok')}
  catch(e){msg('404: '+String(e.message||e).slice(0,70),'err')}finally{$('find').disabled=false}
 }
-fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok)}).catch(()=>{});
+fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok);if(!HOSTED)return;
+ fetch('/api/backgrounds').then(r=>r.json()).then(list=>{const g=$('lib');g.replaceChildren(...list.map(n=>{const o=document.createElement('option');o.value='lib:'+n;o.textContent=n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');return o}));g.hidden=!list.length})}).catch(()=>{});
 for(const k of F)$(k).oninput=e=>{S[k]=e.target.value;keep()};
 $('coll').onchange=e=>{S.coll=e.target.value;ui();keep()};
-for(const k of ['sty','bgs','size'])$(k).onchange=e=>{S[k]=e.target.value;keep();if(POSTS.length)post()};
+for(const k of ['sty','size'])$(k).onchange=e=>{S[k]=e.target.value;keep();if(POSTS.length)post()};
+$('bgs').onchange=e=>{S.bgs=e.target.value;$('bgrow').hidden=S.bgs!=='upload';BGIMG=null;keep();
+ if(S.bgs.startsWith('lib:')){const im=new Image();im.onload=()=>{BGIMG=im;post()};im.src='/backgrounds/'+encodeURIComponent(S.bgs.slice(4))}else if(S.bgs==='upload')$('bgfile').click();else if(POSTS.length)post()};
+$('bgfile').onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{BGIMG=im;post()};im.src=URL.createObjectURL(f)};
 for(const k of ['safe','tilt'])$(k).onchange=e=>{S[k]=e.target.checked;keep();if(POSTS.length)post()};
 $('find').onclick=find;$('num').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
 $('file').onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))setImg(URL.createObjectURL(f))};

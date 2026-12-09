@@ -6,8 +6,8 @@ const PORT = process.env.PORT || 8080;
 const HELIUS_KEY = process.env.HELIUS_KEY || '';             // free key from helius.dev (needed for Retardio Classic)
 const RCC_COLLECTION = process.env.RCC_COLLECTION || '';     // optional: collection address; found automatically if empty
 const RCC_SEED_MINT = process.env.RCC_SEED_MINT || 'FzTuiB4A6iaNurBuMzcZubMfEkAJxfqtDs2B6xcyWKkb'; // one Retardio Cousins Classic mint
-const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs');
-for (const d of [CACHE, LOGS]) fs.mkdirSync(d, { recursive: true });
+const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds');
+for (const d of [CACHE, LOGS, BGS]) fs.mkdirSync(d, { recursive: true });
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
 
 const rpc = async (method, params) => {
@@ -71,6 +71,18 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
     if (u.pathname === '/api/ping') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
+    if (u.pathname === '/api/backgrounds') {
+      const list = fs.readdirSync(BGS).filter(f => /\.(png|jpe?g|webp|gif)$/i.test(f)).sort();
+      res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify(list));
+    }
+    const bg = u.pathname.match(/^\/backgrounds\/([^/]+)$/);
+    if (bg) {
+      const name = path.basename(decodeURIComponent(bg[1])), file = path.join(BGS, name);
+      if (!/\.(png|jpe?g|webp|gif)$/i.test(name) || !fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
+      const ext = name.split('.').pop().toLowerCase();
+      res.writeHead(200, { 'content-type': { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }[ext] });
+      return fs.createReadStream(file).pipe(res);
+    }
     const m = u.pathname.match(/^\/api\/(milady|rcc)\/(\d{1,5})$/);
     if (m) {
       const [, coll, n] = m, file = path.join(CACHE, `${coll}-${n}.img`);

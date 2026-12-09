@@ -25,3 +25,8 @@ Open http://localhost:8080
 - `PORT` — optional, default 8080.
 
 Images are cached in `cache/`, logs go to `logs/server.log`.
+
+## Backgrounds
+
+- Pick "Upload a background…" to use any picture from your device.
+- Or put PNG/JPG/WEBP/GIF files in the `backgrounds/` folder; they show under Background > Library when the server runs.
