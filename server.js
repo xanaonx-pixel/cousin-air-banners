@@ -1,6 +1,6 @@
 // Retardio Banners — small server: serves the site and looks up NFT images by number.
 // Needs Node 18+. Put SHYFT_KEY=your_key in a .env file next to this script, then: node server.js (open http://localhost:8080)
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync, execFile } = require('child_process');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync, spawn } = require('child_process');
 // Reads keys from a .env file next to this script (KEY=value per line), if present
 try { for (const l of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; } } catch {}
 
@@ -96,10 +96,24 @@ setTimeout(getHoly, 3000);
 
 // ===== "Remove NFT background": AI cut-out with rembg (set up once with setup-cutout.sh) =====
 const CUT_PY = process.env.CUT_PY || '/opt/rembg/bin/python', CUT_MODEL = process.env.CUT_MODEL || 'isnet-general-use';
-let cutChain = Promise.resolve();
-const runCut = (inp, out) => (cutChain = cutChain.catch(() => {}).then(() => new Promise((ok, bad) =>
-  execFile(CUT_PY, [path.join(DIR, 'cutout.py'), inp, out, CUT_MODEL], { timeout: 240000, env: { ...process.env, U2NET_HOME: process.env.U2NET_HOME || '/opt/rembg/models' } },
-    (e, so, se) => (e ? bad(new Error(String(se || e.message).slice(-300))) : ok())))));
+let cutChain = Promise.resolve(), CW = null, cwIdle = 0;
+// The AI stays loaded for 10 minutes after the last use, so only the first picture is slow.
+const cutWorker = () => {
+  if (CW && !CW.dead) return CW;
+  const p = spawn(CUT_PY, [path.join(DIR, 'cutout.py'), '--serve', CUT_MODEL], { env: { ...process.env, U2NET_HOME: process.env.U2NET_HOME || '/opt/rembg/models' } });
+  const w = { p, buf: '', wait: [], dead: false };
+  p.stdout.on('data', d => { w.buf += d; let i; while ((i = w.buf.indexOf('\n')) >= 0) { const line = w.buf.slice(0, i); w.buf = w.buf.slice(i + 1); const cb = w.wait.shift(); if (cb) cb(line); } });
+  p.stderr.on('data', () => {});
+  p.on('exit', () => { w.dead = true; w.wait.splice(0).forEach(cb => cb('err AI worker stopped')); });
+  p.on('error', () => { w.dead = true; });
+  log('cutout: AI worker started'); return (CW = w);
+};
+const runCut = (inp, out) => (cutChain = cutChain.catch(() => {}).then(() => new Promise((ok, bad) => {
+  const w = cutWorker(); clearTimeout(cwIdle);
+  const to = setTimeout(() => { bad(new Error('timeout')); try { w.p.kill(); } catch {} }, 240000);
+  w.wait.push(line => { clearTimeout(to); cwIdle = setTimeout(() => { try { w.p.kill(); log('cutout: AI worker resting'); } catch {} }, 600000); line.startsWith('ok') ? ok() : bad(new Error(line)); });
+  w.p.stdin.write(inp + '\t' + out + '\n');
+})));
 
 const rpc = async (method, params) => {
   if (!RPC_URL) throw new Error('No Solana key yet: put SHYFT_KEY=... in the .env file');
