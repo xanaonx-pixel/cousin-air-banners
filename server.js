@@ -28,7 +28,7 @@ try { RCC = JSON.parse(fs.readFileSync(RCC_FILE, 'utf8')); } catch {}
 // Builds "number -> image" from the collection's public metadata files (no key needed).
 // Each file N.json has an image whose file name ends with the real NFT number, e.g. ...-2273.jpg
 const RCC_META_BASE = process.env.RCC_META_BASE || 'https://pre.pinit.io/ipfs/QmREPG4azWSxRuWWKXry51rY6VW3WfLHqwp2g9Nfx7V4r6';
-let building = null;
+let building = null, PRICE = null;
 async function rccIndex() {
   if (RCC && Object.keys(RCC).length) return RCC;
   if (building) return building;
@@ -66,6 +66,11 @@ async function imageUrl(coll, n) {
     if (meta && meta.image) return meta.image.replace(/^ipfs:\/\//, 'https://ipfs.io/ipfs/');
     throw new Error('Milady #' + n + ' not found');
   }
+  if (coll === 'remilio') {
+    const meta = await fetch(`https://remilio.org/remilio/json/${n}`).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (meta && meta.image) return meta.image.replace(/^ipfs:\/\//, 'https://ipfs.io/ipfs/');
+    throw new Error('Remilio #' + n + ' not found');
+  }
   if (coll === 'rcc') {
     const idx = await rccIndex(); if (!idx[n]) throw new Error('Retardio Classic #' + n + ' not found');
     return idx[n].replace(/^ipfs:\/\//, 'https://ipfs.io/ipfs/');
@@ -76,6 +81,14 @@ async function imageUrl(coll, n) {
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
+    if (u.pathname === '/api/price') { // live token prices from DEX Screener, cached 60s
+      if (!PRICE || Date.now() - PRICE.t > 60000) {
+        const get = async (chain, pair) => { const j = await fetch(`https://api.dexscreener.com/latest/dex/pairs/${chain}/${pair}`).then(r => r.json()); const p = (j.pairs || [])[0] || {}; return { price: +p.priceUsd || 0, chg: (p.priceChange || {}).h24 ?? null, mcap: p.marketCap || p.fdv || 0, vol: (p.volume || {}).h24 || 0, url: p.url }; };
+        const [retardio, cult] = await Promise.all([get('solana', '98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh').catch(() => null), get('ethereum', '0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2').catch(() => null)]);
+        PRICE = { t: Date.now(), data: { retardio, cult } };
+      }
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(PRICE.data));
+    }
     if (u.pathname === '/api/ping') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
     if (u.pathname === '/api/backgrounds') {
       const list = fs.readdirSync(BGS).filter(f => /\.(png|jpe?g|webp|gif)$/i.test(f)).sort();
@@ -90,7 +103,7 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' }[ext], 'content-length': buf.length });
       return res.end(buf);
     }
-    const m = u.pathname.match(/^\/api\/(milady|rcc)\/(\d{1,5})$/);
+    const m = u.pathname.match(/^\/api\/(milady|rcc|remilio)\/(\d{1,5})$/);
     if (m) {
       const [, coll, n] = m, file = path.join(CACHE, `${coll}-${n}.img`);
       if (!fs.existsSync(file)) {
