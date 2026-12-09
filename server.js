@@ -94,12 +94,13 @@ http.createServer(async (req, res) => {
       if (!fs.existsSync(file)) {
         const src = await imageUrl(coll, n);
         const r = await fetch(src); if (!r.ok) throw new Error('Image download failed (' + r.status + ')');
-        const raw = file + '.raw';
+        const raw = file + '-download';
         fs.writeFileSync(raw, Buffer.from(await r.arrayBuffer()));
         try { // shrink to 512px JPEG (needs ImageMagick); keeps downloads small
           execFileSync('convert', [raw + '[0]', '-resize', '512x512>', '-quality', '88', 'jpg:' + file], { timeout: 20000 });
           fs.writeFileSync(file + '.type', 'image/jpeg'); fs.unlinkSync(raw);
         } catch (e) {
+          log('shrink failed', coll, n, String(e.message).slice(0, 120));
           fs.renameSync(raw, file); fs.writeFileSync(file + '.type', r.headers.get('content-type') || 'image/png');
         }
         log('cached', coll, n);
