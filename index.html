@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cousin banners</title>
-<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Display Properties dialog with a CRT monitor preview.">
+<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Windows 98 Display Properties dialog with the banner shown large at the top.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
 <style>
 /* VOICE: late-90s desktop, deadpan, a little cursed, cute in places
@@ -21,22 +21,18 @@ body{margin:0;background:#000;color:#000;overflow-x:clip;min-height:100vh;paddin
 </head>
 <body>
 <style>
-.win{max-width:1060px;margin:0 auto}
+.win{max-width:1280px;margin:0 auto}
 .title-bar{background:linear-gradient(90deg,#000080,#1084d0)}
 .menu{display:flex;gap:14px;padding:2px 4px 6px;font-size:12px}.menu u{text-decoration:underline}
-.mon{display:grid;justify-items:center;padding:8px 0 4px}
-.bezel{width:min(100%,860px);background:linear-gradient(#e6e1d3,#c9c2ad);border-radius:14px 14px 10px 10px;padding:16px 18px 26px;box-shadow:inset -3px -3px 0 #8d866f,inset 3px 3px 0 #fff;position:relative}
-.bezel::after{content:'';position:absolute;right:22px;bottom:8px;width:10px;height:6px;background:#3c3;box-shadow:0 0 6px #3c3}
-.screen{background:#000;padding:6px;border-radius:6px;box-shadow:inset 0 0 18px #000}
-.screen img{display:block;width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;background:#111}
-.stand{width:28%;height:16px;background:linear-gradient(#c9c2ad,#a69f88);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.screen{background:#000;padding:2px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;margin:4px 0 2px}
+.screen img{display:block;width:100%;height:auto;aspect-ratio:3/1;background:#111}
 .hint{text-align:center;font-size:11px;margin:6px 0 2px}
 </style>
 <div class="window win">
 <div class="title-bar"><div class="title-bar-text">✨ cousin banners — Display Properties ✨</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
 <div class="window-body">
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-<div class="mon"><div class="bezel"><div class="screen"><img id="out" alt="Banner preview"></div></div><div class="stand"></div></div>
+<div class="screen"><img id="out" alt="Banner preview"></div>
 <div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
 
 <style>
@@ -92,6 +88,10 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="field-row"><input type="checkbox" id="scan"><label for="scan">CRT scanlines</label></div>
 <div class="field-row"><input type="checkbox" id="spark" checked><label for="spark">Sparkles</label></div>
 </fieldset>
+<fieldset><legend>NFT layout</legend>
+<div class="f"><label for="nlay">How your NFTs sit on the banner</label><select id="nlay"><option value="win">Image windows (Win98)</option><option value="pol">Polaroids</option><option value="row">Clean row</option><option value="none">Hidden (only in the post)</option></select></div>
+<p style="margin:0;font-size:11px">Tip: “NFT zoom blur” background + Image windows looks cleanest.</p>
+</fieldset>
 <fieldset><legend>Post card</legend>
 <div class="f"><label for="card">Style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option></select></div>
 <div class="f"><label for="pos">Position</label><select id="pos"><option value="r">Text on the right</option><option value="l">Text on the left</option></select></div>
@@ -140,9 +140,9 @@ const POOL=[
 const pickLines=n=>{const a=[...POOL].sort(()=>Math.random()-.5);return a.slice(0,n)};
 
 const BGS=[['chaos','4chan chaos'],['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nftext','NFT background (wide)'],['nftzoom','NFT zoom blur'],['nft','NFT colour'],['upload','Your picture']];
-const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftext',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
+const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'win',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
 let S=Object.assign({},DEF),IMGS=[],IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
-try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5)Object.assign(S,sv)}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
 if(!Array.isArray(S.slots)||!S.slots.length)S.slots=[{coll:S.coll||'rcc',num:S.num||''}];S.slots=S.slots.slice(0,4);
 if(S.bgs==='upload'||String(S.bgs).startsWith('lib:')||S.bgs==='mountain'){S.bgs='nftext';S.pos='r'}
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem('cousinbanners98',JSON.stringify(S))}catch(e){}};
@@ -320,6 +320,23 @@ function drawPost(c,[X,Y,W,H],lines,u){
  c.font=`${fs}px Arial, sans-serif`;let ly=ty+fs*1.2;const lx=tx+thumb+padX;
  for(const [l,raw] of wl.slice(0,maxL)){c.fillStyle=raw.startsWith('>>')?K.ql:raw.startsWith('>')?K.green:K.txt;c.fillText(l,lx,ly);ly+=lh}
 }
+function drawNFTs(c,[X,Y,RW,RH],u){
+ const items=IMGS.map((im,i)=>im?{im,sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return;
+ const mode=S.nlay,ov=mode==='row'?-.06:.16,tb=mode==='win'?24*u:0,pad=mode==='pol'?14*u:mode==='win'?5*u:0,bottom=mode==='pol'?46*u:0;
+ let s=Math.min(RH-tb-pad*2-bottom-14*u,(RW)/(n-ov*(n-1))-pad*2);s=Math.max(60*u,s);
+ const step=(s+pad*2)*(1-ov),total=step*(n-1)+s+pad*2,x0=X+(RW-total)/2,R=rng(+S.no||9);
+ items.forEach(({im,sl},i)=>{
+  const fw=s+pad*2,fh=s+tb+pad*2+bottom,x=x0+i*step,y=Y+(RH-fh)/2+(n>1?(i%2?1:-1)*Math.min(18*u,RH-fh>0?(RH-fh)/2:0):0);
+  const C=COLLS[sl.coll]||COLLS.other,name=`${C.f}_${sl.num||'0000'}.jpg`;
+  c.save();
+  if(mode==='pol'){c.translate(x+fw/2,y+fh/2);c.rotate((R()-.5)*.14);c.translate(-fw/2,-fh/2);
+   c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=16*u;c.shadowOffsetY=6*u;c.fillStyle='#fbfaf5';c.fillRect(0,0,fw,fh);c.shadowColor='transparent';
+   c.drawImage(im,pad,pad,s,s);c.fillStyle='#222';c.font=`${Math.min(22*u,s/9)}px "Comic Sans MS", "Segoe Print", cursive`;c.textAlign='center';c.fillText(`#${sl.num||'????'}`,fw/2,pad+s+bottom*.65);c.textAlign='left'}
+  else if(mode==='win'){const top=win98(c,x,y,fw,fh,name,u);c.drawImage(im,x+pad,top+pad,s,s);
+   c.strokeStyle='#808080';c.lineWidth=u;c.strokeRect(x+pad-.5,top+pad-.5,s+1,s+1)}
+  else{c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14*u;c.shadowOffsetY=5*u;c.fillStyle='#fff';c.fillRect(x-2*u,y-2*u,s+4*u,s+4*u);c.shadowColor='transparent';c.drawImage(im,x,y,s,s)}
+  c.restore()});
+}
 function layout(W,H,u,kinds){
  const m=26*u,g=14*u,n=kinds.length,pw=n<=1?Math.min(W*.4,620*u):n===2?W*.46:W*.6;
  const safeX=S.safe?Math.min(W*.2,300*u):0;
@@ -341,6 +358,7 @@ function render(){
  c.imageSmoothingEnabled=false;c.drawImage(background(W,H,S.bgs),0,0,W,H);c.imageSmoothingEnabled=true;
  if(S.scan){c.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4*u)c.fillRect(0,y,W,2*u)}
  if(S.spark){const R=rng(+S.no||5);for(let i=0;i<12;i++){const x=R()*W,y=R()*H;if(x>L.x0-10*u&&x<L.x0+L.pw+10*u)continue;sparkle(c,x,y,(6+R()*14)*u,R()>.5?'#fff':'#fff6a8')}}
+ {const m=26*u,safeX=S.safe?Math.min(W*.2,300*u):0;if(S.nlay!=='none'&&S.bgs!=='nftext'){const r=S.pos==='l'?[L.x0+L.pw+m,m,W-(L.x0+L.pw)-2*m,H-2*m]:[Math.max(m,safeX*.55),m,L.x0-Math.max(m,safeX*.55)-m,H-2*m];drawNFTs(c,r,u)}}
  const all=(S.com||'').split('\n').map(t=>t.trim()).filter(Boolean);const per={post:3,err:3,cmd:3,hack:4};let at=0;
  const take=k=>{const out=[];for(let i=0;i<per[k];i++){if(!all.length)break;out.push(all[(at++)%all.length])}return out};
  for(const k of kinds){const r=L.R[k],ln=take(k);if(k==='post')drawPost(c,r,ln,u);if(k==='err')drawErrors(c,r,ln,u);if(k==='cmd')drawCmd(c,r,ln,u);if(k==='hack')drawHack(c,r,ln,u)}
@@ -372,7 +390,7 @@ async function find(i){
 function ui(){
  slotsUI();
  for(const k of ['name','subj','com'])$(k).value=S[k];
- for(const k of ['dith','card','pos','scale'])$(k).value=S[k];
+ for(const k of ['dith','card','pos','scale','nlay'])$(k).value=S[k];
  $('scan').checked=S.scan;$('spark').checked=S.spark;$('safe').checked=S.safe;
  $('t-post').checked=S.tpost;$('t-err').checked=S.terr;$('t-cmd').checked=S.tcmd;$('t-hack').checked=S.thack;
  document.querySelectorAll('input[name=size]').forEach(r=>r.checked=r.value===S.size);
@@ -391,7 +409,7 @@ $('tabs').onclick=e=>{const a=e.target.closest('[data-t]');if(!a)return;e.preven
  document.querySelectorAll('#tabs [role=tab]').forEach(li=>li.setAttribute('aria-selected',li.contains(a)));
  for(const t of ['post','bg','out'])$('p-'+t).hidden=t!==a.dataset.t};
 for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
-for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;render()};
+for(const k of ['card','pos','nlay'])$(k).onchange=e=>{S[k]=e.target.value;render()};
 $('scale').oninput=e=>{S.scale=+e.target.value;render()};
 $('dith').onchange=e=>{S.dith=e.target.value;thumbs();render()};
 for(const k of ['scan','spark','safe'])$(k).onchange=e=>{S[k]=e.target.checked;render()};
