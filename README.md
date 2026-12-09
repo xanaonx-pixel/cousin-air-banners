@@ -20,7 +20,7 @@ node server.js
 
 Open http://localhost:8080
 
-- `SHYFT_KEY` (free, shyft.to) or `HELIUS_KEY` — needed for Retardio Cousins Classic lookups. Put it in a `.env` file next to server.js. Milady works without it.
+- No API key needed: Retardio Cousins Classic images come from the collection's public metadata (indexed once into `cache/rcc.json`), Milady from miladymaker.net.
 - `RCC_COLLECTION` — optional, Retardio Cousins Classic collection address (found automatically if empty).
 - `PORT` — optional, default 8080.
 

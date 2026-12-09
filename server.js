@@ -8,8 +8,6 @@ const PORT = process.env.PORT || 8080;
 const HELIUS_KEY = process.env.HELIUS_KEY || '';             // key from helius.dev, or
 const SHYFT_KEY = process.env.SHYFT_KEY || '';               // free key from shyft.to (either one works for Retardio Classic)
 const RPC_URL = process.env.RPC_URL || (SHYFT_KEY ? `https://rpc.shyft.to?api_key=${SHYFT_KEY}` : HELIUS_KEY ? `https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}` : '');
-const RCC_COLLECTION = process.env.RCC_COLLECTION || '';     // optional: collection address; found automatically if empty
-const RCC_SEED_MINT = process.env.RCC_SEED_MINT || 'FzTuiB4A6iaNurBuMzcZubMfEkAJxfqtDs2B6xcyWKkb'; // one Retardio Cousins Classic mint
 const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds');
 for (const d of [CACHE, LOGS, BGS]) fs.mkdirSync(d, { recursive: true });
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
@@ -27,32 +25,36 @@ const rpc = async (method, params) => {
 let RCC = null;
 const RCC_FILE = path.join(CACHE, 'rcc.json');
 try { RCC = JSON.parse(fs.readFileSync(RCC_FILE, 'utf8')); } catch {}
+// Builds "number -> image" from the collection's public metadata files (no key needed).
+// Each file N.json has an image whose file name ends with the real NFT number, e.g. ...-2273.jpg
+const RCC_META_BASE = process.env.RCC_META_BASE || 'https://pre.pinit.io/ipfs/QmREPG4azWSxRuWWKXry51rY6VW3WfLHqwp2g9Nfx7V4r6';
+let building = null;
 async function rccIndex() {
   if (RCC && Object.keys(RCC).length) return RCC;
-  let group = { key: 'collection', value: RCC_COLLECTION };
-  if (!group.value) {
-    const a = await rpc('getAsset', { id: RCC_SEED_MINT });
-    const g = (a.grouping || []).find(x => x.group_key === 'collection');
-    if (g) group.value = g.group_value;
-    else { const cr = (a.creators || []).find(c => c.verified) || (a.creators || [])[0]; group = { key: 'creator', value: cr && cr.address }; }
-    if (!group.value) throw new Error('Could not find the collection; set RCC_COLLECTION');
-    log('RCC group', group.key, group.value);
-  }
-  const idx = {};
-  for (let page = 1; page < 20; page++) {
-    const res = group.key === 'collection'
-      ? await rpc('getAssetsByGroup', { groupKey: 'collection', groupValue: group.value, page, limit: 1000 })
-      : await rpc('getAssetsByCreator', { creatorAddress: group.value, onlyVerified: true, page, limit: 1000 });
-    for (const it of res.items || []) {
-      const name = it.content?.metadata?.name || '', m = name.match(/#\s*(\d+)\s*$/);
-      const img = it.content?.links?.image || it.content?.files?.[0]?.cdn_uri || it.content?.files?.[0]?.uri;
-      if (m && img) idx[m[1]] = img;
+  if (building) return building;
+  building = (async () => {
+    const idx = {}; let misses = 0, i = 0; log('RCC index: building from metadata…');
+    while (misses < 15 && i < 6000) {
+      const batch = Array.from({ length: 12 }, (_, k) => i + k); i += 12;
+      const res = await Promise.all(batch.map(async n => {
+        for (let t = 0; t < 3; t++) {
+          try { const r = await fetch(`${RCC_META_BASE}/${n}.json`); if (r.status === 404) return null; if (!r.ok) throw 0; return await r.json(); }
+          catch { await new Promise(z => setTimeout(z, 800)); }
+        }
+        return undefined;
+      }));
+      for (const m of res) {
+        if (m === null) { misses++; continue; }
+        if (!m) continue;
+        const img = m.image || '', num = (img.match(/-(\d+)\.\w+(\?.*)?$/) || (m.name || '').match(/#\s*(\d+)/) || [])[1];
+        if (num && img) idx[String(+num)] = img;
+      }
     }
-    if (!res.items || res.items.length < 1000) break;
-  }
-  if (!Object.keys(idx).length) throw new Error('No items found for Retardio Classic');
-  RCC = idx; fs.writeFileSync(RCC_FILE, JSON.stringify(idx)); log('RCC index built:', Object.keys(idx).length, 'items');
-  return idx;
+    if (!Object.keys(idx).length) throw new Error('Could not read Retardio Classic metadata');
+    RCC = idx; fs.writeFileSync(RCC_FILE, JSON.stringify(idx)); log('RCC index built:', Object.keys(idx).length, 'items');
+    return idx;
+  })();
+  try { return await building; } finally { building = null; }
 }
 
 async function imageUrl(coll, n) {
