@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cousin banners</title>
-<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Windows 98 Display Properties dialog with the banner shown large at the top.">
+<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Windows 98 dialog with the banner shown large at the top; drag the NFTs and text boxes on the banner to move them, and it links to the collections and token charts.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
 <style>
 /* VOICE: late-90s desktop, deadpan, a little cursed, cute in places
@@ -24,15 +24,32 @@ body{margin:0;background:#000;color:#000;overflow-x:clip;min-height:100vh;paddin
 .win{max-width:1280px;margin:0 auto}
 .title-bar{background:linear-gradient(90deg,#000080,#1084d0)}
 .menu{display:flex;gap:14px;padding:2px 4px 6px;font-size:12px}.menu u{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:3px 4px;margin-bottom:6px;font-size:11px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080}
+.links a{color:#000;text-decoration:none;padding:2px 6px;border:1px solid transparent;white-space:nowrap}
+.links a:hover,.links a:focus-visible{border-color:#fff #808080 #808080 #fff;outline:none;background:#d4d0c8}
+.links .grp{margin-left:6px;color:#444}
 .screen{background:#000;padding:2px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a;margin:4px 0 2px}
-.screen img{display:block;width:100%;height:auto;aspect-ratio:3/1;background:#111}
+.screen canvas{display:block;width:100%;height:auto;background:#111;touch-action:none}
+.tip{text-align:center;font-size:11px;margin:2px 0 6px;color:#222}
 .hint{text-align:center;font-size:11px;margin:6px 0 2px}
 </style>
 <div class="window win">
 <div class="title-bar"><div class="title-bar-text">✨ cousin banners — Display Properties ✨</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
 <div class="window-body">
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-<div class="screen"><img id="out" alt="Banner preview"></div>
+<div class="links" role="navigation" aria-label="Links"><b>Links</b>
+<span class="grp">Retardio:</span>
+<a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Cousins Classic · Magic Eden</a>
+<a href="https://www.tensor.trade/trade/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">Tensor</a>
+<a href="https://dexscreener.com/solana/6ogzhhzdrqr9pgv6hz2mnze7urzbmafybbwuyp1fhitx" target="_blank" rel="noopener noreferrer">📈 $RETARDIO · DEX Screener</a>
+<a href="https://www.retardio.xyz/" target="_blank" rel="noopener noreferrer">retardio.xyz</a>
+<span class="grp">Milady:</span>
+<a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker · OpenSea</a>
+<a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT · DEX Screener</a>
+<a href="https://miladymaker.net/" target="_blank" rel="noopener noreferrer">miladymaker.net</a>
+</div>
+<div class="screen"><canvas id="out" width="1500" height="500" aria-label="Banner preview — drag things to move them"></canvas></div>
+<p class="tip" id="tip">Drag the NFTs or any box to move it · scroll on the NFTs to resize them · double-click a box to edit its text · keys: <b>G</b> generate, <b>Z</b> back, <b>D</b> download</p>
 <div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled>◀ Previous</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
 
 <style>
@@ -95,6 +112,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <fieldset><legend>Post card</legend>
 <div class="f"><label for="card">Style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option></select></div>
 <div class="f"><label for="pos">Position</label><select id="pos"><option value="r">Text on the right</option><option value="l">Text on the left</option></select></div>
+<div class="r"><button id="resetpos" type="button">↺ Reset positions</button></div>
 <div class="f"><label for="scale">Text size</label><input type="range" id="scale" min="70" max="130" value="100"></div>
 </fieldset>
 </div>
@@ -104,6 +122,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="field-row"><input type="radio" name="size" id="s2" value="1584x396"><label for="s2">LinkedIn 1584×396</label></div>
 <div class="field-row"><input type="radio" name="size" id="s3" value="1920x480"><label for="s3">Discord / YouTube 1920×480</label></div>
 <div class="field-row"><input type="checkbox" id="safe" checked><label for="safe">Keep bottom-left clear for profile picture</label></div>
+<div class="field-row"><input type="checkbox" id="snd" checked><label for="snd">Sound effects</label></div>
 </fieldset>
 <fieldset><legend>Save</legend>
 <p style="margin:0;font-size:12px">Right-click the monitor screen → <b>Save image as…</b><br>On phone: long-press it.</p>
@@ -140,9 +159,9 @@ const POOL=[
 const pickLines=n=>{const a=[...POOL].sort(()=>Math.random()-.5);return a.slice(0,n)};
 
 const BGS=[['nftzoom','NFT zoom blur'],['nftext','NFT background (wide)']];
-const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
-let S=Object.assign({},DEF),IMGS=[],IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
-try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);if(!['nftzoom','nftext'].includes(S.bgs))S.bgs='nftzoom';if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
+const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',off:{},nsc:1,snd:true,dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
+let S=Object.assign({},DEF),IMGS=[],IMG=null,BGIMG=null,BGC=null,RECTS=[],HOVER=null,DRAG=null,RAF=0,IMGID=0,HOSTED=false,CV=null,LIB=[];
+try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);S.off=S.off||{};S.nsc=S.nsc||1;if(S.snd===undefined)S.snd=true;if(!['nftzoom','nftext'].includes(S.bgs))S.bgs='nftzoom';if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
 if(!Array.isArray(S.slots)||!S.slots.length)S.slots=[{coll:S.coll||'rcc',num:S.num||''}];S.slots=S.slots.slice(0,4);
 if(S.bgs==='upload'||String(S.bgs).startsWith('lib:')||S.bgs==='mountain'){S.bgs='nftext';S.pos='r'}
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem('cousinbanners98',JSON.stringify(S))}catch(e){}};
@@ -321,13 +340,13 @@ function drawPost(c,[X,Y,W,H],lines,u){
  for(const [l,raw] of wl.slice(0,maxL)){c.fillStyle=raw.startsWith('>>')?K.ql:raw.startsWith('>')?K.green:K.txt;c.fillText(l,lx,ly);ly+=lh}
 }
 function drawNFTs(c,[X,Y,RW,RH],u){
- const items=IMGS.map((im,i)=>im?{im,sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return;
+ const items=IMGS.map((im,i)=>im?{im,sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return null;
  const mode=S.nlay,ov=({row:-.06,circle:.08,sticker:.1,round:.06,plain:.1})[mode]??.16,tb=mode==='win'?24*u:0,pad=mode==='pol'?14*u:mode==='win'?5*u:mode==='sticker'?8*u:0,bottom=mode==='pol'?46*u:0;
- let s=Math.min(RH-tb-pad*2-bottom-14*u,(RW)/(n-ov*(n-1))-pad*2);s=Math.max(60*u,s);
- const step=(s+pad*2)*(1-ov),total=step*(n-1)+s+pad*2,x0=X+(RW-total)/2,R=rng(+S.no||9);
+ let s=Math.min(RH-tb-pad*2-bottom-14*u,(RW)/(n-ov*(n-1))-pad*2);s=Math.max(60*u,s)*(S.nsc||1);
+ const step=(s+pad*2)*(1-ov),total=step*(n-1)+s+pad*2,x0=X+(RW-total)/2,R=rng(+S.no||9);let bb=[1e9,1e9,-1e9,-1e9];
  items.forEach(({im,sl},i)=>{
   const fw=s+pad*2,fh=s+tb+pad*2+bottom,x=x0+i*step,y=Y+(RH-fh)/2+(n>1?(i%2?1:-1)*Math.min(18*u,RH-fh>0?(RH-fh)/2:0):0);
-  const C=COLLS[sl.coll]||COLLS.other,name=`${C.f}_${sl.num||'0000'}.jpg`;
+  const C=COLLS[sl.coll]||COLLS.other,name=`${C.f}_${sl.num||'0000'}.jpg`;bb=[Math.min(bb[0],x),Math.min(bb[1],y),Math.max(bb[2],x+fw),Math.max(bb[3],y+fh)];
   c.save();
   if(mode==='pol'){c.translate(x+fw/2,y+fh/2);c.rotate((R()-.5)*.14);c.translate(-fw/2,-fh/2);
    c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=16*u;c.shadowOffsetY=6*u;c.fillStyle='#fbfaf5';c.fillRect(0,0,fw,fh);c.shadowColor='transparent';
@@ -343,6 +362,7 @@ function drawNFTs(c,[X,Y,RW,RH],u){
    if(mode==='circle'){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=4*u;path();c.stroke()}}
   else{c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14*u;c.shadowOffsetY=5*u;c.fillStyle='#fff';c.fillRect(x-2*u,y-2*u,s+4*u,s+4*u);c.shadowColor='transparent';c.drawImage(im,x,y,s,s)}
   c.restore()});
+ return [bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];
 }
 function layout(W,H,u,kinds){
  const m=26*u,g=14*u,n=kinds.length,pw=n<=1?Math.min(W*.4,620*u):n===2?W*.46:W*.6;
@@ -359,17 +379,18 @@ function layout(W,H,u,kinds){
 function render(){
  const [W,H]=S.size.split('x').map(Number),u=H/500;
  const kinds=[S.tpost&&'post',S.terr&&'err',S.tcmd&&'cmd',S.thack&&'hack'].filter(Boolean);if(!kinds.length)kinds.push('post');
- const L=layout(W,H,u,kinds);
+ const L=layout(W,H,u,kinds);const OF=S.off||{};for(const k of kinds){const o=OF[k];if(o){L.R[k][0]+=o[0];L.R[k][1]+=o[1]}}RECTS=[];
  NREG=S.pos==='l'?1:Math.max(.3,(L.x0-10*u)/W);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- c.imageSmoothingEnabled=false;c.drawImage(background(W,H,S.bgs),0,0,W,H);c.imageSmoothingEnabled=true;
+ const bkey=[S.bgs,S.dith,W,H,NREG.toFixed(3),IMGS.map(im=>im?im._id:0).join(',')].join('|');if(!BGC||BGC.k!==bkey)BGC={k:bkey,c:background(W,H,S.bgs)};
+ c.imageSmoothingEnabled=false;c.drawImage(BGC.c,0,0,W,H);c.imageSmoothingEnabled=true;
  if(S.scan){c.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4*u)c.fillRect(0,y,W,2*u)}
  if(S.spark){const R=rng(+S.no||5);for(let i=0;i<12;i++){const x=R()*W,y=R()*H;if(x>L.x0-10*u&&x<L.x0+L.pw+10*u)continue;sparkle(c,x,y,(6+R()*14)*u,R()>.5?'#fff':'#fff6a8')}}
- {const m=26*u,safeX=S.safe?Math.min(W*.2,300*u):0;if(S.nlay!=='none'&&S.bgs!=='nftext'){const r=S.pos==='l'?[L.x0+L.pw+m,m,W-(L.x0+L.pw)-2*m,H-2*m]:[Math.max(m,safeX*.55),m,L.x0-Math.max(m,safeX*.55)-m,H-2*m];drawNFTs(c,r,u)}}
+ {const m=26*u,safeX=S.safe?Math.min(W*.2,300*u):0;if(S.nlay!=='none'&&S.bgs!=='nftext'){const r=S.pos==='l'?[L.x0+L.pw+m,m,W-(L.x0+L.pw)-2*m,H-2*m]:[Math.max(m,safeX*.55),m,L.x0-Math.max(m,safeX*.55)-m,H-2*m];const o=OF.nft||[0,0];r[0]+=o[0];r[1]+=o[1];const bb=drawNFTs(c,r,u);if(bb)RECTS.push({k:'nft',r:bb})}}
  const all=(S.com||'').split('\n').map(t=>t.trim()).filter(Boolean);const per={post:3,err:3,cmd:3,hack:4};let at=0;
  const take=k=>{const out=[];for(let i=0;i<per[k];i++){if(!all.length)break;out.push(all[(at++)%all.length])}return out};
- for(const k of kinds){const r=L.R[k],ln=take(k);if(k==='post')drawPost(c,r,ln,u);if(k==='err')drawErrors(c,r,ln,u);if(k==='cmd')drawCmd(c,r,ln,u);if(k==='hack')drawHack(c,r,ln,u)}
- CV=cv;$('out').src=cv.toDataURL('image/png');$('out').style.aspectRatio=`${W}/${H}`;
+ for(const k of kinds){const r=L.R[k],ln=take(k);RECTS.push({k,r:[...r]});if(k==='post')drawPost(c,r,ln,u);if(k==='err')drawErrors(c,r,ln,u);if(k==='cmd')drawCmd(c,r,ln,u);if(k==='hack')drawHack(c,r,ln,u)}
+ CV=cv;{const o=$('out');if(o.width!==W||o.height!==H){o.width=W;o.height=H}const oc=o.getContext('2d');oc.drawImage(cv,0,0);if(HOVER){const h=RECTS.find(x=>x.k===HOVER);if(h){oc.save();oc.strokeStyle='#ffe600';oc.lineWidth=3*u;oc.setLineDash([10*u,6*u]);oc.strokeRect(h.r[0]-4*u,h.r[1]-4*u,h.r[2]+8*u,h.r[3]+8*u);oc.restore()}}}
  const n=IMGS.filter(Boolean).length;$('st1').textContent=n?`${n} picture${n>1?'s':''} loaded`:'No picture yet';$('st2').textContent=`${S.slots.map(s=>`${COLLS[s.coll].f} #${s.num||'—'}`).join(' + ')} · ${W}×${H}`;$('st3').textContent=`CPU usage: ${3+Math.floor(Math.random()*20)}%`;keep();
 }
 function thumbs(){
@@ -385,7 +406,7 @@ function slotsUI(){
  [...$('slots').children].forEach((row,i)=>{row.querySelector('[data-k=coll]').value=S.slots[i].coll;const n=row.querySelector('[data-k=num]');n.value=S.slots[i].num;n.max=COLLS[S.slots[i].coll].max;row.querySelector('[data-a=find]').disabled=S.slots[i].coll==='other'});
  $('addslot').disabled=S.slots.length>=4;
 }
-function setImg(i,src){const im=new Image();im.onload=()=>{IMGS[i]=im;IMG=IMGS.find(Boolean)||null;thumbs();render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
+function setImg(i,src){const im=new Image();im.onload=()=>{im._id=++IMGID;IMGS[i]=im;IMG=IMGS.find(Boolean)||null;thumbs();render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
 async function find(i){
  const sl=S.slots[i],n=parseInt(sl.num,10),C=COLLS[sl.coll];
  if(!Number.isFinite(n)||n<0||n>C.max){msg(`NFT ${i+1}: number must be 0–${C.max}.`,'err');return}
@@ -398,7 +419,7 @@ function ui(){
  slotsUI();
  for(const k of ['name','subj','com'])$(k).value=S[k];
  for(const k of ['dith','card','pos','scale','nlay'])$(k).value=S[k];
- $('scan').checked=S.scan;$('spark').checked=S.spark;$('safe').checked=S.safe;
+ $('scan').checked=S.scan;$('spark').checked=S.spark;$('safe').checked=S.safe;$('snd').checked=S.snd!==false;
  $('t-post').checked=S.tpost;$('t-err').checked=S.terr;$('t-cmd').checked=S.tcmd;$('t-hack').checked=S.thack;
  document.querySelectorAll('input[name=size]').forEach(r=>r.checked=r.value===S.size);
 }
@@ -429,11 +450,11 @@ $('thumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const 
 $('rnd').onclick=()=>{S.com=pickLines(12).join('\n');$('com').value=S.com;render()};
 $('rerollNo').onclick=()=>{S.no=newNo();render()};
 const fname=()=>`banner_${S.slots.map(s=>s.coll+'-'+(s.num||'x')).join('_')}.png`;
-$('dl').onclick=()=>{CV.toBlob(b=>{const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('dlmsg').textContent=HOSTED?'Saved to your Downloads.':'If nothing downloaded: right-click the screen → Save image as…'},'image/png')};
+$('dl').onclick=()=>{snd('dl');CV.toBlob(b=>{const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);$('dlmsg').textContent=HOSTED?'Saved to your Downloads.':'If nothing downloaded: right-click the screen → Save image as…'},'image/png')};
 $('openimg').onclick=()=>{CV.toBlob(b=>{const w=window.open(URL.createObjectURL(b),'_blank');if(!w)$('dlmsg').textContent='Pop-up blocked — use Download instead.'},'image/png')};
 const HIST=[];
 const rnd=a=>a[Math.floor(Math.random()*a.length)],chance=p=>Math.random()<p;
-$('gen').onclick=()=>{HIST.push(JSON.stringify(S));if(HIST.length>30)HIST.shift();$('back').disabled=false;
+$('gen').onclick=()=>{snd('gen');HIST.push(JSON.stringify(S));S.off={};S.nsc=1;if(HIST.length>30)HIST.shift();$('back').disabled=false;
  const has=IMGS.some(Boolean),bgs=BGS.map(b=>b[0]).filter(k=>k!=='upload'&&(has||!k.startsWith('nft')));
  S.bgs=rnd(['nftzoom','nftext']);
  S.nlay=S.bgs==='nftext'?'none':rnd(['plain','plain','round','circle','sticker','row','win','pol']);
@@ -442,6 +463,27 @@ $('gen').onclick=()=>{HIST.push(JSON.stringify(S));if(HIST.length>30)HIST.shift(
  const k=['tpost','terr','tcmd','thack'];k.forEach(x=>S[x]=false);S.tpost=chance(.7);const extra=k.slice(1).sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*2));extra.forEach(x=>S[x]=chance(.8));if(!k.some(x=>S[x]))S.tpost=true;
  ui();thumbs();render()};
 $('back').onclick=()=>{if(!HIST.length)return;Object.assign(S,JSON.parse(HIST.pop()));$('back').disabled=!HIST.length;ui();thumbs();render()};
+// ---------- sounds ----------
+let AC=null;function snd(kind){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,seq={gen:[523,659,784,1047],drop:[880],dl:[784,1047],err:[220,180]}[kind]||[660];
+ seq.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==='err'?'sawtooth':'square';o.frequency.value=f;g.gain.setValueAtTime(.06,t+i*.07);g.gain.exponentialRampToValueAtTime(.001,t+i*.07+.12);o.connect(g).connect(AC.destination);o.start(t+i*.07);o.stop(t+i*.07+.13)})}catch(e){}}
+// ---------- drag / resize on the banner ----------
+const toB=e=>{const o=$('out'),r=o.getBoundingClientRect();return[(e.clientX-r.left)*o.width/r.width,(e.clientY-r.top)*o.height/r.height]};
+const hit=([x,y])=>{for(let i=RECTS.length-1;i>=0;i--){const [a,b,w,h]=RECTS[i].r;if(x>=a&&x<=a+w&&y>=b&&y<=b+h)return RECTS[i].k}return null};
+const NAMES={nft:'NFTs',post:'board post',err:'error windows',cmd:'command prompt',hack:'hacker screen'};
+const queue=()=>{if(RAF)return;RAF=requestAnimationFrame(()=>{RAF=0;render()})};
+$('out').addEventListener('pointerdown',e=>{const p=toB(e),k=hit(p);if(!k)return;e.preventDefault();$('out').setPointerCapture(e.pointerId);DRAG={k,p,o:[...((S.off||{})[k]||[0,0])]};$('out').style.cursor='grabbing';$('st1').textContent='Moving '+NAMES[k]+'…'});
+$('out').addEventListener('pointermove',e=>{const p=toB(e);
+ if(DRAG){S.off=S.off||{};S.off[DRAG.k]=[DRAG.o[0]+p[0]-DRAG.p[0],DRAG.o[1]+p[1]-DRAG.p[1]];queue();return}
+ const k=hit(p);if(k!==HOVER){HOVER=k;$('out').style.cursor=k?'grab':'default';$('st1').textContent=k?`Drag to move the ${NAMES[k]}`+(k==='nft'?' · scroll to resize':''):'Ready';queue()}});
+const endDrag=()=>{if(!DRAG)return;DRAG=null;$('out').style.cursor=HOVER?'grab':'default';snd('drop');keep();$('st1').textContent='Moved ✓'};
+$('out').addEventListener('pointerup',endDrag);$('out').addEventListener('pointercancel',endDrag);
+$('out').addEventListener('pointerleave',()=>{if(!DRAG&&HOVER){HOVER=null;queue()}});
+$('out').addEventListener('wheel',e=>{const k=hit(toB(e));if(k==='nft'){e.preventDefault();S.nsc=Math.max(.4,Math.min(1.8,(S.nsc||1)*(e.deltaY<0?1.06:1/1.06)));queue()}else if(k==='post'){e.preventDefault();S.scale=Math.max(70,Math.min(130,S.scale+(e.deltaY<0?3:-3)));$('scale').value=S.scale;queue()}},{passive:false});
+$('out').addEventListener('dblclick',e=>{const k=hit(toB(e));if(k&&k!=='nft'){document.querySelector('#tabs [data-t=post]').click();$('com').focus();$('com').select()}});
+$('resetpos').onclick=()=>{S.off={};S.nsc=1;render();snd('drop')};
+$('snd').onchange=e=>{S.snd=e.target.checked;keep();snd('drop')};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const k=e.key.toLowerCase();
+ if(k==='g'){e.preventDefault();$('gen').click()}else if(k==='z'){e.preventDefault();$('back').click()}else if(k==='d'){e.preventDefault();$('dl').click()}});
 $('copy').onclick=async()=>{const b=$('copy');try{const blob=await new Promise(r=>CV.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copied!'}catch(e){b.textContent='Not allowed — right-click'}setTimeout(()=>b.textContent='Copy image',2500)};
 fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok);if(HOSTED)return fetch('/api/backgrounds').then(r=>r.json()).then(l=>{LIB=l;thumbs()})}).catch(()=>{});
 ui();thumbs();render();
