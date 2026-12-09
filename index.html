@@ -416,14 +416,15 @@ $('tabs').onclick=e=>{const a=e.target.closest('[data-t]');if(!a)return;e.preven
  document.querySelectorAll('#tabs [role=tab]').forEach(li=>li.setAttribute('aria-selected',li.contains(a)));
  for(const t of ['post','bg','out'])$('p-'+t).hidden=t!==a.dataset.t};
 for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
-for(const k of ['card','pos','nlay'])$(k).onchange=e=>{S[k]=e.target.value;render()};
+for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;render()};
+$('nlay').onchange=e=>{S.nlay=e.target.value;if(S.nlay!=='none'&&S.bgs==='nftext'){S.bgs='nftzoom';thumbs()}render()};
 $('scale').oninput=e=>{S.scale=+e.target.value;render()};
 $('dith').onchange=e=>{S.dith=e.target.value;thumbs();render()};
 for(const k of ['scan','spark','safe'])$(k).onchange=e=>{S[k]=e.target.checked;render()};
 document.querySelectorAll('input[name=size]').forEach(r=>r.onchange=()=>{S.size=r.value;render()});
 $('thumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
 
- S.bgs=k;BGIMG=null;thumbs();
+ S.bgs=k;BGIMG=null;if(k==='nftext'){S.nlay='none';$('nlay').value='none'}thumbs();
  if(k.startsWith('lib:')){const im=new Image();im.onload=()=>{BGIMG=im;render()};im.src='/backgrounds/'+encodeURIComponent(k.slice(4))}else render()};
 $('rnd').onclick=()=>{S.com=pickLines(12).join('\n');$('com').value=S.com;render()};
 $('rerollNo').onclick=()=>{S.no=newNo();render()};
