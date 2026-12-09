@@ -1,4 +1,4 @@
-// Cousin Air Banners — small server: serves the site and looks up NFT images by number.
+// Retardio Banners — small server: serves the site and looks up NFT images by number.
 // Needs Node 18+. Put SHYFT_KEY=your_key in a .env file next to this script, then: node server.js (open http://localhost:8080)
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 // Reads keys from a .env file next to this script (KEY=value per line), if present
@@ -8,9 +8,32 @@ const PORT = process.env.PORT || 8080;
 const HELIUS_KEY = process.env.HELIUS_KEY || '';             // key from helius.dev, or
 const SHYFT_KEY = process.env.SHYFT_KEY || '';               // free key from shyft.to (either one works for Retardio Classic)
 const RPC_URL = process.env.RPC_URL || (SHYFT_KEY ? `https://rpc.shyft.to?api_key=${SHYFT_KEY}` : HELIUS_KEY ? `https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}` : '');
-const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds');
-for (const d of [CACHE, LOGS, BGS]) fs.mkdirSync(d, { recursive: true });
+const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds'), MUSIC = path.join(DIR, 'music');
+for (const d of [CACHE, LOGS, BGS, MUSIC]) fs.mkdirSync(d, { recursive: true });
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
+
+
+// ===== Retardio FM: one real song, CC0 (public domain, free to use) =====
+// Downloaded once from OpenGameArt into music/ and served from here (with Range support for phones).
+const SONGS = [
+  { title: 'Chip Bit Danger', artist: 'Sudocolon', license: 'CC0', page: 'https://opengameart.org/content/chip-bit-danger', url: 'https://opengameart.org/sites/default/files/Chip%20Bit%20Danger.mp3' },
+  { title: 'Happy Adventure', artist: 'TinyWorlds', license: 'CC0', page: 'https://opengameart.org/content/happy-adventure-loop', url: 'https://opengameart.org/sites/default/files/happy_adveture.mp3' }
+];
+const SONG_FILE = path.join(MUSIC, 'song.mp3'), SONG_INFO = path.join(MUSIC, 'song.json');
+const getSong = async () => {
+  if (fs.existsSync(SONG_FILE) && fs.existsSync(SONG_INFO)) return;
+  for (const s of SONGS) {
+    try {
+      const r = await fetch(s.url, { headers: { 'user-agent': 'Mozilla/5.0 retardio-banners' } });
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (!r.ok || buf.length < 50000) { log('song failed', s.title, r.status, buf.length); continue; }
+      fs.writeFileSync(SONG_FILE, buf);
+      fs.writeFileSync(SONG_INFO, JSON.stringify({ title: s.title, artist: s.artist, license: s.license, page: s.page, src: '/music/song.mp3' }));
+      return log('song saved', s.title, buf.length, 'bytes');
+    } catch (e) { log('song error', s.title, e.message); }
+  }
+};
+getSong();
 
 const rpc = async (method, params) => {
   if (!RPC_URL) throw new Error('No Solana key yet: put SHYFT_KEY=... in the .env file');
@@ -88,6 +111,23 @@ http.createServer(async (req, res) => {
         PRICE = { t: Date.now(), data: { retardio, cult } };
       }
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(PRICE.data));
+    }
+    if (u.pathname === '/api/song') {
+      if (!fs.existsSync(SONG_INFO)) { getSong(); res.writeHead(503, { 'content-type': 'application/json' }); return res.end('{"error":"song loading"}'); }
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(SONG_INFO));
+    }
+    if (u.pathname === '/music/song.mp3') {
+      if (!fs.existsSync(SONG_FILE)) { res.writeHead(404); return res.end('Not found'); }
+      const size = fs.statSync(SONG_FILE).size, m = (req.headers.range || '').match(/bytes=(\d*)-(\d*)/);
+      if (m) {
+        let a = m[1] === '' ? size - +m[2] : +m[1], b = m[1] !== '' && m[2] !== '' ? +m[2] : size - 1;
+        if (a < 0) a = 0; if (b >= size) b = size - 1;
+        if (a > b) { res.writeHead(416, { 'content-range': `bytes */${size}` }); return res.end(); }
+        res.writeHead(206, { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': b - a + 1, 'cache-control': 'public, max-age=86400' });
+        return fs.createReadStream(SONG_FILE, { start: a, end: b }).pipe(res);
+      }
+      res.writeHead(200, { 'content-type': 'audio/mpeg', 'accept-ranges': 'bytes', 'content-length': size, 'cache-control': 'public, max-age=86400' });
+      return fs.createReadStream(SONG_FILE).pipe(res);
     }
     if (u.pathname === '/api/ping') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
     if (u.pathname === '/api/backgrounds') {
