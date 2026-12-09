@@ -1,9 +1,13 @@
 // Cousin Air Banners — small server: serves the site and looks up NFT images by number.
-// Needs Node 18+. Run:  HELIUS_KEY=your_key node server.js   (then open http://localhost:8080)
+// Needs Node 18+. Put SHYFT_KEY=your_key in a .env file next to this script, then: node server.js (open http://localhost:8080)
 const http = require('http'), fs = require('fs'), path = require('path');
+// Reads keys from a .env file next to this script (KEY=value per line), if present
+try { for (const l of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2]; } } catch {}
 
 const PORT = process.env.PORT || 8080;
-const HELIUS_KEY = process.env.HELIUS_KEY || '';             // free key from helius.dev (needed for Retardio Classic)
+const HELIUS_KEY = process.env.HELIUS_KEY || '';             // key from helius.dev, or
+const SHYFT_KEY = process.env.SHYFT_KEY || '';               // free key from shyft.to (either one works for Retardio Classic)
+const RPC_URL = process.env.RPC_URL || (SHYFT_KEY ? `https://rpc.shyft.to?api_key=${SHYFT_KEY}` : HELIUS_KEY ? `https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}` : '');
 const RCC_COLLECTION = process.env.RCC_COLLECTION || '';     // optional: collection address; found automatically if empty
 const RCC_SEED_MINT = process.env.RCC_SEED_MINT || 'FzTuiB4A6iaNurBuMzcZubMfEkAJxfqtDs2B6xcyWKkb'; // one Retardio Cousins Classic mint
 const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds');
@@ -11,8 +15,8 @@ for (const d of [CACHE, LOGS, BGS]) fs.mkdirSync(d, { recursive: true });
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
 
 const rpc = async (method, params) => {
-  if (!HELIUS_KEY) throw new Error('HELIUS_KEY is not set on the server');
-  const r = await fetch(`https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}`, {
+  if (!RPC_URL) throw new Error('No Solana key yet: put SHYFT_KEY=... in the .env file');
+  const r = await fetch(RPC_URL, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 'ca', method, params })
   });

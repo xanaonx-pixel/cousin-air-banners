@@ -20,7 +20,7 @@ node server.js
 
 Open http://localhost:8080
 
-- `HELIUS_KEY` — free key from helius.dev, needed for Retardio Cousins Classic lookups. Milady works without it.
+- `SHYFT_KEY` (free, shyft.to) or `HELIUS_KEY` — needed for Retardio Cousins Classic lookups. Put it in a `.env` file next to server.js. Milady works without it.
 - `RCC_COLLECTION` — optional, Retardio Cousins Classic collection address (found automatically if empty).
 - `PORT` — optional, default 8080.
 
