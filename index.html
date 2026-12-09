@@ -259,9 +259,11 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="window pwin" id="fm"><div class="title-bar"><div class="title-bar-text">📻 <span data-brand="fm">Retardio FM</span></div><div class="title-bar-controls"><button aria-label="Minimize" data-min="fm"></button><button aria-label="Close" data-min="fm"></button></div></div>
 <div class="window-body"><div class="ticker" style="margin:0 0 4px"><div id="fmnow">♪ press play ♪</div></div>
 <canvas id="viz" width="270" height="44" style="width:100%;height:44px;background:#000;display:block;margin-bottom:4px"></canvas>
-<div style="display:flex;gap:4px;align-items:center"><button id="fmplay" type="button">► Play</button><button id="fmloop" type="button" title="Repeat">🔁 On</button><input type="range" id="fmvol" min="0" max="100" value="45" style="flex:1" aria-label="Volume"></div>
+<div id="fmlyr" style="height:34px;overflow:hidden;background:#000;color:#ffd6f5;font:bold 12px Tahoma,Arial,sans-serif;text-align:center;padding:3px 4px;margin-bottom:4px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;line-height:14px">🎤 lyrics show here</div>
+<select id="fmtrack" style="width:100%;margin-bottom:4px" aria-label="Song"><option>Loading songs…</option></select>
+<div style="display:flex;gap:3px;align-items:center"><button id="fmprev" type="button" title="Previous" style="min-width:0;padding:0 6px">⏮</button><button id="fmplay" type="button">► Play</button><button id="fmnext" type="button" title="Next" style="min-width:0;padding:0 6px">⏭</button><button id="fmshuf" type="button" title="Shuffle" style="min-width:0;padding:0 6px">🔀</button><button id="fmloop" type="button" title="Repeat" style="min-width:0;padding:0 6px">🔁</button><input type="range" id="fmvol" min="0" max="100" value="45" style="flex:1" aria-label="Volume"></div>
 <div style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:10px"><span id="fmt">0:00</span><input type="range" id="fmseek" min="0" max="1000" value="0" style="flex:1" aria-label="Seek"><span id="fmd">0:00</span></div>
-<p id="fmcredit" style="margin:4px 0 0;font-size:10px">Free music (CC0 — no copyright)</p></div></div>
+<p id="fmcredit" style="margin:4px 0 0;font-size:10px">Songs with vocals · free (CC0, no copyright)</p></div></div>
 <div class="window" id="ctx" role="menu" aria-label="Menu"><div class="window-body" id="ctxb"></div></div>
 <div class="window" id="errdlg" role="alertdialog" aria-label="Error"><div class="title-bar"><div class="title-bar-text">retardio_banners.exe</div><div class="title-bar-controls"><button aria-label="Close" id="errx"></button></div></div>
 <div class="window-body"><p style="display:flex;gap:10px;align-items:center;margin:8px">❌ <span id="errtxt">You can't close retardio banners. It's too based.</span></p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:6px"><button id="errok" type="button">Abort</button><button type="button" id="errok2">Retry</button><button type="button" id="errok3">Ignore</button></div></div></div>
@@ -1057,22 +1059,31 @@ const fp=p=>p>=1?p.toFixed(2):p>=0.01?p.toFixed(4):p.toPrecision(3);
 async function prices(){if(!HOSTED){$('plist').innerHTML='<p style="margin:4px;font-size:12px">Live prices show on the hosted site.</p>';return}
  try{const d=await fetch('/api/price',{cache:'no-store'}).then(r=>r.json());$('plist').innerHTML=[['$RETARDIO','retardio'],['$CULT','cult']].map(([n,k])=>{const p=d[k];if(!p)return'';const up=(p.chg??0)>=0;return`<a class="prow" href="${p.url}" target="_blank" rel="noopener noreferrer" style="color:#000;text-decoration:none"><b>${n}</b><span class="v">$${fp(p.price)}</span><span class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(p.chg??0).toFixed(2)}%</span><span style="font-size:11px;grid-column:1/-1">MCap $${fmt(p.mcap)} · 24h vol $${fmt(p.vol)}</span></a>`}).join('')}catch(e){$('plist').innerHTML='<p style="margin:4px;font-size:12px">Prices unavailable right now.</p>'}}
 setTimeout(prices,800);setInterval(prices,60000);
-// Retardio FM — one real song (CC0, free to use), served by our own server
-{let on=false,master=null,an=null,audio=null,src=null,song=null,loop=true;
+// Retardio FM — real songs with vocals: "Everything is Free" by Software-Entwicklungskit (CC0), served by our own server
+{let on=false,master=null,an=null,audio=null,list=[],cur=0,shuf=false,rep=true,lyT=0,lyI=0;
  const ui2=t=>{$('fmnow').textContent=t};
  const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
- const load=()=>song?Promise.resolve(song):fetch('/api/song').then(r=>r.ok?r.json():Promise.reject()).then(j=>{song=j;$('fmcredit').textContent=`Music: “${j.title}” by ${j.artist} — ${j.license} (free, no copyright)`;return j});
+ const fill=()=>{$('fmtrack').innerHTML=list.length?list.map((t,i)=>`<option value="${i}">${t.n}. ${esc(t.title)} — ${esc(t.artist)}</option>`).join(''):'<option>Songs are downloading to the server…</option>';$('fmtrack').value=cur;
+  if(list.length)$('fmcredit').textContent=`Album “${list[0].album}” by ${list[0].artist} · CC0 (free, no copyright) · ${list.length} songs`};
+ const load=(n=0)=>fetch('/api/song',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(l=>{list=Array.isArray(l)?l:[];fill();if(list.length<7&&n<20)setTimeout(()=>load(n+1),15000);return list}).catch(()=>{$('fmtrack').innerHTML='<option>The songs play on the live site</option>';return []});
  const init=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();if(master)return;master=AC.createGain();master.gain.value=$('fmvol').value/100;an=AC.createAnalyser();an.fftSize=64;master.connect(an).connect(AC.destination)};
- const start=()=>{init();load().then(j=>{if(!audio){audio=new Audio();audio.preload='auto';audio.loop=loop;audio.src=j.src;src=AC.createMediaElementSource(audio);src.connect(master);
-   audio.ontimeupdate=()=>{$('fmt').textContent=mmss(audio.currentTime);$('fmd').textContent=mmss(audio.duration);if(audio.duration)$('fmseek').value=audio.currentTime/audio.duration*1000};
-   audio.onended=()=>{on=false;$('fmplay').textContent='► Play'};audio.onerror=()=>{ui2('♪ song could not load — try again ♪');on=false;$('fmplay').textContent='► Play'}}
-  audio.play().then(()=>{on=true;$('fmplay').textContent='■ Stop';ui2(`♪ now playing: ${j.title} — ${j.artist} ♪ ${BRAND.fm} ♪`)}).catch(()=>ui2('♪ tap play again ♪'))}).catch(()=>ui2('♪ the song plays on the live site only ♪'))};
+ const lyrics=()=>{clearInterval(lyT);const t=list[cur],L=(t&&t.lyrics)||[];lyI=0;const show=()=>{if(!L.length){$('fmlyr').textContent='🎤 '+(t?t.title:'');return}const a=L[lyI%L.length],b=L[(lyI+1)%L.length];$('fmlyr').innerHTML=`🎤 ${esc(a)}<br><span style="opacity:.55">${esc(b)}</span>`;lyI++};show();lyT=setInterval(()=>{if(on)show()},6500)};
+ const ensure=()=>{if(audio)return;audio=new Audio();audio.preload='auto';const src=AC.createMediaElementSource(audio);src.connect(master);
+  audio.ontimeupdate=()=>{$('fmt').textContent=mmss(audio.currentTime);$('fmd').textContent=mmss(audio.duration);if(audio.duration)$('fmseek').value=audio.currentTime/audio.duration*1000};
+  audio.onended=()=>{if(!rep&&!shuf&&cur===list.length-1){on=false;$('fmplay').textContent='► Play';return}next()};
+  audio.onerror=()=>{ui2('♪ song could not load — trying the next one ♪');setTimeout(next,1500)}};
+ const playIdx=i=>{if(!list.length)return;cur=(i+list.length)%list.length;$('fmtrack').value=cur;init();ensure();const t=list[cur];audio.src=t.src;audio.play().then(()=>{on=true;$('fmplay').textContent='■ Stop';ui2(`♪ ${t.n}. ${t.title} — ${t.artist} ♪ ${BRAND.fm} ♪`);lyrics()}).catch(()=>ui2('♪ tap play again ♪'))};
+ const next=()=>playIdx(shuf&&list.length>1?(cur+1+Math.floor(Math.random()*(list.length-1)))%list.length:cur+1);
+ const start=()=>{init();(list.length?Promise.resolve(list):load()).then(l=>{if(!l.length){ui2('♪ the songs play on the live site ♪');return}if(audio&&audio.src&&audio.currentTime>0){audio.play().then(()=>{on=true;$('fmplay').textContent='■ Stop';lyrics()})}else playIdx(cur)})};
  const stop=()=>{if(audio)audio.pause();on=false;$('fmplay').textContent='► Play'};
  $('fmplay').onclick=()=>on?stop():start();
- $('fmloop').onclick=()=>{loop=!loop;if(audio)audio.loop=loop;$('fmloop').textContent=loop?'🔁 On':'🔁 Off'};
+ $('fmnext').onclick=()=>{init();next()};$('fmprev').onclick=()=>{init();if(audio&&audio.currentTime>4){audio.currentTime=0;return}playIdx(cur-1)};
+ $('fmtrack').onchange=e=>{init();playIdx(+e.target.value)};
+ $('fmshuf').onclick=()=>{shuf=!shuf;$('fmshuf').style.fontWeight=shuf?'bold':'normal';$('fmshuf').setAttribute('aria-pressed',shuf);ui2(shuf?'♪ shuffle on ♪':'♪ shuffle off ♪')};
+ $('fmloop').onclick=()=>{rep=!rep;$('fmloop').textContent=rep?'🔁':'➡️';$('fmloop').title=rep?'Repeat all':'Play once'};
  $('fmseek').oninput=e=>{if(audio&&audio.duration)audio.currentTime=e.target.value/1000*audio.duration};
  $('fmvol').oninput=e=>{if(master)master.gain.value=e.target.value/100};
- load().catch(()=>{});
+ load();
  const vz=$('viz'),vc=vz.getContext('2d'),buf=new Uint8Array(32);
  const draw=()=>{vc.fillStyle='rgba(0,0,0,.35)';vc.fillRect(0,0,vz.width,vz.height);if(an&&on){an.getByteFrequencyData(buf);const w=vz.width/buf.length;buf.forEach((v,i)=>{const h=v/255*vz.height;vc.fillStyle=`hsl(${100+i*6},100%,50%)`;vc.fillRect(i*w+1,vz.height-h,w-2,h)})}requestAnimationFrame(draw)};draw();
  window.__fmToggle=()=>on?stop():start()}

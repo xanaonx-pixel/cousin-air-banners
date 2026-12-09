@@ -13,25 +13,31 @@ for (const d of [CACHE, LOGS, BGS, MUSIC, HOLY]) fs.mkdirSync(d, { recursive: tr
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
 
 
-// ===== Retardio FM: one real song, CC0 (public domain, free to use) =====
-// Downloaded once from OpenGameArt into music/ and served from here (with Range support for phones).
-const SONGS = [
-  { title: 'Chip Bit Danger', artist: 'Sudocolon', license: 'CC0', page: 'https://opengameart.org/content/chip-bit-danger', url: 'https://opengameart.org/sites/default/files/Chip%20Bit%20Danger.mp3' },
-  { title: 'Happy Adventure', artist: 'TinyWorlds', license: 'CC0', page: 'https://opengameart.org/content/happy-adventure-loop', url: 'https://opengameart.org/sites/default/files/happy_adveture.mp3' }
-];
-const SONG_FILE = path.join(MUSIC, 'song.mp3'), SONG_INFO = path.join(MUSIC, 'song.json');
+// ===== Retardio FM: real songs with vocals — the album "Everything is Free" by Software-Entwicklungskit, CC0 (public domain) =====
+// Downloaded once into music/, made lighter (128 kbps) if `lame` is installed, and served from here with Range support for phones.
+const SONGS = JSON.parse(fs.readFileSync(path.join(DIR, 'songs.json'), 'utf8'));
+const PL_FILE = path.join(MUSIC, 'playlist.json');
+let SONG_BUSY = false;
+const playlist = () => { try { return JSON.parse(fs.readFileSync(PL_FILE, 'utf8')); } catch { return []; } };
 const getSong = async () => {
-  if (fs.existsSync(SONG_FILE) && fs.existsSync(SONG_INFO)) return;
-  for (const s of SONGS) {
-    try {
-      const r = await fetch(s.url, { headers: { 'user-agent': 'Mozilla/5.0 retardio-banners' } });
-      const buf = Buffer.from(await r.arrayBuffer());
-      if (!r.ok || buf.length < 50000) { log('song failed', s.title, r.status, buf.length); continue; }
-      fs.writeFileSync(SONG_FILE, buf);
-      fs.writeFileSync(SONG_INFO, JSON.stringify({ title: s.title, artist: s.artist, license: s.license, page: s.page, src: '/music/song.mp3' }));
-      return log('song saved', s.title, buf.length, 'bytes');
-    } catch (e) { log('song error', s.title, e.message); }
-  }
+  if (SONG_BUSY) return; SONG_BUSY = true;
+  try {
+    let have = playlist(); const hasLame = (() => { try { execFileSync('which', ['lame']); return true; } catch { return false; } })();
+    for (const t of SONGS) {
+      const file = `track${t.n}.mp3`, out = path.join(MUSIC, file);
+      if (have.some(h => h.n === t.n) && fs.existsSync(out)) continue;
+      try {
+        const r = await fetch(t.url); const buf = Buffer.from(await r.arrayBuffer());
+        if (!r.ok || buf.length < 100000) { log('song failed', t.title, r.status); continue; }
+        const raw = out + '-download'; fs.writeFileSync(raw, buf);
+        if (hasLame) { try { execFileSync('lame', ['--quiet', '-b', '128', '--resample', '44.1', raw, out], { timeout: 300000 }); fs.unlinkSync(raw); } catch (e) { fs.renameSync(raw, out); } }
+        else fs.renameSync(raw, out);
+        have = have.filter(h => h.n !== t.n).concat({ n: t.n, title: t.title, artist: 'Software-Entwicklungskit', album: 'Everything is Free', license: 'CC0', src: '/music/' + file, lyrics: t.lyrics }).sort((a, b) => a.n - b.n);
+        fs.writeFileSync(PL_FILE, JSON.stringify(have));
+        log('song saved', t.title, fs.statSync(out).size, 'bytes', hasLame ? '(128k)' : '(original)');
+      } catch (e) { log('song error', t.title, e.message); }
+    }
+  } finally { SONG_BUSY = false; }
 };
 getSong();
 
@@ -216,10 +222,12 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'image/jpeg', 'content-length': buf.length, 'cache-control': 'public, max-age=604800' }); return res.end(buf);
     }
     if (u.pathname === '/api/song') {
-      if (!fs.existsSync(SONG_INFO)) { getSong(); res.writeHead(503, { 'content-type': 'application/json' }); return res.end('{"error":"song loading"}'); }
-      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(SONG_INFO));
+      const pl = playlist(); if (pl.length < SONGS.length) getSong();
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(pl));
     }
-    if (u.pathname === '/music/song.mp3') {
+    const mm = u.pathname.match(/^\/music\/(track\d+\.mp3)$/);
+    if (mm) {
+      const SONG_FILE = path.join(MUSIC, mm[1]);
       if (!fs.existsSync(SONG_FILE)) { res.writeHead(404); return res.end('Not found'); }
       const size = fs.statSync(SONG_FILE).size, m = (req.headers.range || '').match(/bytes=(\d*)-(\d*)/);
       if (m) {
