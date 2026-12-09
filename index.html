@@ -587,7 +587,7 @@ function drawMeme(c,[x,y,w,h],lines,u){const F=S.tx&&S.tx.all?fam(S.tx.font):'Im
  c.save();c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';const tot=wr.length*fs*1.15;wr.forEach(([l,raw],k)=>{const ly=y+h/2-tot/2+fs*1.15*(k+.5);c.lineWidth=fs*.17;c.strokeStyle='#000';c.strokeText(l,x+w/2,ly);c.fillStyle=raw.startsWith('>')?'#9be36b':'#fff';c.fillText(l,x+w/2,ly)});c.restore()}
 const DRAW={post:drawPost,err:drawErrors,cmd:drawCmd,hack:drawHack,note:drawNote,chat:drawChat,sticky:drawSticky,bubble:drawBubble,ransom:drawRansom,scroll:drawScroll,led:drawLED,meme:drawMeme};
 // ===== NFT background removal =====
-const CUTBASE=new Map(),CUTS=new Map();
+const CUTBASE=new Map(),CUTS=new Map(),CUTFAIL=new Set();
 function quickCut(im,tol){const sc=Math.min(1,768/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc)),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
  const d=x.getImageData(0,0,w,h),p=d.data,N=w*h,border=[];for(let i=0;i<w;i++)border.push(i);for(let j=1;j<Math.floor(h*.72);j++)border.push(j*w,j*w+w-1);
  const hist=new Map();for(const i of border){const k=((p[i*4]>>4)<<8)|((p[i*4+1]>>4)<<4)|(p[i*4+2]>>4);hist.set(k,(hist.get(k)||0)+1)}
@@ -616,7 +616,7 @@ function cutImg(im){if(!S.cut||!im)return im;const mode=S.cutm==='ai'&&HOSTED?'a
  CUTBASE.set(bk,'busy');
  if(mode==='quick'){setTimeout(()=>{const q=quickCut(im,S.cuttol);if(!q){CUTBASE.set(bk,im);cutMsg(HOSTED?'This NFT has a busy background — Quick only works on plain colours. Choose “Smart AI”.':'This NFT has a busy background — Quick only works on plain colours. Smart AI works on the live site.')}else{CUTBASE.set(bk,q);cutMsg('✂️ Background removed (quick) ✓ — raise “strength” if bits are left')}queue()},0);return im}
  cutMsg('✂️ Removing the background with AI… (the first one can take up to a minute)');
- aiCut(im).then(cv=>{CUTBASE.set(bk,cv);cutMsg('✂️ Background removed ✓');queue()}).catch(e=>{CUTBASE.delete(bk);S.cutm='quick';$('cutm').value='quick';cutMsg('Smart AI is not available right now — switched to Quick.');queue()});
+ aiCut(im).then(cv=>{CUTBASE.set(bk,cv);cutMsg('✂️ Background removed ✓');queue()}).catch(e=>{CUTFAIL.add(bk);CUTBASE.set(bk,quickCut(im,S.cuttol)||im);cutMsg('Smart AI did not answer this time — showing the quick result. Click “Remove NFT background” twice to try again.');queue()});
  return im}
 function drawNFTs(c,[X,Y,RW,RH],u){
  const items=IMGS.map((im,i)=>im?{im:fxImg(cutImg(im)),sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return null;
@@ -796,7 +796,7 @@ const tab=t=>document.querySelector(`#tabs [data-t=${t}]`).click();
 for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
 for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;txUI();render()};
 $('nfx').onchange=e=>{S.nfx=e.target.value;render()};
-function setCut(on){S.cut=on;$('cut').checked=on;$('cutbtn').setAttribute('aria-pressed',on);$('cutbtn').textContent=on?'✂️ Background removed ✓':'✂️ Remove NFT background';if(on&&!IMGS.some(Boolean))msg('Load an NFT first, then remove its background.','err');if(!on)cutMsg('NFT background is back.');render();snd('drop')}
+function setCut(on){if(on){CUTFAIL.forEach(bk=>{CUTBASE.delete(bk);[...CUTS.keys()].forEach(k=>{if(k.startsWith(bk+'|'))CUTS.delete(k)})});CUTFAIL.clear()}S.cut=on;$('cut').checked=on;$('cutbtn').setAttribute('aria-pressed',on);$('cutbtn').textContent=on?'✂️ Background removed ✓':'✂️ Remove NFT background';if(on&&!IMGS.some(Boolean))msg('Load an NFT first, then remove its background.','err');if(!on)cutMsg('NFT background is back.');render();snd('drop')}
 $('cut').onchange=e=>setCut(e.target.checked);$('cutbtn').onclick=()=>setCut(!S.cut);
 $('cutm').onchange=e=>{S.cutm=e.target.value;render()};$('cutol').onchange=e=>{S.cutol=e.target.value;render()};
 $('cuttol').oninput=e=>{S.cuttol=+e.target.value;clearTimeout(window.__ct);window.__ct=setTimeout(render,250)};
