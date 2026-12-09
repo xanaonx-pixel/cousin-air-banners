@@ -8,8 +8,8 @@ const PORT = process.env.PORT || 8080;
 const HELIUS_KEY = process.env.HELIUS_KEY || '';             // key from helius.dev, or
 const SHYFT_KEY = process.env.SHYFT_KEY || '';               // free key from shyft.to (either one works for Retardio Classic)
 const RPC_URL = process.env.RPC_URL || (SHYFT_KEY ? `https://rpc.shyft.to?api_key=${SHYFT_KEY}` : HELIUS_KEY ? `https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}` : '');
-const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds'), MUSIC = path.join(DIR, 'music');
-for (const d of [CACHE, LOGS, BGS, MUSIC]) fs.mkdirSync(d, { recursive: true });
+const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs'), BGS = path.join(DIR, 'backgrounds'), MUSIC = path.join(DIR, 'music'), HOLY = path.join(DIR, 'holy');
+for (const d of [CACHE, LOGS, BGS, MUSIC, HOLY]) fs.mkdirSync(d, { recursive: true });
 const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
 
 
@@ -34,6 +34,65 @@ const getSong = async () => {
   }
 };
 getSong();
+
+// ===== Catholic art backgrounds: famous old paintings (public domain) from Wikimedia Commons =====
+// Each one is checked: only files marked Public domain / CC0 are kept. Saved once into holy/ and served from here.
+const HOLY_LIST = [
+  ['creation-of-adam', 'The Creation of Adam', 'Michelangelo', 'Michelangelo Creation of Adam fresco'],
+  ['calling-of-matthew', 'The Calling of Saint Matthew', 'Caravaggio', 'Caravaggio The Calling of Saint Matthew'],
+  ['sistine-madonna', 'Sistine Madonna', 'Raphael', 'Raphael Sistine Madonna'],
+  ['pantocrator', 'Christ Pantocrator', 'Sinai icon', 'Christ Pantocrator Saint Catherine Sinai icon'],
+  ['sacred-heart', 'Sacred Heart of Jesus', 'Pompeo Batoni', 'Batoni Sacred Heart of Jesus'],
+  ['sermon-on-the-mount', 'The Sermon on the Mount', 'Carl Bloch', 'Carl Bloch Sermon on the Mount'],
+  ['transfiguration', 'The Transfiguration', 'Raphael', 'Raphael Transfiguration painting'],
+  ['magnificat', 'Madonna of the Magnificat', 'Botticelli', 'Botticelli Madonna of the Magnificat'],
+  ['empyrean', 'The Empyrean', 'Gustave Doré', 'Gustave Doré Paradiso Canto 31 rose'],
+  ['last-supper', 'The Last Supper', 'Leonardo da Vinci', 'Leonardo da Vinci Last Supper restored'],
+  ['lamentation', 'Lamentation', 'Giotto', 'Giotto Lamentation Scrovegni'],
+  ['conversion-of-paul', 'Conversion of Saint Paul', 'Caravaggio', 'Caravaggio Conversion on the Way to Damascus'],
+  ['immaculate', 'Immaculate Conception', 'Murillo', 'Murillo Immaculate Conception of Los Venerables'],
+  ['mystic-lamb', 'Adoration of the Mystic Lamb', 'Van Eyck', 'Ghent Altarpiece Adoration of the Mystic Lamb'],
+  ['annunciation', 'The Annunciation', 'Fra Angelico', 'Fra Angelico Annunciation Prado'],
+  ['last-judgment', 'The Last Judgment', 'Michelangelo', 'Michelangelo Last Judgment Sistine Chapel'],
+  ['assumption', 'Assumption of the Virgin', 'Titian', 'Titian Assunta Frari'],
+  ['gethsemane', 'Christ in Gethsemane', 'Heinrich Hofmann', 'Heinrich Hofmann Christ in Gethsemane']
+];
+const HOLY_INFO = path.join(HOLY, 'holy.json');
+let HOLY_BUSY = false;
+const holyList = () => { try { return JSON.parse(fs.readFileSync(HOLY_INFO, 'utf8')); } catch { return []; } };
+const getHoly = async () => {
+  if (HOLY_BUSY) return; HOLY_BUSY = true;
+  try {
+    const have = holyList(), done = new Set(have.map(h => h.id)), UA = { 'user-agent': 'RetardioBanners/1.0 (personal banner maker; contact: site owner)' };
+    for (const [id, title, artist, q] of HOLY_LIST) {
+      if (done.has(id)) continue;
+      try {
+        const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8'
+          + '&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1800';
+        const j = await fetch(api, { headers: UA }).then(r => r.json());
+        const pages = Object.values((j.query || {}).pages || {}).sort((a, b) => a.index - b.index);
+        const ok = pages.map(p => ({ p, ii: (p.imageinfo || [])[0] })).find(({ ii }) => {
+          if (!ii || ii.width < 900) return false;
+          const m = ii.extmetadata || {}, lic = ((m.LicenseShortName || {}).value || '') + ' ' + ((m.License || {}).value || '');
+          return /public domain|^\s*pd|\bpd-|cc0/i.test(lic) && ((m.Copyrighted || {}).value || 'False') !== 'True';
+        });
+        if (!ok) { log('holy: no public-domain file for', title); continue; }
+        const buf = Buffer.from(await (await fetch(ok.ii.thumburl || ok.ii.url, { headers: UA })).arrayBuffer());
+        const raw = path.join(HOLY, id + '-download'), out = path.join(HOLY, id + '.jpg');
+        fs.writeFileSync(raw, buf);
+        execFileSync('convert', [raw + '[0]', '-resize', '1800x1800>', '-quality', '86', 'jpg:' + out]);
+        fs.unlinkSync(raw);
+        const lic = ((ok.ii.extmetadata || {}).LicenseShortName || {}).value || 'Public domain';
+        have.push({ id, file: id + '.jpg', title, artist, license: lic, page: ok.ii.descriptionurl });
+        have.sort((a, b) => HOLY_LIST.findIndex(h => h[0] === a.id) - HOLY_LIST.findIndex(h => h[0] === b.id));
+        fs.writeFileSync(HOLY_INFO, JSON.stringify(have, null, 1));
+        log('holy saved', title, '—', lic);
+      } catch (e) { log('holy error', title, e.message); }
+      await new Promise(r => setTimeout(r, 1200));
+    }
+  } finally { HOLY_BUSY = false; }
+};
+setTimeout(getHoly, 3000);
 
 const rpc = async (method, params) => {
   if (!RPC_URL) throw new Error('No Solana key yet: put SHYFT_KEY=... in the .env file');
@@ -112,6 +171,14 @@ http.createServer(async (req, res) => {
       }
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(PRICE.data));
     }
+    if (u.pathname === '/api/holy') { if (holyList().length < HOLY_LIST.length) getHoly(); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(holyList())); }
+    const hm = u.pathname.match(/^\/holy\/([a-z0-9-]+\.jpg)$/);
+    if (hm) {
+      const file = path.join(HOLY, hm[1]);
+      if (!fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
+      const buf = fs.readFileSync(file);
+      res.writeHead(200, { 'content-type': 'image/jpeg', 'content-length': buf.length, 'cache-control': 'public, max-age=604800' }); return res.end(buf);
+    }
     if (u.pathname === '/api/song') {
       if (!fs.existsSync(SONG_INFO)) { getSong(); res.writeHead(503, { 'content-type': 'application/json' }); return res.end('{"error":"song loading"}'); }
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(fs.readFileSync(SONG_INFO));
@@ -174,4 +241,4 @@ http.createServer(async (req, res) => {
     log('error', u.pathname, e.message);
     res.writeHead(404, { 'content-type': 'text/plain' }); res.end(e.message);
   }
-}).listen(PORT, () => log(`Cousin Air running on http://localhost:${PORT}`));
+}).listen(PORT, () => log(`Retardio Banners running on http://localhost:${PORT}`));
