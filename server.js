@@ -1,0 +1,96 @@
+// Cousin Air Banners — small server: serves the site and looks up NFT images by number.
+// Needs Node 18+. Run:  HELIUS_KEY=your_key node server.js   (then open http://localhost:8080)
+const http = require('http'), fs = require('fs'), path = require('path');
+
+const PORT = process.env.PORT || 8080;
+const HELIUS_KEY = process.env.HELIUS_KEY || '';             // free key from helius.dev (needed for Retardio Classic)
+const RCC_COLLECTION = process.env.RCC_COLLECTION || '';     // optional: collection address; found automatically if empty
+const RCC_SEED_MINT = process.env.RCC_SEED_MINT || 'FzTuiB4A6iaNurBuMzcZubMfEkAJxfqtDs2B6xcyWKkb'; // one Retardio Cousins Classic mint
+const DIR = __dirname, CACHE = path.join(DIR, 'cache'), LOGS = path.join(DIR, 'logs');
+for (const d of [CACHE, LOGS]) fs.mkdirSync(d, { recursive: true });
+const log = (...a) => { const line = `[${new Date().toISOString()}] ${a.join(' ')}\n`; process.stdout.write(line); fs.appendFile(path.join(LOGS, 'server.log'), line, () => {}); };
+
+const rpc = async (method, params) => {
+  if (!HELIUS_KEY) throw new Error('HELIUS_KEY is not set on the server');
+  const r = await fetch(`https://mainnet.helius-rpc.com/?api-key=${HELIUS_KEY}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 'ca', method, params })
+  });
+  const j = await r.json(); if (j.error) throw new Error(j.error.message); return j.result;
+};
+
+// Retardio Cousins Classic: build a "number -> image url" index once, keep it in cache/rcc.json
+let RCC = null;
+const RCC_FILE = path.join(CACHE, 'rcc.json');
+try { RCC = JSON.parse(fs.readFileSync(RCC_FILE, 'utf8')); } catch {}
+async function rccIndex() {
+  if (RCC && Object.keys(RCC).length) return RCC;
+  let group = { key: 'collection', value: RCC_COLLECTION };
+  if (!group.value) {
+    const a = await rpc('getAsset', { id: RCC_SEED_MINT });
+    const g = (a.grouping || []).find(x => x.group_key === 'collection');
+    if (g) group.value = g.group_value;
+    else { const cr = (a.creators || []).find(c => c.verified) || (a.creators || [])[0]; group = { key: 'creator', value: cr && cr.address }; }
+    if (!group.value) throw new Error('Could not find the collection; set RCC_COLLECTION');
+    log('RCC group', group.key, group.value);
+  }
+  const idx = {};
+  for (let page = 1; page < 20; page++) {
+    const res = group.key === 'collection'
+      ? await rpc('getAssetsByGroup', { groupKey: 'collection', groupValue: group.value, page, limit: 1000 })
+      : await rpc('getAssetsByCreator', { creatorAddress: group.value, onlyVerified: true, page, limit: 1000 });
+    for (const it of res.items || []) {
+      const name = it.content?.metadata?.name || '', m = name.match(/#\s*(\d+)\s*$/);
+      const img = it.content?.links?.image || it.content?.files?.[0]?.cdn_uri || it.content?.files?.[0]?.uri;
+      if (m && img) idx[m[1]] = img;
+    }
+    if (!res.items || res.items.length < 1000) break;
+  }
+  if (!Object.keys(idx).length) throw new Error('No items found for Retardio Classic');
+  RCC = idx; fs.writeFileSync(RCC_FILE, JSON.stringify(idx)); log('RCC index built:', Object.keys(idx).length, 'items');
+  return idx;
+}
+
+async function imageUrl(coll, n) {
+  if (coll === 'milady') {
+    const direct = `https://www.miladymaker.net/milady/${n}.png`;
+    const h = await fetch(direct, { method: 'HEAD' }).catch(() => null);
+    if (h && h.ok) return direct;
+    const meta = await fetch(`https://www.miladymaker.net/milady/json/${n}`).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (meta && meta.image) return meta.image.replace(/^ipfs:\/\//, 'https://ipfs.io/ipfs/');
+    throw new Error('Milady #' + n + ' not found');
+  }
+  if (coll === 'rcc') {
+    const idx = await rccIndex(); if (!idx[n]) throw new Error('Retardio Classic #' + n + ' not found');
+    return idx[n].replace(/^ipfs:\/\//, 'https://ipfs.io/ipfs/');
+  }
+  throw new Error('Unknown collection');
+}
+
+http.createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://x');
+  try {
+    if (u.pathname === '/api/ping') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
+    const m = u.pathname.match(/^\/api\/(milady|rcc)\/(\d{1,5})$/);
+    if (m) {
+      const [, coll, n] = m, file = path.join(CACHE, `${coll}-${n}.img`);
+      if (!fs.existsSync(file)) {
+        const src = await imageUrl(coll, n);
+        const r = await fetch(src); if (!r.ok) throw new Error('Image download failed (' + r.status + ')');
+        fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+        fs.writeFileSync(file + '.type', r.headers.get('content-type') || 'image/png');
+        log('cached', coll, n);
+      }
+      res.writeHead(200, { 'content-type': fs.readFileSync(file + '.type', 'utf8'), 'cache-control': 'public, max-age=86400' });
+      return fs.createReadStream(file).pipe(res);
+    }
+    if (u.pathname === '/' || u.pathname === '/index.html') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      return fs.createReadStream(path.join(DIR, 'index.html')).pipe(res);
+    }
+    res.writeHead(404); res.end('Not found');
+  } catch (e) {
+    log('error', u.pathname, e.message);
+    res.writeHead(404, { 'content-type': 'text/plain' }); res.end(e.message);
+  }
+}).listen(PORT, () => log(`Cousin Air running on http://localhost:${PORT}`));

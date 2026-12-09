@@ -1,0 +1,27 @@
+# Cousin Air Banners
+
+Boarding-pass style banner maker for NFTs (Retardio Cousins Classic on Solana, and Milady).
+Pick a collection, enter the NFT number, choose a route and style, then save the banner (1500×500 for X, 1584×396 for LinkedIn).
+
+## Run
+
+Needs Node.js 18 or newer.
+
+```
+HELIUS_KEY=your_key node server.js
+```
+
+Windows PowerShell:
+
+```
+$env:HELIUS_KEY="your_key"
+node server.js
+```
+
+Open http://localhost:8080
+
+- `HELIUS_KEY` — free key from helius.dev, needed for Retardio Cousins Classic lookups. Milady works without it.
+- `RCC_COLLECTION` — optional, Retardio Cousins Classic collection address (found automatically if empty).
+- `PORT` — optional, default 8080.
+
+Images are cached in `cache/`, logs go to `logs/server.log`.
