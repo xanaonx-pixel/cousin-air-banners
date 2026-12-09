@@ -133,11 +133,11 @@ const LINES=[
  ['>mom says it\'s my turn on the computer'],
  ['This cousin dreams in 256 colours.']
 ];
-const BGS=[['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nft','NFT colour'],['upload','Your picture']];
-const DEF={coll:'rcc',num:'',name:'',subj:'',com:LINES[0].join('\n'),bgs:'mountain',dith:'1',scan:false,spark:true,card:'blue',pos:'c',scale:100,size:'1500x500',safe:true,no:''};
+const BGS=[['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nftext','NFT background (wide)'],['nftzoom','NFT zoom blur'],['nft','NFT colour'],['upload','Your picture']];
+const DEF={coll:'rcc',num:'',name:'',subj:'',com:LINES[0].join('\n'),bgs:'nftext',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
 let S=Object.assign({},DEF),IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
 try{Object.assign(S,JSON.parse(localStorage.getItem('cousinbanners98')||'{}'))}catch(e){}
-if(S.bgs==='upload'||String(S.bgs).startsWith('lib:'))S.bgs='mountain';
+if(S.bgs==='upload'||String(S.bgs).startsWith('lib:')||S.bgs==='mountain'){S.bgs='nftext';S.pos='r'}
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem('cousinbanners98',JSON.stringify(S))}catch(e){}};
 const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className='msg '+c};
 const pad=n=>String(n).padStart(2,'0');
@@ -193,7 +193,11 @@ function grain(c,w,h,amt){const d=c.getImageData(0,0,w,h),p=d.data,R=rng(99);for
 function background(W,H,key){
  const lv={0:0,1:6,2:4,3:2}[S.dith],px=S.dith==='0'?1:S.dith==='1'?2:3;
  const w=Math.ceil(W/px),h=Math.ceil(H/px),sc=document.createElement('canvas');sc.width=w;sc.height=h;const c=sc.getContext('2d');
- if(key==='upload'||key.startsWith('lib:')){if(BGIMG)cover(c,BGIMG,0,0,w,h);else{c.fillStyle='#008080';c.fillRect(0,0,w,h)}}
+ if((key==='nftext'||key==='nftzoom')&&!IMG){c.fillStyle='#808080';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font=`${h*.09}px Arial`;c.textAlign='center';c.fillText('load your NFT first',w/2,h/2);c.textAlign='left'}
+ else if(key==='nftext'){const s=h/IMG.height,iw=IMG.width*s,x0=(w-iw)/2,sw=Math.max(2,IMG.width*.08);
+  c.filter=`blur(${Math.max(1,h*.012)}px)`;c.drawImage(IMG,0,0,sw,IMG.height,-2,0,x0+4,h);c.drawImage(IMG,IMG.width-sw,0,sw,IMG.height,x0+iw-2,0,w-x0-iw+4,h);c.filter='none';c.drawImage(IMG,x0,0,iw,h)}
+ else if(key==='nftzoom'){c.filter=`blur(${Math.max(2,h*.03)}px) saturate(1.2)`;cover(c,IMG,-w*.05,-h*.05,w*1.1,h*1.1);c.filter='none'}
+ else if(key==='upload'||key.startsWith('lib:')){if(BGIMG)cover(c,BGIMG,0,0,w,h);else{c.fillStyle='#008080';c.fillRect(0,0,w,h)}}
  else{const prev=S.bgs;S.bgs=key;if(!paintBG(c,w,h,{bg:'#008080'})){c.fillStyle='#008080';c.fillRect(0,0,w,h)}S.bgs=prev;
   const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=g;c.fillRect(0,0,w,h);grain(c,w,h,26)}
  if(lv)dither(c,w,h,lv);
@@ -244,7 +248,7 @@ function thumbs(){
   if(k.startsWith('lib:')){const im=new Image();im.onload=()=>cover(t,im,0,0,150,50);im.src='/backgrounds/'+encodeURIComponent(k.slice(4));return}
   t.imageSmoothingEnabled=false;t.drawImage(background(450,150,k),0,0,150,50)});
 }
-function setImg(src){const im=new Image();im.onload=()=>{IMG=im;render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
+function setImg(src){const im=new Image();im.onload=()=>{IMG=im;thumbs();render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
 async function find(){
  const n=parseInt($('num').value,10),C=COLLS[S.coll];
  if(!Number.isFinite(n)||n<0||n>C.max){msg(`Number must be 0–${C.max}.`,'err');return}
