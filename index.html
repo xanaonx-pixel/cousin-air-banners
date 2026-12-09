@@ -81,8 +81,8 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 </fieldset>
 </div>
 <div class="tabp" id="p-bg" hidden>
-<fieldset class="wide"><legend>Wallpaper</legend><div class="thumbs" id="thumbs"></div>
-<div class="r"><div class="f"><label for="bgfile">Your own picture (gets the dither look too)</label><input type="file" id="bgfile" accept="image/*"></div></div></fieldset>
+<fieldset class="wide"><legend>Background</legend><div class="thumbs" id="thumbs"></div>
+</fieldset>
 <fieldset><legend>Look</legend>
 <div class="f"><label for="dith">Dither</label><select id="dith"><option value="0">Off (clean)</option><option value="1">256 colours</option><option value="2">Chunky 64 colours</option><option value="3">Crunchy 16 colours</option></select></div>
 <div class="field-row"><input type="checkbox" id="scan"><label for="scan">CRT scanlines</label></div>
@@ -139,10 +139,10 @@ const POOL=[
 ];
 const pickLines=n=>{const a=[...POOL].sort(()=>Math.random()-.5);return a.slice(0,n)};
 
-const BGS=[['chaos','4chan chaos'],['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nftext','NFT background (wide)'],['nftzoom','NFT zoom blur'],['nft','NFT colour'],['upload','Your picture']];
+const BGS=[['nftzoom','NFT zoom blur'],['nftext','NFT background (wide)']];
 const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:''};
 let S=Object.assign({},DEF),IMGS=[],IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
-try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);if(!['nftzoom','nftext'].includes(S.bgs))S.bgs='nftzoom';if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
 if(!Array.isArray(S.slots)||!S.slots.length)S.slots=[{coll:S.coll||'rcc',num:S.num||''}];S.slots=S.slots.slice(0,4);
 if(S.bgs==='upload'||String(S.bgs).startsWith('lib:')||S.bgs==='mountain'){S.bgs='nftext';S.pos='r'}
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem('cousinbanners98',JSON.stringify(S))}catch(e){}};
@@ -421,9 +421,8 @@ $('scale').oninput=e=>{S.scale=+e.target.value;render()};
 $('dith').onchange=e=>{S.dith=e.target.value;thumbs();render()};
 for(const k of ['scan','spark','safe'])$(k).onchange=e=>{S[k]=e.target.checked;render()};
 document.querySelectorAll('input[name=size]').forEach(r=>r.onchange=()=>{S.size=r.value;render()});
-$('bgfile').onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{BGIMG=im;S.bgs='upload';thumbs();render()};im.src=URL.createObjectURL(f)};
 $('thumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
- if(k==='upload'){$('bgfile').click();return}
+
  S.bgs=k;BGIMG=null;thumbs();
  if(k.startsWith('lib:')){const im=new Image();im.onload=()=>{BGIMG=im;render()};im.src='/backgrounds/'+encodeURIComponent(k.slice(4))}else render()};
 $('rnd').onclick=()=>{S.com=pickLines(12).join('\n');$('com').value=S.com;render()};
@@ -435,7 +434,7 @@ const HIST=[];
 const rnd=a=>a[Math.floor(Math.random()*a.length)],chance=p=>Math.random()<p;
 $('gen').onclick=()=>{HIST.push(JSON.stringify(S));if(HIST.length>30)HIST.shift();$('back').disabled=false;
  const has=IMGS.some(Boolean),bgs=BGS.map(b=>b[0]).filter(k=>k!=='upload'&&(has||!k.startsWith('nft')));
- S.bgs=has&&chance(.45)?rnd(['nftzoom','nftzoom','nftext','nft']):rnd(bgs);
+ S.bgs=rnd(['nftzoom','nftext']);
  S.nlay=S.bgs==='nftext'?'none':rnd(['plain','plain','round','circle','sticker','row','win','pol']);
  S.card=rnd(Object.keys(CARDS));S.pos=chance(.75)?'r':'l';S.dith=rnd(['0','1','1','2','3']);S.scan=chance(.3);S.spark=chance(.6);
  S.scale=90+Math.floor(Math.random()*25);S.no=newNo();S.com=pickLines(12).join('\n');
