@@ -207,9 +207,13 @@ function render(){
  c.imageSmoothingEnabled=false;c.drawImage(background(W,H,S.bgs),0,0,W,H);c.imageSmoothingEnabled=true;
  if(S.scan){c.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4*u)c.fillRect(0,y,W,2*u)}
  if(S.spark){const R=rng(+S.no||5);for(let i=0;i<14;i++)sparkle(c,R()*W,R()*H,(6+R()*16)*u,R()>.5?'#fff':'#fff6a8')}
- const k=S.scale/100,cw=Math.min(W*.62,600*u*k),thumb=180*u*k,fs=18*u*k,lh=fs*1.35,padX=10*u*k;
+ const k=S.scale/100,thumb=180*u*k,fs=18*u*k,lh=fs*1.35,padX=10*u*k;
  c.font=`${fs}px Arial, sans-serif`;
- const lines=wrap(c,(S.com||'').split('\n').filter(Boolean).slice(0,6),cw-thumb-padX*3);
+ const maxCW=Math.min(W*.62,640*u*k),txt=(S.com||'').split('\n').filter(Boolean).slice(0,6);
+ c.font=`bold ${fs}px Arial, sans-serif`;let hw=fs*1.2+c.measureText(((S.subj.trim()?S.subj.trim()+' ':'')+(S.name.trim()||'Anonymous'))+' ').width;c.font=`${fs}px Arial, sans-serif`;hw+=c.measureText(stamp(new Date())+' No.'+S.no+' ▶').width;
+ const tw=Math.max(0,...txt.map(t=>c.measureText(t).width));
+ const cw=Math.max(380*u*k,Math.min(maxCW,Math.max(hw,thumb+padX+tw)+padX*2+4*u));
+ const lines=wrap(c,txt,cw-thumb-padX*3);
  const tb=S.card==='win'?24*u*k:0,head=fs*1.5,fileL=fs*1.35,body=Math.max(thumb,lines.length*lh+6*u),ch=tb+padX+head+fileL+body+padX;
  const safeX=S.safe?Math.min(W*.2,300*u):0;
  let cx={c:(W-cw)/2,r:W-cw-48*u,l:Math.max(48*u,safeX+24*u),t:(W-cw)/2}[S.pos],cy={c:(H-ch)/2,r:(H-ch)/2,l:(H-ch)/2*.8,t:40*u}[S.pos];
