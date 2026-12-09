@@ -147,6 +147,16 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div id="slots" style="display:grid;gap:8px"></div>
 <div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button></div>
 <div class="msg" id="msg"></div>
+<div id="cutpanel" style="display:none;gap:6px;padding:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">
+<p class="sub" style="margin:0">✂️ Cut-out &amp; blend into the banner</p>
+<div class="r"><div class="f"><label for="cutm">Method</label><select id="cutm"><option value="ai">Smart AI (best, any NFT)</option><option value="quick">Quick (plain colour backgrounds)</option></select></div><div class="f"><label for="cuttol">Quick: strength</label><input type="range" id="cuttol" min="5" max="90"></div></div>
+<div class="r"><div class="f"><label for="c-blend">Match colours to background</label><input type="range" id="c-blend" data-cut="cutblend" min="0" max="100"></div><div class="f"><label for="c-wrap">Light from background</label><input type="range" id="c-wrap" data-cut="cutwrap" min="0" max="100"></div></div>
+<div class="r"><div class="f"><label for="c-fade">Fade bottom into background</label><input type="range" id="c-fade" data-cut="cutfade" min="0" max="100"></div><div class="f"><label for="c-soft">Soft edges</label><input type="range" id="c-soft" data-cut="cutsoft" min="0" max="10"></div></div>
+<div class="r"><div class="f"><label for="c-sh">Shadow</label><select id="c-sh" data-cut="cutsh"><option value="soft">Soft shadow</option><option value="ground">Ground shadow</option><option value="glow">Glow</option><option value="none">None</option></select></div><div class="f"><label for="cutol">Edge line</label><select id="cutol"><option value="none">None (clean)</option><option value="white">White sticker edge</option><option value="black">Black edge</option><option value="glow">Soft glow</option><option value="gold">✝ Gold edge</option></select></div><div class="f"><label for="c-w">Edge thickness</label><input type="range" id="c-w" data-cut="cutw" min="1" max="10"></div></div>
+<div class="field-row"><input type="checkbox" id="c-dith" data-cut="cutdith"><label for="c-dith">Match the banner's pixel look</label></div>
+<div class="r"><button id="cutauto" type="button">✨ Best blend</button><button id="cutreset" type="button">↺ Reset blend</button></div>
+<p id="cutmsg" style="font-size:11px;margin:0"></p>
+</div>
 </fieldset>
 <fieldset><legend>Post</legend>
 <div class="r"><div class="f"><label for="name">Name</label><input type="text" id="name" maxlength="20" placeholder="Anonymous"></div><div class="f"><label for="subj">Subject</label><input type="text" id="subj" maxlength="24"></div></div>
@@ -203,10 +213,6 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="f"><label for="nlay">NFT frame</label><select id="nlay"><option value="plain">No frame (just the NFT)</option><option value="round">Rounded corners</option><option value="circle">Circles</option><option value="sticker">Stickers (white outline)</option><option value="row">Thin white border</option><option value="win">Image windows (Win98)</option><option value="pol">Polaroids</option><option value="card">Trading card</option><option value="tv">Retro TV</option><option value="stamp">Postage stamp</option><option value="tape">Taped photo (scrapbook)</option><option value="glow">Neon glow</option><option value="heart">Hearts</option><option value="hex">Hexagons</option><option value="icon">✝ Gold icon (halo)</option><option value="halo">✝ Holy glow + halo</option><option value="none">Hidden (only in the post)</option></select></div>
 <div class="f"><label for="nfx">NFT effect</label><select id="nfx"><option value="none">None</option><option value="bw">Black &amp; white</option><option value="sepia">Old photo</option><option value="gold">Gold</option><option value="sat">Extra colour</option><option value="hue">Alien colours</option><option value="invert">Negative</option><option value="pixel">Pixel</option><option value="glitch">Glitch</option></select></div>
 <div class="r"><button id="resetpos" type="button">↺ Reset positions</button></div>
-<div class="field-row"><input type="checkbox" id="cut"><label for="cut">✂️ Remove NFT background (blend into the banner)</label></div>
-<div class="r"><div class="f"><label for="cutm">Method</label><select id="cutm"><option value="ai">Smart AI (best, any NFT)</option><option value="quick">Quick (plain colour backgrounds)</option></select></div><div class="f"><label for="cuttol">Quick: strength</label><input type="range" id="cuttol" min="5" max="90"></div></div>
-<div class="f"><label for="cutol">Cut-out edge</label><select id="cutol"><option value="none">None (clean)</option><option value="white">White sticker edge</option><option value="black">Black edge</option><option value="glow">Soft glow</option><option value="gold">✝ Gold edge</option></select></div>
-<p id="cutmsg" style="font-size:11px;margin:0">Looks best with frame “No frame” and a background like NFT zoom blur.</p>
 
 </fieldset>
 <fieldset><legend>Adjust background</legend>
@@ -313,7 +319,7 @@ const BGS=[['nftzoom','NFT zoom blur'],['stained','✝ Stained glass'],['chapel'
 const KINDS=[['post','tpost','Board post','📝'],['err','terr','Error windows','⚠️'],['cmd','tcmd','Command prompt','⬛'],['hack','thack','Hacker screen','💻'],['note','tnote','Notepad','🗒️'],['chat','tchat','Chat window','💬'],['sticky','tstick','Sticky notes','🟨'],['bubble','tbub','Speech bubbles','🗯️'],['ransom','tran','Ransom letters','✂️'],['scroll','tscroll','✝ Holy scroll','📜'],['led','tled','LED sign','🚨'],['meme','tmeme','Meme text (no box)','🅰️']];
 const PER={post:3,err:3,cmd:3,hack:4,note:4,chat:3,sticky:3,bubble:2,ransom:2,scroll:3,led:1,meme:2};
 const activeKinds=()=>KINDS.filter(x=>S[x[1]]).map(x=>x[0]);
-const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,tnote:false,tchat:false,tstick:false,tbub:false,tran:false,tscroll:false,tled:false,tmeme:false,cut:false,cutm:'ai',cuttol:30,cutol:'none',name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',blend:20,stk:[],off:{},nsc:1,snd:true,dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:'',nfx:'none',wall:'matrix',rot:{},psc:{},
+const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,tnote:false,tchat:false,tstick:false,tbub:false,tran:false,tscroll:false,tled:false,tmeme:false,cut:false,cutm:'ai',cuttol:30,cutol:'none',cutw:3,cutblend:40,cutwrap:45,cutfade:0,cutsoft:3,cutsh:'soft',cutdith:true,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',blend:20,stk:[],off:{},nsc:1,snd:true,dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:'',nfx:'none',wall:'matrix',rot:{},psc:{},
  tx:{font:'Arial',bold:false,ital:false,up:false,all:false,col:'',green:'',name:'',oc:'#000000',ow:0,sc:'#000000',sb:0,ls:0,lh:130,al:'left',bcol:'',bop:93,bd:'',bw:2,rad:0},
  adj:{br:100,ct:100,sa:100,hu:0,bl:0,zm:100,px:0,py:0,tint:'#ff3fa4',ta:0,tm:'color',vig:0,gr:0,flip:false}};
 let SEL=null,LSIG='',HOLY=[],NOISE=null,snapT=0,RESTORING=false;const UNDO=[],REDO=[],FXC=new Map();
@@ -598,10 +604,26 @@ function quickCut(im,tol){const sc=Math.min(1,768/Math.max(im.width,im.height)),
  while(qh<qt){const i=q[qh++],xx=i%w;if(xx>0&&!rm[i-1]&&near(i-1)){rm[i-1]=1;q[qt++]=i-1}if(xx<w-1&&!rm[i+1]&&near(i+1)){rm[i+1]=1;q[qt++]=i+1}if(i>=w&&!rm[i-w]&&near(i-w)){rm[i-w]=1;q[qt++]=i-w}if(i<N-w&&!rm[i+w]&&near(i+w)){rm[i+w]=1;q[qt++]=i+w}}
  for(let i=0;i<N;i++){if(rm[i]){p[i*4+3]=0;continue}const xx=i%w;let e=0;if(xx>0&&rm[i-1])e++;if(xx<w-1&&rm[i+1])e++;if(i>=w&&rm[i-w])e++;if(i<N-w&&rm[i+w])e++;if(e)p[i*4+3]=Math.min(p[i*4+3],255-e*45)}
  x.putImageData(d,0,0);return cv}
+function cleanCut(cv,im){const w=cv.width,h=cv.height,x=cv.getContext('2d',{willReadFrequently:true}),d=x.getImageData(0,0,w,h),p=d.data,N=w*h,TH=110;
+ const lab=new Int32Array(N),q=new Int32Array(N),sizes=[0];let L=0,bestN=0;
+ for(let i=0;i<N;i++){if(lab[i]||p[i*4+3]<TH)continue;L++;let qh=0,qt=0;q[qt++]=i;lab[i]=L;while(qh<qt){const j=q[qh++],xx=j%w;
+  if(xx>0&&!lab[j-1]&&p[(j-1)*4+3]>=TH){lab[j-1]=L;q[qt++]=j-1}if(xx<w-1&&!lab[j+1]&&p[(j+1)*4+3]>=TH){lab[j+1]=L;q[qt++]=j+1}if(j>=w&&!lab[j-w]&&p[(j-w)*4+3]>=TH){lab[j-w]=L;q[qt++]=j-w}if(j<N-w&&!lab[j+w]&&p[(j+w)*4+3]>=TH){lab[j+w]=L;q[qt++]=j+w}}
+  sizes.push(qt);if(qt>bestN)bestN=qt}
+ if(!bestN)return cv;
+ const K=new Uint8Array(N);for(let i=0;i<N;i++){const l=lab[i];if(l&&sizes[l]>=bestN*.15)K[i]=1}
+ for(let r=0;r<2;r++){const K2=K.slice();for(let i=0;i<N;i++){if(K[i])continue;const xx=i%w;if((xx>0&&K[i-1])||(xx<w-1&&K[i+1])||(i>=w&&K[i-w])||(i<N-w&&K[i+w]))K2[i]=1}K.set(K2)}
+ for(let i=0;i<N;i++)if(!K[i])p[i*4+3]=0;
+ // small holes inside the figure get their original colours back
+ const out=new Uint8Array(N);let qh=0,qt=0;const push=i=>{if(!out[i]&&p[i*4+3]<TH){out[i]=1;q[qt++]=i}};for(let i=0;i<w;i++){push(i);push((h-1)*w+i)}for(let j=0;j<h;j++){push(j*w);push(j*w+w-1)}
+ while(qh<qt){const j=q[qh++],xx=j%w;if(xx>0)push(j-1);if(xx<w-1)push(j+1);if(j>=w)push(j-w);if(j<N-w)push(j+w)}
+ const o=document.createElement('canvas');o.width=w;o.height=h;const oc=o.getContext('2d',{willReadFrequently:true});oc.drawImage(im,0,0,w,h);const od=oc.getImageData(0,0,w,h).data;
+ const seen=new Uint8Array(N);for(let i=0;i<N;i++){if(out[i]||seen[i]||p[i*4+3]>=TH)continue;let a=0,b=0;q[b++]=i;seen[i]=1;while(a<b){const j=q[a++],xx=j%w;for(const k of [xx>0?j-1:-1,xx<w-1?j+1:-1,j>=w?j-w:-1,j<N-w?j+w:-1]){if(k<0||seen[k]||out[k]||p[k*4+3]>=TH)continue;seen[k]=1;q[b++]=k}}
+  if(b<N*.015)for(let t=0;t<b;t++){const j=q[t];p[j*4]=od[j*4];p[j*4+1]=od[j*4+1];p[j*4+2]=od[j*4+2];p[j*4+3]=255}}
+ x.putImageData(d,0,0);return cv}
 async function aiCut(im){const t=document.createElement('canvas'),sc=Math.min(1,1024/Math.max(im.width,im.height));t.width=Math.round(im.width*sc);t.height=Math.round(im.height*sc);t.getContext('2d').drawImage(im,0,0,t.width,t.height);
  const blob=await new Promise(r=>t.toBlob(r,'image/png'));const ac=new AbortController(),to=setTimeout(()=>ac.abort(),240000);
  try{const r=await fetch('/api/cutout',{method:'POST',body:blob,signal:ac.signal});if(!r.ok)throw new Error(await r.text());const bm=await createImageBitmap(await r.blob());const cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);return cv}finally{clearTimeout(to)}}
-function cutEdge(src,ol){if(!ol||ol==='none'){if(!src._id)src._id=++IMGID;return src}const p=Math.round(Math.max(src.width,src.height)*.03),w=src.width+p*2,h=src.height+p*2,out=document.createElement('canvas');out.width=w;out.height=h;const x=out.getContext('2d');
+function cutEdge(src,ol){if(!ol||ol==='none'){if(!src._id)src._id=++IMGID;return src}const p=Math.max(1,Math.round(Math.max(src.width,src.height)*.004*(S.cutw||3))),w=src.width+p*2,h=src.height+p*2,out=document.createElement('canvas');out.width=w;out.height=h;const x=out.getContext('2d');
  if(ol==='glow'){x.shadowColor='rgba(255,240,180,.95)';x.shadowBlur=p*1.6;x.drawImage(src,p,p);x.drawImage(src,p,p);x.shadowBlur=0}
  else{const sil=document.createElement('canvas');sil.width=src.width;sil.height=src.height;const y=sil.getContext('2d');y.drawImage(src,0,0);y.globalCompositeOperation='source-in';y.fillStyle=ol==='white'?'#ffffff':ol==='black'?'#000000':'#d4af37';y.fillRect(0,0,sil.width,sil.height);
   for(let a=0;a<24;a++){const t=a/24*Math.PI*2;x.drawImage(sil,p+Math.cos(t)*p*.8,p+Math.sin(t)*p*.8)}
@@ -609,15 +631,41 @@ function cutEdge(src,ol){if(!ol||ol==='none'){if(!src._id)src._id=++IMGID;return
   x.drawImage(src,p,p)}
  out._id=++IMGID;return out}
 const cutMsg=t=>{const m=$('cutmsg');if(m)m.textContent=t;$('st1').textContent=t};
-function cutImg(im){if(!S.cut||!im)return im;const mode=S.cutm==='ai'&&HOSTED?'ai':'quick',bk=im._id+'|'+mode+'|'+(mode==='quick'?S.cuttol:''),key=bk+'|'+S.cutol;
+function cutImg(im){if(!S.cut||!im)return im;const mode=S.cutm==='ai'&&HOSTED?'ai':'quick',bk=im._id+'|'+mode+'|'+(mode==='quick'?S.cuttol:''),key=bk+'|'+S.cutol+'|'+S.cutw;
  const done=CUTS.get(key);if(done)return done;const base=CUTBASE.get(bk);
  if(base&&base!=='busy'){const out=cutEdge(base,S.cutol);CUTS.set(key,out);return out}
  if(base==='busy')return im;
  CUTBASE.set(bk,'busy');
- if(mode==='quick'){setTimeout(()=>{const q=quickCut(im,S.cuttol);if(!q){CUTBASE.set(bk,im);cutMsg(HOSTED?'This NFT has a busy background — Quick only works on plain colours. Choose “Smart AI”.':'This NFT has a busy background — Quick only works on plain colours. Smart AI works on the live site.')}else{CUTBASE.set(bk,q);cutMsg('✂️ Background removed (quick) ✓ — raise “strength” if bits are left')}queue()},0);return im}
+ if(mode==='quick'){setTimeout(()=>{const q=quickCut(im,S.cuttol);if(!q){CUTBASE.set(bk,im);cutMsg(HOSTED?'This NFT has a busy background — Quick only works on plain colours. Choose “Smart AI”.':'This NFT has a busy background — Quick only works on plain colours. Smart AI works on the live site.')}else{CUTBASE.set(bk,cleanCut(q,im));cutMsg('✂️ Background removed (quick) ✓ — raise “strength” if bits are left')}queue()},0);return im}
  cutMsg('✂️ Removing the background with AI… (the first one can take up to a minute)');
- aiCut(im).then(cv=>{CUTBASE.set(bk,cv);cutMsg('✂️ Background removed ✓');queue()}).catch(e=>{CUTFAIL.add(bk);CUTBASE.set(bk,quickCut(im,S.cuttol)||im);cutMsg('Smart AI did not answer this time — showing the quick result. Click “Remove NFT background” twice to try again.');queue()});
+ aiCut(im).then(cv=>{CUTBASE.set(bk,cleanCut(cv,im));cutMsg('✂️ Background removed ✓');queue()}).catch(e=>{CUTFAIL.add(bk);CUTBASE.set(bk,quickCut(im,S.cuttol)||im);cutMsg('Smart AI did not answer this time — showing the quick result. Click “Remove NFT background” twice to try again.');queue()});
  return im}
+const BLC=new Map();
+function drawBlended(c,im,x,y,s,u,halo){const sz=Math.max(8,Math.round(s)),pad=Math.round(sz*.1),W2=sz+pad*2,Tm=c.getTransform(),key=[im._id,Math.round(x),Math.round(y),sz,S.cutblend,S.cutwrap,S.cutfade,S.cutsoft,S.cutdith,S.dith,BGC&&BGC.k,JSON.stringify(S.adj),Tm.a.toFixed(3),Tm.b.toFixed(3),Tm.e|0,Tm.f|0].join('|');
+ let t=BLC.get(key);
+ if(!t){t=document.createElement('canvas');t.width=t.height=W2;const tc=t.getContext('2d',{willReadFrequently:true});
+  // the character, with softened edges
+  tc.drawImage(im,pad,pad,sz,sz);if(S.cutsoft>0){tc.globalCompositeOperation='destination-in';tc.filter=`blur(${S.cutsoft*sz/450}px)`;tc.drawImage(im,pad,pad,sz,sz);tc.filter='none'}
+  const m=document.createElement('canvas');m.width=m.height=W2;m.getContext('2d').drawImage(t,0,0);
+  // what the banner looks like right behind it
+  const bg=document.createElement('canvas');bg.width=bg.height=W2;const bx=bg.getContext('2d'),iv=Tm.inverse();bx.translate(-(x-pad),-(y-pad));bx.transform(iv.a,iv.b,iv.c,iv.d,iv.e,iv.f);bx.drawImage(c.canvas,0,0);
+  const av=document.createElement('canvas');av.width=av.height=1;const ax=av.getContext('2d',{willReadFrequently:true});ax.drawImage(bg,0,0,1,1);const [r,g,b]=ax.getImageData(0,0,1,1).data;
+  const bl=(S.cutblend||0)/100;
+  if(bl){const sm=document.createElement('canvas');sm.width=sm.height=W2;const sx=sm.getContext('2d');sx.filter=`blur(${sz*.18}px)`;sx.drawImage(bg,-W2*.2,-W2*.2,W2*1.4,W2*1.4);sx.filter='none';tc.globalCompositeOperation='source-atop';tc.globalAlpha=bl*.2;tc.fillStyle=`rgb(${r},${g},${b})`;tc.fillRect(0,0,W2,W2);tc.globalAlpha=bl*.45;tc.globalCompositeOperation='soft-light';tc.drawImage(sm,0,0);tc.globalAlpha=1}
+  const wr=(S.cutwrap||0)/100;
+  if(wr){const lw=document.createElement('canvas');lw.width=lw.height=W2;const lx=lw.getContext('2d');lx.filter=`blur(${sz*.025}px)`;lx.drawImage(bg,0,0);lx.filter=`blur(${sz*.035}px)`;lx.globalCompositeOperation='destination-out';lx.drawImage(m,0,0);lx.filter='none';lx.globalCompositeOperation='destination-in';lx.drawImage(m,0,0);
+   tc.globalCompositeOperation='screen';tc.globalAlpha=Math.min(1,wr*1.3);tc.drawImage(lw,0,0);tc.globalAlpha=1}
+  tc.globalCompositeOperation='destination-in';tc.drawImage(m,0,0);
+  const fd=(S.cutfade||0)/100;if(fd){tc.globalCompositeOperation='destination-out';const gr=tc.createLinearGradient(0,pad+sz*(1-fd*.65),0,pad+sz);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');tc.fillStyle=gr;tc.fillRect(0,0,W2,W2)}
+  tc.globalCompositeOperation='source-over';
+  if(S.cutdith&&S.dith!=='0')dither(tc,W2,W2,{1:6,2:4,3:2}[S.dith]);
+  if(BLC.size>24)BLC.clear();BLC.set(key,t)}
+ c.save();const sh=halo?'halo':S.cutsh;
+ if(sh==='ground'){const gx=x+s/2,gy=y+s*.97,gg=c.createRadialGradient(gx,gy,0,gx,gy,s*.42);gg.addColorStop(0,'rgba(0,0,0,.55)');gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.beginPath();c.ellipse(gx,gy,s*.42,s*.07,0,0,7);c.fill()}
+ if(sh==='soft'){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18*u;c.shadowOffsetY=7*u}
+ if(sh==='glow'){c.shadowColor='rgba(255,255,255,.85)';c.shadowBlur=26*u}
+ if(sh==='halo'){c.shadowColor='rgba(255,215,0,.85)';c.shadowBlur=34*u}
+ c.drawImage(t,x-pad,y-pad);c.restore()}
 function drawNFTs(c,[X,Y,RW,RH],u){
  const items=IMGS.map((im,i)=>im?{im:fxImg(cutImg(im)),sl:S.slots[i]||{coll:'other',num:''}}:null).filter(Boolean),n=items.length;if(!n||RW<120*u)return null;
  const mode=S.nlay,ov=({row:-.06,circle:.08,sticker:.1,round:.06,plain:.1,card:.04,tv:.02,stamp:.06,tape:.1,glow:-.04,heart:.04,hex:.12,icon:.04,halo:.1})[mode]??.16,tb=mode==='win'?24*u:0,pad=({pol:14,win:5,sticker:8,card:10,tv:18,stamp:12,icon:14})[mode]*u||0,bottom=mode==='pol'?46*u:mode==='card'?36*u:mode==='tv'?26*u:mode==='icon'?40*u:0;
@@ -650,8 +698,8 @@ function drawNFTs(c,[X,Y,RW,RH],u){
    c.strokeStyle='#ffd700';c.shadowColor='#fff3a0';c.shadowBlur=14*u;c.lineWidth=4*u;c.beginPath();c.arc(hx,hy,hr,0,7);c.stroke();c.shadowBlur=0;c.shadowColor='transparent';
    c.fillStyle='#7a1020';c.font=`bold ${Math.min(18*u,s/10)}px Cinzel, Georgia, serif`;c.textAlign='center';c.fillText(sl.num?`S. ${C.f.toUpperCase()} ${sl.num}`:'SANCTUS',x+fw/2,y+pad+s+bottom*.62);c.textAlign='left'}
   else if(mode==='halo'){const hx=x+s/2,hy=y+s/2;c.save();c.globalCompositeOperation='lighter';for(let k=0;k<24;k++){const a=k/24*Math.PI*2;c.fillStyle='rgba(255,215,110,.13)';c.beginPath();c.moveTo(hx,hy);c.arc(hx,hy,s*.95,a,a+.13);c.closePath();c.fill()}c.restore();
-   c.shadowColor='rgba(255,215,0,.85)';c.shadowBlur=34*u;c.drawImage(im,x,y,s,s);c.shadowColor='#fff3a0';c.shadowBlur=18*u;c.strokeStyle='#ffd700';c.lineWidth=6*u;c.beginPath();c.ellipse(hx,y+s*.1,s*.3,s*.075,0,0,7);c.stroke();c.shadowBlur=0;c.shadowColor='transparent'}
-  else if(mode==='plain'){c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=22*u;c.shadowOffsetY=8*u;c.drawImage(im,x,y,s,s)}
+   if(S.cut){drawBlended(c,im,x,y,s,u,true)}else{c.shadowColor='rgba(255,215,0,.85)';c.shadowBlur=34*u;c.drawImage(im,x,y,s,s)}c.shadowColor='#fff3a0';c.shadowBlur=18*u;c.strokeStyle='#ffd700';c.lineWidth=6*u;c.beginPath();c.ellipse(hx,y+s*.1,s*.3,s*.075,0,0,7);c.stroke();c.shadowBlur=0;c.shadowColor='transparent'}
+  else if(mode==='plain'){if(S.cut)drawBlended(c,im,x,y,s,u);else{c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=22*u;c.shadowOffsetY=8*u;c.drawImage(im,x,y,s,s)}}
   else if(mode==='round'||mode==='circle'||mode==='sticker'){const r=mode==='circle'?s/2:s*.12,bx=x+pad,by=y+pad;
    const path=()=>{c.beginPath();if(mode==='circle')c.arc(bx+s/2,by+s/2,s/2,0,7);else c.roundRect(bx,by,s,s,r)};
    if(mode==='sticker'){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14*u;c.shadowOffsetY=6*u;c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,fw,fw,r+pad);c.fill();c.shadowColor='transparent'}
@@ -774,7 +822,7 @@ function ui(){
  for(const k of ['name','subj','com'])$(k).value=S[k];
  for(const k of ['dith','card','pos','scale','nlay','blend'])$(k).value=S[k];
  $('scan').checked=S.scan;$('spark').checked=S.spark;$('safe').checked=S.safe;$('snd').checked=S.snd!==false;
- kindUI();$('cut').checked=!!S.cut;$('cutm').value=S.cutm||'ai';$('cuttol').value=S.cuttol??30;$('cutol').value=S.cutol||'none';$('cutbtn').setAttribute('aria-pressed',!!S.cut);$('cutbtn').textContent=S.cut?'✂️ Background removed ✓':'✂️ Remove NFT background';
+ kindUI();cutUI();$('cutm').value=S.cutm||'ai';$('cuttol').value=S.cuttol??30;$('cutol').value=S.cutol||'none';$('cutbtn').setAttribute('aria-pressed',!!S.cut);$('cutbtn').textContent=S.cut?'✂️ Background removed ✓':'✂️ Remove NFT background';
  document.querySelectorAll('input[name=size]').forEach(r=>r.checked=r.value===S.size);
  $('nfx').value=S.nfx||'none';txUI();adjUI();lyUI();
 }
@@ -796,8 +844,13 @@ const tab=t=>document.querySelector(`#tabs [data-t=${t}]`).click();
 for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
 for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;txUI();render()};
 $('nfx').onchange=e=>{S.nfx=e.target.value;render()};
-function setCut(on){if(on){CUTFAIL.forEach(bk=>{CUTBASE.delete(bk);[...CUTS.keys()].forEach(k=>{if(k.startsWith(bk+'|'))CUTS.delete(k)})});CUTFAIL.clear()}S.cut=on;$('cut').checked=on;$('cutbtn').setAttribute('aria-pressed',on);$('cutbtn').textContent=on?'✂️ Background removed ✓':'✂️ Remove NFT background';if(on&&!IMGS.some(Boolean))msg('Load an NFT first, then remove its background.','err');if(!on)cutMsg('NFT background is back.');render();snd('drop')}
-$('cut').onchange=e=>setCut(e.target.checked);$('cutbtn').onclick=()=>setCut(!S.cut);
+function setCut(on){if(on){CUTFAIL.forEach(bk=>{CUTBASE.delete(bk);[...CUTS.keys()].forEach(k=>{if(k.startsWith(bk+'|'))CUTS.delete(k)})});CUTFAIL.clear()}S.cut=on;if(on&&!['plain','halo','none'].includes(S.nlay)){S.nlay='plain';$('nlay').value='plain'}$('cutpanel').style.display=on?'grid':'none';$('cutbtn').setAttribute('aria-pressed',on);$('cutbtn').textContent=on?'✂️ Background removed ✓':'✂️ Remove NFT background';if(on&&!IMGS.some(Boolean))msg('Load an NFT first, then remove its background.','err');if(!on)cutMsg('NFT background is back.');render();snd('drop')}
+$('cutbtn').onclick=()=>setCut(!S.cut);
+const CUTDEF={cutw:3,cutblend:40,cutwrap:45,cutfade:0,cutsoft:3,cutsh:'soft',cutdith:true,cutol:'none'};
+function cutUI(){$('cutpanel').style.display=S.cut?'grid':'none';document.querySelectorAll('[data-cut]').forEach(el=>{const v=S[el.dataset.cut];if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
+$('cutpanel').addEventListener('input',e=>{const el=e.target,k=el.dataset.cut;if(!k)return;S[k]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?el.value:+el.value;queue()});
+$('cutauto').onclick=()=>{Object.assign(S,{cutblend:50,cutwrap:60,cutsoft:3,cutsh:'soft',cutdith:true,cutfade:S.cutfade||15,cutol:'none'});ui();render();snd('gen')};
+$('cutreset').onclick=()=>{Object.assign(S,CUTDEF);ui();render();snd('drop')};
 $('cutm').onchange=e=>{S.cutm=e.target.value;render()};$('cutol').onchange=e=>{S.cutol=e.target.value;render()};
 $('cuttol').oninput=e=>{S.cuttol=+e.target.value;clearTimeout(window.__ct);window.__ct=setTimeout(render,250)};
 $('nlay').onchange=e=>{S.nlay=e.target.value;if(S.nlay!=='none'&&S.bgs==='nftext'){S.bgs='nftzoom';thumbs()}render()};
