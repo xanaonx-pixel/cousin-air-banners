@@ -3,130 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>/cz/ - Cousin Banners</title>
-<meta name="claude:search" content="An imageboard-style banner maker for NFT holders. Fill a post form with your name, NFT number or picture, greentext and replies, press Post, and the banner appears in a thread as a header image for X or LinkedIn. Looks like a classic anonymous image board with peach posts, green names and greentext.">
+<title>cousin banners</title>
+<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Display Properties dialog with a CRT monitor preview.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
 <style>
-/* VOICE: deadpan anonymous imageboard, dense, a little unhinged
-   IDEA: the page is a board thread; the post form is the generator, the banner is the posted file
-   PICTURE: the banner shown as the OP's attached image, click to expand
-   COLOUR and TYPE: pale cream ground, maroon text, tan posts, green names and greentext; Arial/Helvetica small like the boards
-   LAYOUT: board nav, title, centered post form, hr, thread with posts stacking under */
-:root{color-scheme:light dark;--bg:light-dark(#ffffee,#1d1f21);--ink:light-dark(#800000,#c5c8c6);--post:light-dark(#f0e0d6,#282a2e);--bd:light-dark(#d9bfb7,#111);--name:light-dark(#117743,#c5c8c6);--subj:light-dark(#cc1105,#b294bb);--green:light-dark(#789922,#b5bd68);--ql:light-dark(#d00,#5f89ac);--lbl:light-dark(#ea8,#282a2e);--lblb:light-dark(#800,#111);--txt:light-dark(#000,#c5c8c6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: late-90s desktop, deadpan, a little cursed, cute in places
+   IDEA: a Display Properties dialog that "sets" your banner as wallpaper
+   PICTURE: a beige CRT monitor showing the dithered banner, top of the window
+   COLOUR and TYPE: black desktop, grey #c0c0c0 window, navy title bar, pixel MS Sans Serif from 98.css
+   LAYOUT: one centered window; monitor, then tabs (Post / Background / Export), status bar */
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 Arial,Helvetica,sans-serif;overflow-x:clip;padding:6px max(2vw,8px) 40px}
-a{color:var(--ql)}
-hr{border:0;border-top:1px solid var(--bd);margin:10px 0}
-button,input,select,textarea{font:inherit;font-size:16px;color:var(--txt)}
+body{margin:0;background:#000;color:#000;overflow-x:clip;min-height:100vh;padding:max(3vw,10px) max(2vw,6px) 60px;
+ background-image:radial-gradient(#1a1a1a 1px,transparent 1px);background-size:4px 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.nav{font-size:13px;color:light-dark(#89a,#81a2be);display:flex;flex-wrap:wrap;gap:4px 10px}
-.nav b{font-weight:400}
-.head{text-align:center;margin:14px 0 6px}
-.head .bnr{display:block;margin:0 auto 8px;width:min(300px,80vw);aspect-ratio:3/1;border:1px solid var(--bd);background:var(--post);overflow:hidden}
-.head .bnr img{width:100%;height:100%;object-fit:cover;display:block}
-h1{margin:0;font:700 clamp(24px,4vw,30px)/1.1 Tahoma,Arial,sans-serif;color:var(--ink);letter-spacing:-1px}
-.tag{font-size:13px;color:var(--ink);margin:2px 0 0}
+.win{max-width:1060px;margin:0 auto}
+.title-bar{background:linear-gradient(90deg,#000080,#1084d0)}
+.menu{display:flex;gap:14px;padding:2px 4px 6px;font-size:12px}.menu u{text-decoration:underline}
+.mon{display:grid;justify-items:center;padding:8px 0 4px}
+.bezel{width:min(100%,860px);background:linear-gradient(#e6e1d3,#c9c2ad);border-radius:14px 14px 10px 10px;padding:16px 18px 26px;box-shadow:inset -3px -3px 0 #8d866f,inset 3px 3px 0 #fff;position:relative}
+.bezel::after{content:'';position:absolute;right:22px;bottom:8px;width:10px;height:6px;background:#3c3;box-shadow:0 0 6px #3c3}
+.screen{background:#000;padding:6px;border-radius:6px;box-shadow:inset 0 0 18px #000}
+.screen img{display:block;width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;background:#111}
+.stand{width:28%;height:16px;background:linear-gradient(#c9c2ad,#a69f88);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.hint{text-align:center;font-size:11px;margin:6px 0 2px}
 </style>
-<div class="nav"><span>[<b>cz</b> / <b>rc</b> / <b>mil</b> / <b>jpg</b> / <b>gm</b>]</span><span>[<b>Home</b>]</span><span style="margin-inline-start:auto">[<b id="clock"></b>]</span></div>
-<div class="head">
-<span class="bnr"><img id="mini" alt=""></span>
-<h1>/cz/ - Cousin Banners</h1>
-<p class="tag">post your number. get your banner. no mods.</p>
+<div class="window win">
+<div class="title-bar"><div class="title-bar-text">✨ cousin banners — Display Properties ✨</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
+<div class="window-body">
+<div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+<div class="mon"><div class="bezel"><div class="screen"><img id="out" alt="Banner preview"></div></div><div class="stand"></div></div>
+<p class="hint">Right-click the screen → Save image as… (long-press on phone)</p>
+
+<style>
+.panes{margin-top:8px}
+.tabs[role=tablist]{margin:0}
+.tabp{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tabp[hidden]{display:none}
+fieldset{margin:0;display:grid;gap:8px;align-content:start}
+.f{display:grid;gap:3px}.f label{font-size:11px}
+.f input[type=text],.f input[type=number],.f select,.f textarea{width:100%;font-size:13px}
+.f textarea{min-height:84px;resize:vertical;font-family:inherit}
+.r{display:flex;gap:6px;flex-wrap:wrap;align-items:end}.r>.f{flex:1 1 110px}
+.msg{font-size:11px;min-height:14px}.msg.err{color:#a00}.msg.ok{color:#060}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.thumbs button{padding:2px;min-width:0;height:auto;display:grid;gap:2px;font-size:11px}
+.thumbs button canvas{width:100%;height:auto;aspect-ratio:3/1;image-rendering:pixelated;display:block}
+.thumbs button[aria-pressed=true]{outline:2px dotted #000;outline-offset:-4px}
+.wide{grid-column:1/-1}
+@media(max-width:640px){.tabp{grid-template-columns:minmax(0,1fr)}button{min-height:32px}}
+</style>
+<div class="panes">
+<menu role="tablist" class="tabs" id="tabs">
+<li role="tab" aria-selected="true"><a href="#tab-post" data-t="post">Post</a></li>
+<li role="tab"><a href="#tab-bg" data-t="bg">Background</a></li>
+<li role="tab"><a href="#tab-out" data-t="out">Export</a></li>
+</menu>
+<div class="window" role="tabpanel">
+<div class="tabp" id="p-post">
+<fieldset><legend>Your NFT</legend>
+<div class="f"><label for="coll">Collection</label><select id="coll"><option value="rcc">Retardio Cousins Classic</option><option value="milady">Milady</option><option value="other">Other / upload only</option></select></div>
+<div class="r"><div class="f"><label for="num">Number</label><input type="number" id="num" min="0" inputmode="numeric" placeholder="1189"></div><button id="find" type="button">Find</button></div>
+<div class="msg" id="msg"></div>
+<div class="f"><label for="file">…or upload the picture</label><input type="file" id="file" accept="image/*"></div>
+</fieldset>
+<fieldset><legend>Post</legend>
+<div class="r"><div class="f"><label for="name">Name</label><input type="text" id="name" maxlength="20" placeholder="Anonymous"></div><div class="f"><label for="subj">Subject</label><input type="text" id="subj" maxlength="24"></div></div>
+<div class="f"><label for="com">Comment (lines with &gt; go green)</label><textarea id="com" maxlength="160"></textarea></div>
+<div class="r"><button id="rnd" type="button">🎲 Random text</button><button id="rerollNo" type="button">New post No.</button></div>
+<p style="margin:0;font-size:11px">Sample lines are written for this tool. Make them yours.</p>
+</fieldset>
 </div>
-<hr>
-
-<style>
-.form{display:table;margin:0 auto;border-spacing:1px;max-width:100%}
-.fr{display:table-row}
-.fr>label,.fr>span{display:table-cell;background:var(--lbl);border:1px solid var(--lblb);color:light-dark(#000,#c5c8c6);font-weight:700;padding:0 8px;vertical-align:middle;font-size:13px;white-space:nowrap}
-.fr>div{display:table-cell;padding:1px 0}
-.form input[type=text],.form input[type=number],.form select,.form textarea{width:min(320px,62vw);min-height:32px;border:1px solid light-dark(#aaa,#333);background:light-dark(#fff,#1d1f21);padding:2px 6px;border-radius:0}
-.form textarea{min-height:92px;resize:vertical;display:block}
-.inl{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
-.inl input[type=number]{width:120px}
-.btn{min-height:32px;padding:0 12px;border:1px solid light-dark(#aaa,#333);background:light-dark(#eee,#373b41);cursor:pointer;border-radius:2px}
-.btn:focus-visible,.form :focus-visible{outline:2px solid var(--ql);outline-offset:1px}
-.chk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.chk label{display:flex;gap:4px;align-items:center}
-.msg{font-size:13px;display:block;min-height:1.3em}.msg.err{color:#d00}.msg.ok{color:var(--name)}
-.rules{max-width:460px;margin:8px auto 0;font-size:12px;color:var(--ink);padding-inline-start:18px}
-@media(max-width:560px){.form,.fr,.fr>label,.fr>span,.fr>div{display:block}.fr>label,.fr>span{border:0;background:none;padding:6px 0 2px;color:var(--ink)}.form input[type=text],.form select,.form textarea{width:100%}}
-</style>
-<form class="form" id="form" autocomplete="off">
-<div class="fr"><label for="name">Name</label><div><input type="text" id="name" maxlength="24" placeholder="Anonymous"></div></div>
-<div class="fr"><label for="coll">Board</label><div><select id="coll"><option value="rcc">/rc/ - Retardio Cousins Classic</option><option value="milady">/mil/ - Milady</option><option value="other">/jpg/ - Other</option></select></div></div>
-<div class="fr"><label for="num">NFT No.</label><div><div class="inl"><input type="number" id="num" min="0" inputmode="numeric" placeholder="1189"><button type="button" class="btn" id="find">Find</button></div><span class="msg" id="msg"></span></div></div>
-<div class="fr"><label for="file">File</label><div><input type="file" id="file" accept="image/*"></div></div>
-<div class="fr"><label for="subj">Subject</label><div><input type="text" id="subj" maxlength="32"></div></div>
-<div class="fr"><label for="com">Comment</label><div><textarea id="com" maxlength="300"></textarea></div></div>
-<div class="fr"><label for="reps">Replies</label><div><textarea id="reps" maxlength="240" style="min-height:64px"></textarea></div></div>
-<div class="fr"><label for="sty">Style</label><div><select id="sty"><option value="peach">Peach</option><option value="blue">Blue board</option><option value="dark">Night</option><option value="grey">Grey</option></select></div></div>
-<div class="fr"><label for="bgs">Background</label><div><select id="bgs">
-<option value="board">Board (plain)</option>
-<optgroup label="Scenes"><option value="sunset">Desert sunset</option><option value="mountain">Mountain lake</option><option value="city">Night city</option><option value="casino">Neon casino</option><option value="street">Dusk street</option></optgroup>
-<optgroup label="Old desktop"><option value="hills">Green hills</option><option value="teal">Teal desktop</option><option value="aqua">Aqua swoosh</option><option value="bubbles">Y2K bubbles</option></optgroup>
-<optgroup label="From your NFT"><option value="nft">NFT background color</option></optgroup>
-<optgroup label="Your image"><option value="upload">Upload a background…</option></optgroup>
-<optgroup label="Library" id="lib"></optgroup>
-</select></div></div>
-<div class="fr" id="bgrow" hidden><label for="bgfile">BG file</label><div><input type="file" id="bgfile" accept="image/*"><span class="msg">Use pictures you made or that are free to use.</span></div></div>
-<div class="fr"><label for="size">Size</label><div><select id="size"><option value="1500x500">X header 1500×500</option><option value="1584x396">LinkedIn 1584×396</option></select></div></div>
-<div class="fr"><span>Options</span><div class="chk"><label><input type="checkbox" id="safe" checked> clear bottom-left for pfp</label><label><input type="checkbox" id="tilt"> spoiler stamp</label></div></div>
-<div class="fr"><span></span><div class="inl"><button type="submit" class="btn" style="font-weight:700">Post</button><button type="button" class="btn" id="rnd">Random greentext</button></div></div>
-</form>
-<ul class="rules"><li>Lines starting with &gt; turn green. One reply per line.</li><li>Sample greentext and replies are made up for this tool — write your own.</li><li>Number lookup works on the hosted site; here, attach the picture as File.</li></ul>
-<hr>
-
-<style>
-.thread{max-width:1300px}
-.op{overflow:hidden;padding:2px 0 6px}
-.finfo{font-size:13px;margin:0 0 2px 2px}.finfo a{cursor:pointer}
-.op img.att{float:left;margin:3px 18px 6px 2px;max-width:min(380px,100%);height:auto;cursor:zoom-in;border:0}
-.op img.att.big{float:none;display:block;max-width:100%;cursor:zoom-out;margin:3px 0 8px}
-.ph{font-size:13px;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
-.ph .s{color:var(--subj);font-weight:700}.ph .n{color:var(--name);font-weight:700}.ph .no{color:var(--txt)}
-.bq{margin:12px 40px 12px 24px;font-size:14px;overflow-wrap:anywhere}
-.gt{color:var(--green)}.ql{color:var(--ql);text-decoration:underline}
-.rep{display:table;background:var(--post);border:1px solid var(--bd);border-left:none;border-top:none;padding:4px 8px 6px;margin:4px 0 0 0;max-width:100%}
-.rw{display:flex;gap:4px;align-items:flex-start}.rw::before{content:'>>';color:light-dark(#b7c5d9,#555);font-size:13px;padding-top:6px}
-.rep .bq{margin:6px 12px 4px 18px}
-.rep img{max-width:min(250px,60vw);height:auto;float:left;margin:4px 14px 4px 4px;cursor:zoom-in}
-.rep img.big{float:none;display:block;max-width:100%;cursor:zoom-out}
-.hint{font-size:12px;color:var(--ink);margin:4px 0 0 2px}
-.copy{font-size:12px;background:none;border:0;color:var(--ql);text-decoration:underline;cursor:pointer;padding:0;min-height:0}
-@media(max-width:560px){.op img.att{float:none;display:block;max-width:100%}.bq{margin:10px 6px}}
-</style>
-<div class="thread" id="thread"></div>
+<div class="tabp" id="p-bg" hidden>
+<fieldset class="wide"><legend>Wallpaper</legend><div class="thumbs" id="thumbs"></div>
+<div class="r"><div class="f"><label for="bgfile">Your own picture (gets the dither look too)</label><input type="file" id="bgfile" accept="image/*"></div></div></fieldset>
+<fieldset><legend>Look</legend>
+<div class="f"><label for="dith">Dither</label><select id="dith"><option value="0">Off (clean)</option><option value="1">256 colours</option><option value="2">Chunky 64 colours</option><option value="3">Crunchy 16 colours</option></select></div>
+<div class="field-row"><input type="checkbox" id="scan"><label for="scan">CRT scanlines</label></div>
+<div class="field-row"><input type="checkbox" id="spark" checked><label for="spark">Sparkles</label></div>
+</fieldset>
+<fieldset><legend>Post card</legend>
+<div class="f"><label for="card">Style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option></select></div>
+<div class="f"><label for="pos">Position</label><select id="pos"><option value="c">Center</option><option value="r">Right</option><option value="l">Left</option><option value="t">Top</option></select></div>
+<div class="f"><label for="scale">Card size</label><input type="range" id="scale" min="70" max="140" value="100"></div>
+</fieldset>
+</div>
+<div class="tabp" id="p-out" hidden>
+<fieldset><legend>Size</legend>
+<div class="field-row"><input type="radio" name="size" id="s1" value="1500x500" checked><label for="s1">X / Twitter header 1500×500</label></div>
+<div class="field-row"><input type="radio" name="size" id="s2" value="1584x396"><label for="s2">LinkedIn 1584×396</label></div>
+<div class="field-row"><input type="radio" name="size" id="s3" value="1920x480"><label for="s3">Discord / YouTube 1920×480</label></div>
+<div class="field-row"><input type="checkbox" id="safe" checked><label for="safe">Keep bottom-left clear for profile picture</label></div>
+</fieldset>
+<fieldset><legend>Save</legend>
+<p style="margin:0;font-size:12px">Right-click the monitor screen → <b>Save image as…</b><br>On phone: long-press it.</p>
+<div class="r"><button id="copy" type="button">Copy image</button></div>
+</fieldset>
+</div>
+</div>
+</div>
+<div class="status-bar" style="margin-top:8px"><p class="status-bar-field" id="st1">Ready</p><p class="status-bar-field" id="st2">—</p><p class="status-bar-field" id="st3">CPU usage: 4%</p></div>
+</div>
+</div>
 
 <script>
 {
-const COLLS={rcc:{b:'rc',n:'Retardio Cousins Classic',max:3332,f:'cousin'},milady:{b:'mil',n:'Milady',max:9999,f:'milady'},other:{b:'jpg',n:'NFT',max:99999,f:'nft'}};
-const ST={
- peach:{bg:'#ffffee',post:'#f0e0d6',bd:'#d9bfb7',ink:'#800000',txt:'#000000',name:'#117743',subj:'#cc1105',green:'#789922',ql:'#dd0000',meta:'#34345c'},
- blue:{bg:'#eef2ff',post:'#d6daf0',bd:'#b7c5d9',ink:'#0f0c5d',txt:'#000000',name:'#117743',subj:'#0f0c5d',green:'#789922',ql:'#dd0000',meta:'#34345c'},
- dark:{bg:'#1d1f21',post:'#282a2e',bd:'#111111',ink:'#c5c8c6',txt:'#c5c8c6',name:'#c5c8c6',subj:'#b294bb',green:'#b5bd68',ql:'#5f89ac',meta:'#81a2be'},
- grey:{bg:'#eeeeee',post:'#dddddd',bd:'#cccccc',ink:'#333333',txt:'#333333',name:'#004a99',subj:'#111111',green:'#789922',ql:'#ff6600',meta:'#555555'}
+const COLLS={rcc:{n:'Retardio Cousins Classic',max:3332,f:'cousin'},milady:{n:'Milady',max:9999,f:'milady'},other:{n:'NFT',max:99999,f:'pfp'}};
+const CARDS={
+ blue:{bg:'rgba(214,218,240,.93)',bd:'#b7c5d9',txt:'#000',name:'#117743',subj:'#0f0c5d',green:'#789922',ql:'#d00',file:'#34345c'},
+ peach:{bg:'rgba(240,224,214,.93)',bd:'#d9bfb7',txt:'#800000',name:'#117743',subj:'#cc1105',green:'#789922',ql:'#d00',file:'#800000'},
+ win:{bg:'#c0c0c0',bd:'#808080',txt:'#000',name:'#000080',subj:'#000',green:'#008000',ql:'#00f',file:'#000'},
+ night:{bg:'rgba(40,42,46,.93)',bd:'#111',txt:'#c5c8c6',name:'#b5bd68',subj:'#b294bb',green:'#b5bd68',ql:'#5f89ac',file:'#81a2be'}
 };
-const GT=[['>be me','>buy a cousin','>floor dips','>buy another one','>mfw I am the floor now'],['>wake up','>check wallet','>still holding','>gm anyway'],['>wife asks where the money went','>show her the jpeg','>she gets it now','>she doesn\'t get it'],['>tfw no rare traits','>still my favorite','>never selling'],['>post cousin','>get banner','>leave thread','>come back tomorrow']];
-const RP=[['nice cousin anon','checked','where did you get that background','post more'],['based and floor-pilled','this is the one','stop posting my cousin'],['saved','kek','anon you have taste']];
-const DEF={name:'',coll:'rcc',num:'',subj:'Cousin General',com:GT[0].join('\n'),reps:RP[0].join('\n'),sty:'peach',bgs:'board',size:'1500x500',safe:true,tilt:false};
-let BGIMG=null,S=Object.assign({},DEF),IMG=null,HOSTED=false,POSTS=[];
-try{Object.assign(S,JSON.parse(localStorage.getItem('czboard')||'{}'))}catch(e){}
-if(S.bgs==='upload'||String(S.bgs).startsWith('lib:'))S.bgs='board';
-const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const keep=()=>{try{localStorage.setItem('czboard',JSON.stringify(S))}catch(e){}};
+const LINES=[
+ ['>be cousin','>log on','>never log off'],
+ ['This cousin is online.'],
+ ['>tfw the floor is lava','>still holding'],
+ ['gm from the solami desert'],
+ ['>wake up','>check wallet','>gm anyway'],
+ ['This cousin believes in the network.'],
+ ['>posting from the void','>the void posts back'],
+ ['This cousin has been here since 2004.'],
+ ['>no thoughts','>only jpeg'],
+ ['This cousin is friendly to strangers.'],
+ ['>mom says it\'s my turn on the computer'],
+ ['This cousin dreams in 256 colours.']
+];
+const BGS=[['sunset','Desert sunset'],['mountain','Mountain lake'],['city','Night city'],['casino','Neon casino'],['street','Dusk street'],['hills','Green hills'],['teal','Teal desktop'],['aqua','Aqua swoosh'],['bubbles','Y2K bubbles'],['nft','NFT colour'],['upload','Your picture']];
+const DEF={coll:'rcc',num:'',name:'',subj:'',com:LINES[0].join('\n'),bgs:'mountain',dith:'1',scan:false,spark:true,card:'blue',pos:'c',scale:100,size:'1500x500',safe:true,no:''};
+let S=Object.assign({},DEF),IMG=null,BGIMG=null,HOSTED=false,CV=null,LIB=[];
+try{Object.assign(S,JSON.parse(localStorage.getItem('cousinbanners98')||'{}'))}catch(e){}
+if(S.bgs==='upload'||String(S.bgs).startsWith('lib:'))S.bgs='mountain';
+const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem('cousinbanners98',JSON.stringify(S))}catch(e){}};
 const msg=(t,c='')=>{$('msg').textContent=t;$('msg').className='msg '+c};
 const pad=n=>String(n).padStart(2,'0');
 const stamp=d=>`${pad(d.getMonth()+1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}(${'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[d.getDay()]})${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-const postNo=()=>'4'+String(+S.num||0).padStart(5,'0')+String(Math.floor(Math.random()*90+10));
-const F=['name','num','subj','com','reps'];
-function ui(){for(const k of F)$(k).value=S[k];$('coll').value=S.coll;$('sty').value=S.sty;$('bgs').value=S.bgs;$('size').value=S.size;$('safe').checked=S.safe;$('tilt').checked=S.tilt;$('num').max=COLLS[S.coll].max;$('find').disabled=S.coll==='other'}
+const newNo=()=>String(2100000+Math.floor(Math.random()*899999));
+if(!S.no)S.no=newNo();
 function cover(c,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h)}
-function wrapLines(c,lines,maxW){const out=[];for(const raw of lines){const words=raw.split(' ');let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push([cur,raw]);cur=w}else cur=t}out.push([cur,raw])}return out}
-
 function rng(seed){let x=seed;return()=>(x=(x*16807)%2147483647)/2147483647}
 function grad(c,H,stops,x1){const g=c.createLinearGradient(0,0,x1||0,H);stops.forEach((col,i)=>g.addColorStop(i/(stops.length-1),col));return g}
 function nftColor(){if(!IMG)return null;const t=document.createElement('canvas');t.width=t.height=16;const x=t.getContext('2d');x.drawImage(IMG,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(const [px,py] of [[0,0],[15,0],[0,15],[15,15],[1,1],[14,1],[8,0],[0,8],[15,8]]){const i=(py*16+px)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}return[r/n|0,g/n|0,b/n|0]}
@@ -164,78 +182,103 @@ function paintBG(c,W,H,T){
  if(k==='aqua'){c.fillStyle=grad(c,H,['#0a3d91','#2d7be0','#7fc4ff'],W*.3);c.fillRect(0,0,W,H);for(let i=0;i<6;i++){c.globalAlpha=.12+i*.03;c.fillStyle='#fff';c.beginPath();c.moveTo(0,H*(.3+i*.1));c.bezierCurveTo(W*.3,H*(.05+i*.12),W*.6,H*(.9-i*.05),W,H*(.35+i*.08));c.lineTo(W,H*(.42+i*.08));c.bezierCurveTo(W*.6,H*(.97-i*.05),W*.3,H*(.12+i*.12),0,H*(.36+i*.1));c.fill()}c.globalAlpha=1;return true}
  if(k==='bubbles'){c.fillStyle=grad(c,H,['#ff9ad5','#c08cff','#8fd3ff'],W);c.fillRect(0,0,W,H);for(let i=0;i<34;i++){const x=R()*W,y=R()*H,r=H*(.03+R()*.12);const g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ffffffcc');g.addColorStop(.6,'#ffffff22');g.addColorStop(1,'#ffffff55');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}return true}
  return false}
-function render(no,when){
- const [W,H]=S.size.split('x').map(Number),T=ST[S.sty],C=COLLS[S.coll],u=H/500;
- const cv=document.createElement('canvas');cv.width=W;cv.height=H;let c=cv.getContext('2d');c.textBaseline='alphabetic';const main=c;
- c.fillStyle=T.bg;c.fillRect(0,0,W,H);const scenic=paintBG(c,W,H,T);
- c.font=`bold ${30*u}px Tahoma, Arial, sans-serif`;if(scenic){const tw=c.measureText(`/${C.b}/ - ${C.n}`).width+48*u;c.globalAlpha=.94;c.fillStyle=T.bg;c.fillRect(W/2-tw/2,12*u,tw,46*u);c.globalAlpha=1;c.fillStyle=T.bd;c.fillRect(W/2-tw/2,56*u,tw,2*u)}
- c.fillStyle=T.ink;c.textAlign='center';c.fillText(`/${C.b}/ - ${C.n}`,W/2,46*u);c.textAlign='left';
- if(!scenic){c.fillStyle=T.bd;c.fillRect(24*u,62*u,W-48*u,2*u)}
- const x0=S.safe?Math.min(W*.2,300*u):36*u,top=84*u,name=S.name.trim()||'Anonymous',fname=`${C.f}_${S.num||'0000'}.png`;
- let MX=0;const LC=document.createElement('canvas');LC.width=W;LC.height=H;if(scenic){c=LC.getContext('2d');c.textBaseline='alphabetic'}
- c.font=`${17*u}px Arial, sans-serif`;c.fillStyle=T.txt;c.fillText('File: ',x0,top+14*u);const fw=c.measureText('File: ').width;c.fillStyle=T.ql;c.fillText(fname,x0+fw,top+14*u);
- const lw=c.measureText(fname).width;c.fillStyle=T.txt;c.fillText(` (${Math.round(380+(+S.num||7)%600)} KB, ${W}x${H})`,x0+fw+lw,top+14*u);
- const ts=Math.min(H-top-60*u,300*u),ty=top+26*u;
- if(IMG)cover(c,IMG,x0,ty,ts,ts);else{c.fillStyle=T.post;c.fillRect(x0,ty,ts,ts);c.fillStyle=T.ink;c.textAlign='center';c.font=`${18*u}px Arial`;c.fillText('[no file]',x0+ts/2,ty+ts/2);c.textAlign='left'}
- if(S.tilt){c.save();c.translate(x0+ts/2,ty+ts/2);c.rotate(-.18);c.fillStyle='#000c';c.fillRect(-ts*.48,-22*u,ts*.96,44*u);c.fillStyle='#fff';c.textAlign='center';c.font=`bold ${24*u}px Arial`;c.fillText('SPOILER',0,9*u);c.restore()}
- const repX=W*.66,cx=x0+ts+22*u,cw=repX-cx-30*u;
- let hx=cx,hy=ty+20*u;c.font=`bold ${20*u}px Arial, sans-serif`;
- const seg=(t,col,b)=>{c.font=`${b?'bold ':''}${17*u}px Arial, sans-serif`;if(hx+c.measureText(t).width>cx+cw){hx=cx;hy+=26*u}c.fillStyle=col;c.fillText(t,hx,hy);MX=Math.max(MX,hx+c.measureText(t).width);hx+=c.measureText(t+' ').width};
- c.strokeStyle=T.txt;c.lineWidth=1.5*u;c.strokeRect(hx,hy-14*u,14*u,14*u);hx+=22*u;
- if(S.subj.trim())seg(S.subj.trim(),T.subj,1);seg(name,T.name,1);seg(stamp(when),T.txt);seg('No.'+no,T.txt);
- c.font=`${21*u}px Arial, sans-serif`;const lines=wrapLines(c,(S.com||'').split('\n').filter(Boolean).slice(0,8),cw);let ly=hy+40*u;
- for(const [l,raw] of lines){if(ly>H-24*u)break;MX=Math.max(MX,cx+8*u+c.measureText(l).width);c.fillStyle=raw.startsWith('>')&&!raw.startsWith('>>')?T.green:raw.startsWith('>>')?T.ql:T.txt;c.fillText(l,cx+8*u,ly);ly+=28*u}
- if(scenic){c=main;const L=x0-16*u,Tp=top-12*u,R2=Math.max(MX,x0+ts,x0+fw+lw+150*u)+22*u,B=Math.min(H-14*u,Math.max(ty+ts,ly-14*u)+16*u);c.globalAlpha=.94;c.fillStyle=T.bg;c.fillRect(L,Tp,R2-L,B-Tp);c.globalAlpha=1;c.fillStyle=T.bd;c.fillRect(L,B-2*u,R2-L,2*u);c.fillRect(R2-2*u,Tp,2*u,B-Tp);c.drawImage(LC,0,0)}
- const reps=(S.reps||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);const rw=Math.min(W-repX-28*u,400*u),repX2=W-28*u-rw;let ry=top;const rh=Math.min(118*u,(H-top-24*u-(reps.length-1)*12*u)/Math.max(reps.length,1));
- reps.forEach((r,i)=>{c.fillStyle=scenic?'#ffffffcc':T.bd;c.font=`${18*u}px Arial`;c.fillText('>>',repX2-26*u,ry+26*u);
-  c.fillStyle=T.post;c.fillRect(repX2,ry,rw,rh);c.fillStyle=T.bd;c.fillRect(repX2,ry+rh-2*u,rw,2*u);c.fillRect(repX2+rw-2*u,ry,2*u,rh);
-  c.font=`bold ${17*u}px Arial`;c.fillStyle=T.name;c.fillText('Anonymous',repX2+12*u,ry+26*u);const aw=c.measureText('Anonymous ').width;c.font=`${17*u}px Arial`;c.fillStyle=T.txt;c.fillText('No.'+(+no+i*7+3),repX2+12*u+aw,ry+26*u);
-  c.fillStyle=T.ql;c.font=`${18*u}px Arial`;c.fillText(`>>${no} (OP)`,repX2+24*u,ry+54*u);
-  const rl=wrapLines(c,[r],rw-40*u).slice(0,Math.max(1,Math.floor((rh-62*u)/(24*u))));c.font=`${19*u}px Arial`;rl.forEach(([l],k)=>{c.fillStyle=r.startsWith('>')?T.green:T.txt;c.fillText(l,repX2+24*u,ry+80*u+k*24*u)});
-  ry+=rh+12*u});
- return cv;
+
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function dither(c,w,h,levels){
+ const d=c.getImageData(0,0,w,h),p=d.data,st=255/(levels-1);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,t=(BAYER[(y&3)*4+(x&3)]/16-.5)*st;for(let k=0;k<3;k++){const v=p[i+k]+t;p[i+k]=Math.max(0,Math.min(255,Math.round(v/st)*st))}}
+ c.putImageData(d,0,0);
 }
-function post(){
- const when=new Date(),no=postNo(),cv=render(no,when),url=cv.toDataURL('image/png'),C=COLLS[S.coll];
- POSTS.unshift({url,no,when,name:S.name.trim()||'Anonymous',subj:S.subj,com:S.com,file:`${C.f}_${S.num||'0000'}.png`,dim:S.size.replace('x','×'),cv});
- POSTS=POSTS.slice(0,6);$('mini').src=url;draw();keep();
+function grain(c,w,h,amt){const d=c.getImageData(0,0,w,h),p=d.data,R=rng(99);for(let i=0;i<p.length;i+=4){const n=(R()-.5)*amt;p[i]+=n;p[i+1]+=n;p[i+2]+=n}c.putImageData(d,0,0)}
+function background(W,H,key){
+ const lv={0:0,1:6,2:4,3:2}[S.dith],px=S.dith==='0'?1:S.dith==='1'?2:3;
+ const w=Math.ceil(W/px),h=Math.ceil(H/px),sc=document.createElement('canvas');sc.width=w;sc.height=h;const c=sc.getContext('2d');
+ if(key==='upload'||key.startsWith('lib:')){if(BGIMG)cover(c,BGIMG,0,0,w,h);else{c.fillStyle='#008080';c.fillRect(0,0,w,h)}}
+ else{const prev=S.bgs;S.bgs=key;if(!paintBG(c,w,h,{bg:'#008080'})){c.fillStyle='#008080';c.fillRect(0,0,w,h)}S.bgs=prev;
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=g;c.fillRect(0,0,w,h);grain(c,w,h,26)}
+ if(lv)dither(c,w,h,lv);
+ return sc;
 }
-const fmt=t=>esc(t).split('\n').map(l=>l.startsWith('&#62;&#62;')?`<span class="ql">${l}</span>`:l.startsWith('&#62;')?`<span class="gt">${l}</span>`:l).join('<br>');
-function draw(){
- const [op,...rest]=POSTS;if(!op){$('thread').innerHTML='';return}
- const ph=p=>`<div class="ph"><input type="checkbox" aria-label="select post">${p.subj?`<span class="s">${esc(p.subj)}</span>`:''}<span class="n">${esc(p.name)}</span><span class="no">${stamp(p.when)} No.${p.no}</span></div>`;
- $('thread').innerHTML=`<div class="op"><p class="finfo">File: <a data-i="0">${esc(op.file)}</a> (${op.dim}) · <button class="copy" type="button" data-c="0">copy image</button></p><img class="att" src="${op.url}" alt="Your banner" data-i="0">${ph(op)}<blockquote class="bq">${fmt(op.com)}</blockquote><p class="hint">Click the image to expand. Save it: right-click → Save image (long-press on phone).</p></div>`+
- rest.map((p,k)=>`<div class="rw"><div class="rep">${ph(p)}<p class="finfo">File: <a data-i="${k+1}">${esc(p.file)}</a> (${p.dim}) · <button class="copy" type="button" data-c="${k+1}">copy image</button></p><img src="${p.url}" alt="Earlier banner" data-i="${k+1}"><blockquote class="bq">${fmt(p.com)}</blockquote></div></div>`).join('');
+function wrap(c,lines,maxW){const out=[];for(const raw of lines){let cur='';for(const w of raw.split(' ')){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push([cur,raw]);cur=w}else cur=t}out.push([cur,raw])}return out}
+function sparkle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r*.22,y-r*.22);c.lineTo(x+r,y);c.lineTo(x+r*.22,y+r*.22);c.lineTo(x,y+r);c.lineTo(x-r*.22,y+r*.22);c.lineTo(x-r,y);c.lineTo(x-r*.22,y-r*.22);c.fill()}
+function render(){
+ const [W,H]=S.size.split('x').map(Number),u=H/500,K=CARDS[S.card],C=COLLS[S.coll];
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ c.imageSmoothingEnabled=false;c.drawImage(background(W,H,S.bgs),0,0,W,H);c.imageSmoothingEnabled=true;
+ if(S.scan){c.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4*u)c.fillRect(0,y,W,2*u)}
+ if(S.spark){const R=rng(+S.no||5);for(let i=0;i<14;i++)sparkle(c,R()*W,R()*H,(6+R()*16)*u,R()>.5?'#fff':'#fff6a8')}
+ const k=S.scale/100,cw=Math.min(W*.62,600*u*k),thumb=180*u*k,fs=18*u*k,lh=fs*1.35,padX=10*u*k;
+ c.font=`${fs}px Arial, sans-serif`;
+ const lines=wrap(c,(S.com||'').split('\n').filter(Boolean).slice(0,6),cw-thumb-padX*3);
+ const tb=S.card==='win'?24*u*k:0,head=fs*1.5,fileL=fs*1.35,body=Math.max(thumb,lines.length*lh+6*u),ch=tb+padX+head+fileL+body+padX;
+ const safeX=S.safe?Math.min(W*.2,300*u):0;
+ let cx={c:(W-cw)/2,r:W-cw-48*u,l:Math.max(48*u,safeX+24*u),t:(W-cw)/2}[S.pos],cy={c:(H-ch)/2,r:(H-ch)/2,l:(H-ch)/2*.8,t:40*u}[S.pos];
+ if(S.safe&&cx<safeX&&cy+ch>H*.55)cx=safeX+24*u;
+ c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=14*u;c.shadowOffsetY=4*u;c.fillStyle=K.bg;c.fillRect(cx,cy,cw,ch);c.restore();
+ if(S.card==='win'){c.fillStyle='#fff';c.fillRect(cx,cy,cw,2);c.fillRect(cx,cy,2,ch);c.fillStyle='#404040';c.fillRect(cx,cy+ch-2,cw,2);c.fillRect(cx+cw-2,cy,2,ch);
+  const g=c.createLinearGradient(cx,0,cx+cw,0);g.addColorStop(0,'#000080');g.addColorStop(1,'#1084d0');c.fillStyle=g;c.fillRect(cx+3,cy+3,cw-6,tb-3);
+  c.fillStyle='#fff';c.font=`bold ${fs*.85}px Arial`;c.textBaseline='middle';c.fillText(`✨ ${C.f}_${S.num||'0000'}.exe ✨`,cx+8*u,cy+3+(tb-3)/2);
+  for(let i=0;i<3;i++){const b=tb-9,bx=cx+cw-6-(3-i)*(b+3);c.fillStyle='#c0c0c0';c.fillRect(bx,cy+6,b,b);c.fillStyle='#000';c.font=`bold ${b*.7}px Arial`;c.textAlign='center';c.fillText(['_','□','×'][i],bx+b/2,cy+6+b/2);c.textAlign='left'}}
+ else{c.strokeStyle=K.bd;c.lineWidth=2*u;c.strokeRect(cx+u,cy+u,cw-2*u,ch-2*u)}
+ c.textBaseline='alphabetic';let x=cx+padX,y=cy+tb+padX+fs;
+ c.strokeStyle=K.txt;c.lineWidth=1.2*u;c.strokeRect(x,y-fs*.8,fs*.8,fs*.8);x+=fs*1.2;
+ const seg=(t,col,b)=>{c.font=`${b?'bold ':''}${fs}px Arial, sans-serif`;c.fillStyle=col;c.fillText(t,x,y);x+=c.measureText(t+' ').width};
+ if(S.subj.trim())seg(S.subj.trim(),K.subj,1);seg(S.name.trim()||'Anonymous',K.name,1);seg(stamp(new Date()),K.txt);seg('No.'+S.no,K.txt);if(x<cx+cw-fs)seg('▶',K.txt);
+ y+=fileL;x=cx+padX;c.font=`${fs*.88}px Arial, sans-serif`;c.fillStyle=K.txt;c.fillText('File: ',x,y);x+=c.measureText('File: ').width;
+ c.fillStyle=K.ql;const fn=`${C.f}_${S.num||'0000'}.png`;c.fillText(fn,x,y);const uw=c.measureText(fn).width;c.fillRect(x,y+2*u,uw,1*u);x+=uw;c.fillStyle=K.txt;c.fillText(` (${380+(+S.num||7)%600} KB, ${IMG?IMG.width:1000}x${IMG?IMG.height:1000})`,x,y);
+ const ty=y+8*u;if(IMG)cover(c,IMG,cx+padX,ty,thumb,thumb);else{c.fillStyle='rgba(0,0,0,.12)';c.fillRect(cx+padX,ty,thumb,thumb);c.fillStyle=K.txt;c.textAlign='center';c.fillText('[your NFT]',cx+padX+thumb/2,ty+thumb/2);c.textAlign='left'}
+ c.font=`${fs}px Arial, sans-serif`;let ly=ty+fs*1.6;const lx=cx+padX*2+thumb;
+ for(const [l,raw] of lines){c.fillStyle=raw.startsWith('>>')?K.ql:raw.startsWith('>')?K.green:K.txt;c.fillText(l,lx,ly);ly+=lh}
+ CV=cv;$('out').src=cv.toDataURL('image/png');$('out').style.aspectRatio=`${W}/${H}`;
+ $('st1').textContent=IMG?'Ready':'No picture yet';$('st2').textContent=`${C.n} #${S.num||'—'} · ${W}×${H}`;$('st3').textContent=`CPU usage: ${3+Math.floor(Math.random()*20)}%`;keep();
 }
-function setImg(src){const im=new Image();im.onload=()=>{IMG=im;post()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
+function thumbs(){
+ const list=[...BGS,...LIB.map(n=>['lib:'+n,n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')])];
+ $('thumbs').innerHTML=list.map(([k,n])=>`<button type="button" data-b="${k.replace(/"/g,'')}" aria-pressed="${S.bgs===k}"><canvas width="150" height="50"></canvas><span></span></button>`).join('');
+ [...$('thumbs').children].forEach((b,i)=>{b.querySelector('span').textContent=list[i][1];const k=list[i][0],t=b.querySelector('canvas').getContext('2d');
+  if(k==='upload'){t.fillStyle='#808080';t.fillRect(0,0,150,50);t.fillStyle='#fff';t.font='12px Arial';t.textAlign='center';t.fillText('click to pick',75,30);return}
+  if(k.startsWith('lib:')){const im=new Image();im.onload=()=>cover(t,im,0,0,150,50);im.src='/backgrounds/'+encodeURIComponent(k.slice(4));return}
+  t.imageSmoothingEnabled=false;t.drawImage(background(450,150,k),0,0,150,50)});
+}
+function setImg(src){const im=new Image();im.onload=()=>{IMG=im;render()};im.onerror=()=>msg('Could not read that image.','err');im.src=src}
 async function find(){
  const n=parseInt($('num').value,10),C=COLLS[S.coll];
  if(!Number.isFinite(n)||n<0||n>C.max){msg(`Number must be 0–${C.max}.`,'err');return}
- S.num=String(n);
- if(!HOSTED){msg('Lookup only works on the hosted site. Attach the picture as File.','err');return}
- msg('Fetching #'+n+'…');$('find').disabled=true;
- try{const r=await fetch(`/api/${S.coll}/${n}`);if(!r.ok)throw new Error(await r.text()||r.status);setImg(URL.createObjectURL(await r.blob()));msg(`Got ${C.n} #${n}`,'ok')}
- catch(e){msg('404: '+String(e.message||e).slice(0,70),'err')}finally{$('find').disabled=false}
+ S.num=String(n);render();
+ if(!HOSTED){msg('Number lookup works on the hosted site. Here, upload the picture.','err');return}
+ msg('Searching… #'+n);$('find').disabled=true;
+ try{const r=await fetch(`/api/${S.coll}/${n}`);if(!r.ok)throw new Error(await r.text()||r.status);setImg(URL.createObjectURL(await r.blob()));msg(`Loaded ${C.n} #${n}`,'ok')}
+ catch(e){msg('Error: '+String(e.message||e).slice(0,70),'err')}finally{$('find').disabled=false}
 }
-fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok);if(!HOSTED)return;
- fetch('/api/backgrounds').then(r=>r.json()).then(list=>{const g=$('lib');g.replaceChildren(...list.map(n=>{const o=document.createElement('option');o.value='lib:'+n;o.textContent=n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');return o}));g.hidden=!list.length})}).catch(()=>{});
-for(const k of F)$(k).oninput=e=>{S[k]=e.target.value;keep()};
-$('coll').onchange=e=>{S.coll=e.target.value;ui();keep()};
-for(const k of ['sty','size'])$(k).onchange=e=>{S[k]=e.target.value;keep();if(POSTS.length)post()};
-$('bgs').onchange=e=>{S.bgs=e.target.value;$('bgrow').hidden=S.bgs!=='upload';BGIMG=null;keep();
- if(S.bgs.startsWith('lib:')){const im=new Image();im.onload=()=>{BGIMG=im;post()};im.src='/backgrounds/'+encodeURIComponent(S.bgs.slice(4))}else if(S.bgs==='upload')$('bgfile').click();else if(POSTS.length)post()};
-$('bgfile').onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{BGIMG=im;post()};im.src=URL.createObjectURL(f)};
-for(const k of ['safe','tilt'])$(k).onchange=e=>{S[k]=e.target.checked;keep();if(POSTS.length)post()};
-$('find').onclick=find;$('num').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find()}};
+function ui(){
+ for(const k of ['num','name','subj','com'])$(k).value=S[k];
+ for(const k of ['coll','dith','card','pos','scale'])$(k).value=S[k];
+ $('scan').checked=S.scan;$('spark').checked=S.spark;$('safe').checked=S.safe;
+ document.querySelectorAll('input[name=size]').forEach(r=>r.checked=r.value===S.size);
+ $('find').disabled=S.coll==='other';$('num').max=COLLS[S.coll].max;
+}
+$('tabs').onclick=e=>{const a=e.target.closest('[data-t]');if(!a)return;e.preventDefault();
+ document.querySelectorAll('#tabs [role=tab]').forEach(li=>li.setAttribute('aria-selected',li.contains(a)));
+ for(const t of ['post','bg','out'])$('p-'+t).hidden=t!==a.dataset.t};
+for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
+$('num').oninput=e=>{S.num=e.target.value;render()};$('num').onkeydown=e=>{if(e.key==='Enter')find()};$('find').onclick=find;
+$('coll').onchange=e=>{S.coll=e.target.value;ui();render()};
+for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;render()};
+$('scale').oninput=e=>{S.scale=+e.target.value;render()};
+$('dith').onchange=e=>{S.dith=e.target.value;thumbs();render()};
+for(const k of ['scan','spark','safe'])$(k).onchange=e=>{S[k]=e.target.checked;render()};
+document.querySelectorAll('input[name=size]').forEach(r=>r.onchange=()=>{S.size=r.value;render()});
 $('file').onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/'))setImg(URL.createObjectURL(f))};
-$('form').onsubmit=e=>{e.preventDefault();post()};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-$('rnd').onclick=()=>{S.com=pick(GT).join('\n');S.reps=pick(RP).join('\n');ui();keep();post()};
-$('thread').onclick=async e=>{const i=e.target.dataset.i,cp=e.target.dataset.c;
- if(i!=null){const img=$('thread').querySelector(`img[data-i="${i}"]`);img.classList.toggle('big')}
- if(cp!=null){const b=e.target;try{const blob=await new Promise(r=>POSTS[+cp].cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='copied'}catch(err){b.textContent='not allowed, right-click to save'}}};
-const tick=()=>$('clock').textContent=stamp(new Date());tick();setInterval(tick,1000);
-ui();post();
+$('bgfile').onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{BGIMG=im;S.bgs='upload';thumbs();render()};im.src=URL.createObjectURL(f)};
+$('thumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+ if(k==='upload'){$('bgfile').click();return}
+ S.bgs=k;BGIMG=null;thumbs();
+ if(k.startsWith('lib:')){const im=new Image();im.onload=()=>{BGIMG=im;render()};im.src='/backgrounds/'+encodeURIComponent(k.slice(4))}else render()};
+$('rnd').onclick=()=>{S.com=LINES[Math.floor(Math.random()*LINES.length)].join('\n');$('com').value=S.com;render()};
+$('rerollNo').onclick=()=>{S.no=newNo();render()};
+$('copy').onclick=async()=>{const b=$('copy');try{const blob=await new Promise(r=>CV.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Copied!'}catch(e){b.textContent='Not allowed — right-click'}setTimeout(()=>b.textContent='Copy image',2500)};
+fetch('/api/ping').then(r=>r.ok?r.json():null).then(j=>{HOSTED=!!(j&&j.ok);if(HOSTED)return fetch('/api/backgrounds').then(r=>r.json()).then(l=>{LIB=l;thumbs()})}).catch(()=>{});
+ui();thumbs();render();
 }
 </script>
 </body>
