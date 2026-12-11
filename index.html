@@ -35,7 +35,9 @@ body{background:#000;padding-bottom:48px}
 .float img{width:44px;height:44px;border-radius:50%;border:2px solid #fff;object-fit:cover}
 .pwin{position:fixed;z-index:3;width:290px}
 .pwin .window-body{margin:6px}
-#prices{right:14px;top:14px}#fm{right:14px;top:240px;width:290px}
+#prices{right:14px;top:14px}#occ{left:calc(50% - 350px);top:30px;width:700px;z-index:6}.occgrid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:8px}
+@media(max-width:900px){.occgrid{grid-template-columns:1fr}}
+#fm{right:14px;top:240px;width:290px}
 @media(min-width:1200px){#mainwin{max-width:calc(100vw - 340px);margin:0 auto 0 8px}}
 .prow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;padding:5px 6px;margin-bottom:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;background:#fff}
 .prow b{font-size:13px}.prow .v{font:bold 13px "Courier New",monospace;text-align:right}.up{color:#007a00}.dn{color:#c00000}
@@ -145,7 +147,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="tabp" id="p-post">
 <fieldset><legend>Your NFTs (up to 4)</legend>
 <div id="slots" style="display:grid;gap:8px"></div>
-<div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button></div>
+<div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button><button id="occbtn" type="button">✨ Occult PFP</button></div>
 <div class="msg" id="msg"></div>
 <div id="cutpanel" style="display:none;gap:6px;padding:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">
 <p class="sub" style="margin:0">✂️ Cut-out &amp; blend into the banner</p>
@@ -264,16 +266,30 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div style="display:flex;gap:3px;align-items:center"><button id="fmprev" type="button" title="Previous" style="min-width:0;padding:0 6px">⏮</button><button id="fmplay" type="button">► Play</button><button id="fmnext" type="button" title="Next" style="min-width:0;padding:0 6px">⏭</button><button id="fmshuf" type="button" title="Shuffle" style="min-width:0;padding:0 6px">Mix</button><button id="fmloop" type="button" title="Repeat all" style="min-width:0;padding:0 6px;font-weight:bold">Loop</button><input type="range" id="fmvol" min="0" max="100" value="45" style="flex:1" aria-label="Volume"></div>
 <div style="display:flex;gap:4px;align-items:center;margin-top:4px;font-size:10px"><span id="fmt">0:00</span><input type="range" id="fmseek" min="0" max="1000" value="0" style="flex:1" aria-label="Seek"><span id="fmd">0:00</span></div>
 <p id="fmcredit" style="margin:4px 0 0;font-size:10px">Songs with vocals · free (CC0, no copyright)</p></div></div>
+<div class="window pwin" id="occ" style="display:none"><div class="title-bar"><div class="title-bar-text">✨ Occult PFP.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="occ"></button></div></div>
+<div class="window-body"><p style="margin:0 0 6px;font-size:11px">Puts sacred-geometry symbols over your picture — uses NFT 1 from the banner maker, or upload any picture. Square, ready for a profile picture.</p>
+<div class="occgrid"><canvas id="occcv" width="1500" height="1500" style="width:100%;aspect-ratio:1;background:#000;display:block"></canvas>
+<div style="display:grid;gap:5px;align-content:start;font-size:11px">
+<div class="f"><label for="occsrc">Picture</label><select id="occsrc"><option value="nft">NFT 1 from the banner</option><option value="up">Upload a picture…</option></select><input type="file" id="occfile" accept="image/*" hidden></div>
+<div class="f"><label for="occbg">Background</label><select id="occbg"><option value="keep">Keep original</option><option value="blue">Blue (AI cut-out)</option><option value="navy">Navy</option><option value="red">Blood red</option><option value="black">Black</option><option value="gold">Gold</option><option value="green">Green</option></select></div>
+<div class="f"><label for="occcol">Line colours</label><select id="occcol"><option value="classic">Gold + navy + white</option><option value="gold">All gold</option><option value="white">All white</option><option value="black">All black</option><option value="red">Red</option></select></div>
+<div class="f"><label for="occden">Amount of symbols</label><input type="range" id="occden" min="0" max="10" value="7"></div>
+<div class="f"><label for="occsz">Centre symbol size</label><input type="range" id="occsz" min="50" max="160" value="100"></div>
+<div class="f"><label for="occy">Centre symbol up / down</label><input type="range" id="occy" min="-30" max="30" value="0"></div>
+<div class="f"><label for="occgr">Film grain</label><input type="range" id="occgr" min="0" max="100" value="45"></div>
+<div class="chk" id="occparts"><div class="field-row"><input type="checkbox" id="occ-hex" checked><label for="occ-hex">Star + planets</label></div><div class="field-row"><input type="checkbox" id="occ-eye" checked><label for="occ-eye">All-seeing eye</label></div><div class="field-row"><input type="checkbox" id="occ-tree" checked><label for="occ-tree">Tree of life</label></div><div class="field-row"><input type="checkbox" id="occ-halo" checked><label for="occ-halo">Halo rings</label></div><div class="field-row"><input type="checkbox" id="occ-text" checked><label for="occ-text">Secret writing</label></div><div class="field-row"><input type="checkbox" id="occ-grid" checked><label for="occ-grid">Grids</label></div></div>
+<button id="occgen" type="button">🎲 New layout</button><button id="occdl" type="button" style="font-weight:bold">💾 Download PNG</button>
+<p id="occmsg" style="margin:0;font-size:11px"></p></div></div></div></div>
 <div class="window" id="ctx" role="menu" aria-label="Menu"><div class="window-body" id="ctxb"></div></div>
 <div class="window" id="errdlg" role="alertdialog" aria-label="Error"><div class="title-bar"><div class="title-bar-text">retardio_banners.exe</div><div class="title-bar-controls"><button aria-label="Close" id="errx"></button></div></div>
 <div class="window-body"><p style="display:flex;gap:10px;align-items:center;margin:8px">❌ <span id="errtxt">You can't close retardio banners. It's too based.</span></p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:6px"><button id="errok" type="button">Abort</button><button type="button" id="errok2">Retry</button><button type="button" id="errok3">Ignore</button></div></div></div>
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
 <svg viewBox="0 0 80 90" aria-hidden="true"><rect x="6" y="6" width="68" height="74" rx="6" fill="#2d6cdf" stroke="#000" stroke-width="3"/><rect x="18" y="6" width="40" height="24" fill="#d9d9d9" stroke="#000" stroke-width="2"/><rect x="44" y="10" width="9" height="16" fill="#555"/><rect x="16" y="44" width="48" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="31" cy="57" r="5" fill="#000"/><circle cx="50" cy="57" r="5" fill="#000"/><circle cx="32.5" cy="55.5" r="1.6" fill="#fff"/><circle cx="51.5" cy="55.5" r="1.6" fill="#fff"/><path d="M33 68 q7 6 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 60 l-6 8 M74 60 l6 8" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg></div>
 <div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>98</b></div><ul>
-<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
+<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
 <li><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">📈 $RETARDIO chart</a></li><li><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT chart</a></li></ul></div></div>
-<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button></div><div id="clock"></div></div>
+<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button></div><div id="clock"></div></div>
 <div id="splash"><div><h2 id="splt"></h2><p style="font:bold 18px Tahoma,Arial;color:#fff;margin:0 0 6px;letter-spacing:6px" data-brand="sub">BANNERS</p><p>no rules. no mods. just cousins on the timeline.</p><div class="bar"><i id="splbar"></i></div><button type="button" id="enter">► ENTER</button></div></div>
 <script>
 {
@@ -1032,7 +1048,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!RM){const tick=()=>{F.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>innerWidth-46)o.vx*=-1;if(o.y<0||o.y>innerHeight-92)o.vy*=-1;o.d.style.transform=`translate(${o.x}px,${o.y}px)`});requestAnimationFrame(tick)};tick()}}
 const _setImg=setImg;setImg=function(i,src){_setImg(i,src);setTimeout(()=>window.__nftFloats&&window.__nftFloats(),600)};
 // draggable windows (desktop only)
-const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm')};let Z=5;
+const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm'),occ:$('occ')};let Z=5;
 Object.entries(wins).forEach(([k,w])=>{const bar=w.querySelector('.title-bar');w.addEventListener('pointerdown',()=>{w.style.zIndex=++Z});
  bar.addEventListener('pointerdown',e=>{if(innerWidth<900||e.target.closest('button'))return;w.classList.add('drag');const r=w.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(w).transform),sx=e.clientX,sy=e.clientY;bar.setPointerCapture(e.pointerId);
   const mv=ev=>{w.style.transform=`translate(${m.e+ev.clientX-sx}px,${m.f+ev.clientY-sy}px)`},up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);snd('drop')};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
@@ -1045,7 +1061,7 @@ document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{const w=wins[
 // start menu + clock
 $('startbtn').onclick=e=>{e.stopPropagation();const m=$('startmenu');m.classList.toggle('open');$('startbtn').setAttribute('aria-expanded',m.classList.contains('open'));snd('drop')};
 document.addEventListener('click',e=>{if(!e.target.closest('#startmenu'))$('startmenu').classList.remove('open')});
-$('startmenu').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;$('startmenu').classList.remove('open');if(k==='gen')$('gen').click();if(k==='dl')$('dl').click();if(k==='fm'||k==='prices')show(k,true);if(k==='tip')tip()});
+$('startmenu').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act;$('startmenu').classList.remove('open');if(k==='gen')$('gen').click();if(k==='dl')$('dl').click();if(k==='fm'||k==='prices')show(k,true);if(k==='occ')window.__occOpen&&window.__occOpen();if(k==='tip')tip()});
 const clk=()=>{const d=new Date();$('clock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`};clk();setInterval(clk,10000);
 // ticker
 $('tick').textContent=('★ '+BRAND.name+' ★ '+POOL.slice(0,24).join(' ★ ')+' ★ retardio cousins classic ★ milady ★ remilio ★ never log off ★ ').toUpperCase();
@@ -1096,6 +1112,52 @@ setTimeout(prices,800);setInterval(prices,60000);
  $('stkclear').onclick=()=>{S.stk=[];Object.keys(S.off||{}).forEach(k=>{if(k.startsWith('stk'))delete S.off[k]});SEL=null;render();lyUI()}}
 if(S.wall&&S.wall!=='matrix')wall(S.wall);
 window.__rb={S:()=>S,R:()=>RECTS,SEL:()=>SEL,handles,pickBG,U:()=>[UNDO.length,REDO.length]};
+// ===== Occult PFP: sacred-geometry symbols over your picture (drawn fresh, original art) =====
+{const OC=$('occcv'),ox=OC.getContext('2d'),N=1500;let seed=1+Math.floor(Math.random()*1e6),SRC=null,CUT=null,CUTK=null,busy=false,qd=0;
+ const BGP={blue:['#3a95e8','#1f4fd8'],navy:['#1b2a5a','#0e1738'],red:['#b3122b','#6e0a19'],black:['#1c1c1c','#000000'],gold:['#d9b25a','#9c7a2a'],green:['#2e7d4f','#13492c']};
+ const COLS={classic:{main:'#c9a227',side:'#0b1d4a',acc:'#ffffff'},gold:{main:'#d4af37',side:'#d4af37',acc:'#f3dc8a'},white:{main:'#ffffff',side:'#ffffff',acc:'#ffffff'},black:{main:'#111111',side:'#111111',acc:'#111111'},red:{main:'#ff2a2a',side:'#a00000',acc:'#ff8080'}};
+ const on=k=>$('occ-'+k).checked,src=()=>$('occsrc').value==='up'?SRC:(IMGS.find(Boolean)||null),msg=t=>{$('occmsg').textContent=t};
+ const glyph=(x,y,s,R)=>{ox.beginPath();const n=2+Math.floor(R()*3);for(let i=0;i<n;i++){const t=Math.floor(R()*5),a=[x+R()*s,y+R()*s],b=[x+R()*s,y+R()*s];if(t<3){ox.moveTo(a[0],a[1]);ox.lineTo(b[0],b[1])}else if(t===3){ox.moveTo(a[0]+s*.12,a[1]);ox.arc(a[0],a[1],s*.12,0,7)}else{ox.moveTo(a[0],a[1]);ox.quadraticCurveTo(x+s/2,y+s*R(),b[0],b[1])}}ox.stroke()};
+ const words=(x,y,cols,rows,s,R)=>{for(let r=0;r<rows;r++){let cx=x;while(cx<x+cols*s){const w=1+Math.floor(R()*5);for(let i=0;i<w&&cx<x+cols*s;i++){glyph(cx,y+r*s*1.6,s*.8,R);cx+=s}cx+=s*.7}}};
+ const grid=(x,y,cw,rows,cols,R)=>{ox.beginPath();for(let r=0;r<=rows;r++){ox.moveTo(x,y+r*cw);ox.lineTo(x+cols*cw,y+r*cw)}for(let q=0;q<=cols;q++){ox.moveTo(x+q*cw,y);ox.lineTo(x+q*cw,y+rows*cw)}ox.stroke();for(let r=0;r<rows;r++)for(let q=0;q<cols;q++)glyph(x+q*cw+cw*.25,y+r*cw+cw*.25,cw*.5,R)};
+ const SEPH=[[0,0],[1,.6],[-1,.6],[1,1.8],[-1,1.8],[0,2.4],[1,3.4],[-1,3.4],[0,4],[0,5]],PATHS=[[0,1],[0,2],[1,2],[0,5],[1,3],[2,4],[1,5],[2,5],[3,4],[3,5],[4,5],[3,6],[4,7],[5,6],[5,7],[6,7],[5,8],[6,8],[7,8],[8,9],[6,9],[7,9]];
+ const tree=(x,y,s)=>{ox.beginPath();PATHS.forEach(([a,b])=>{ox.moveTo(x+SEPH[a][0]*s,y+SEPH[a][1]*s);ox.lineTo(x+SEPH[b][0]*s,y+SEPH[b][1]*s)});ox.stroke();SEPH.forEach(([a,b])=>{ox.beginPath();ox.arc(x+a*s,y+b*s,s*.3,0,7);ox.stroke()})};
+ const metatron=(x,y,r)=>{const pts=[[0,0]];for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/2;pts.push([Math.cos(a)*r,Math.sin(a)*r])}ox.beginPath();for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){ox.moveTo(x+pts[i][0],y+pts[i][1]);ox.lineTo(x+pts[j][0],y+pts[j][1])}ox.stroke();pts.forEach(([a,b])=>{ox.beginPath();ox.arc(x+a,y+b,r*.24,0,7);ox.stroke()})};
+ const eyeTri=(x,y,s)=>{ox.beginPath();ox.moveTo(x,y-s*.55);ox.lineTo(x+s*.62,y+s*.45);ox.lineTo(x-s*.62,y+s*.45);ox.closePath();ox.stroke();ox.beginPath();ox.ellipse(x,y+s*.14,s*.24,s*.1,0,0,7);ox.stroke();ox.beginPath();ox.arc(x,y+s*.14,s*.055,0,7);ox.fill();for(let i=-6;i<=6;i++){const a=-Math.PI/2+i*.14,r1=s*.74,r2=s*(i%2?.84:.93);ox.beginPath();ox.moveTo(x+Math.cos(a)*r1,y+s*.08+Math.sin(a)*r1);ox.lineTo(x+Math.cos(a)*r2,y+s*.08+Math.sin(a)*r2);ox.stroke()}};
+ const cube=(x,y,s)=>{const d=s*.35;ox.strokeRect(x-s/2,y-s/2+d,s,s);ox.strokeRect(x-s/2+d,y-s/2,s,s);ox.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{ox.moveTo(x+a*s/2,y+b*s/2+d);ox.lineTo(x+a*s/2+d,y+b*s/2)});ox.stroke()};
+ const moon=(x,y,r,k)=>{ox.beginPath();if(k==='full'){ox.arc(x,y,r,0,7);ox.stroke();return}if(k==='new'){ox.arc(x,y,r,0,7);ox.fill();return}const d=k==='l'?-1:1;ox.arc(x,y,r,-Math.PI/2,Math.PI/2,d<0);ox.quadraticCurveTo(x+d*r*.35,y,x,y-r);ox.fill()};
+ const hexa=(x,y,R)=>{ox.beginPath();for(const off of [-Math.PI/2,Math.PI/2]){for(let i=0;i<3;i++){const a=off+i*2*Math.PI/3,px=x+Math.cos(a)*R,py=y+Math.sin(a)*R;if(i)ox.lineTo(px,py);else ox.moveTo(px,py)}ox.closePath()}ox.stroke();
+  const pl=['♄','☊','☽','☉','☿','△','♃','♂'],pos=[[-.42,-.5],[.42,-.5],[-.66,-.16],[.66,-.16],[-.8,.55],[.8,.55],[-.45,1.05],[.45,1.05]];ox.font=`${R*.12}px "Segoe UI Symbol","Noto Sans Symbols","DejaVu Sans",serif`;ox.textAlign='center';ox.textBaseline='middle';pos.forEach(([a,b],i)=>ox.fillText(pl[i]+'︎',x+a*R,y+b*R))};
+ function getCut(im){if(CUTK===im._id&&CUT)return CUT;if(busy)return null;if(!HOSTED){msg('A new background needs the live site — the AI cut-out runs there.');return null}busy=true;msg('✂️ Cutting the background with AI… (up to a minute the first time)');
+  aiCut(im).then(cv=>{CUT=cleanCut(cv,im);CUTK=im._id;busy=false;msg('✓ Background replaced');queue2()}).catch(()=>{busy=false;msg('The AI did not answer — choose the background again to retry.')});return null}
+ function draw(){const im=src(),R=rng(seed),D=+$('occden').value,col=COLS[$('occcol').value],bg=$('occbg').value;ox.setTransform(1,0,0,1,0,0);ox.globalAlpha=1;ox.globalCompositeOperation='source-over';
+  if(!im){ox.fillStyle='#1f4fd8';ox.fillRect(0,0,N,N);ox.fillStyle='#fff';ox.font='bold 64px Tahoma, Arial';ox.textAlign='center';ox.textBaseline='middle';ox.fillText($('occsrc').value==='up'?'Upload a picture':'Load an NFT first',N/2,N/2);return}
+  if(bg==='keep')cover(ox,im,0,0,N,N);
+  else{const [c1,c2]=BGP[bg];ox.fillStyle=c1;ox.fillRect(0,0,N,N);ox.fillStyle=c2;ox.fillRect(N*.04,N*.52,N*.92,N*.5);const cut=getCut(im);
+   if(cut)cover(ox,cut,0,0,N,N);else{cover(ox,im,0,0,N,N);ox.globalCompositeOperation='color';ox.globalAlpha=.5;ox.fillStyle=c1;ox.fillRect(0,0,N,N);ox.globalAlpha=1;ox.globalCompositeOperation='source-over'}}
+  ox.lineCap='round';ox.lineJoin='round';const P=c=>{ox.strokeStyle=c;ox.fillStyle=c};
+  const sz=+$('occsz').value/100,cx=N/2,cy=N*.5+(+$('occy').value/100)*N,Rh=N*.27*sz,j=()=>(R()-.5)*N*.02;
+  if(on('tree')&&D>=2){P(col.side);ox.lineWidth=5;tree(N*.16+j(),N*.16+j(),N*.062)}
+  if(D>=3){P(col.acc);ox.lineWidth=4;const vx=N*.79+j(),vy=N*.12;[[-.5,-.4],[.5,-.4],[0,.45]].forEach(([a,b])=>{ox.beginPath();ox.arc(vx+a*N*.06,vy+b*N*.06,N*.07,0,7);ox.stroke()});ox.beginPath();ox.arc(N*.93,N*.09,N*.055,0,7);ox.stroke();for(let i=0;i<22;i++){const a=R()*7,r=R()*N*.035;ox.beginPath();ox.arc(N*.93+Math.cos(a)*r,N*.09+Math.sin(a)*r,N*.004,0,7);ox.fill()}}
+  if(D>=4){P(col.side);const kinds=['l','full','r','new','l'];kinds.forEach((k,i)=>moon(N*.56+i*N*.055,N*.04,N*.016,k))}
+  if(D>=5){P(col.acc);ox.lineWidth=4;const wx=N*.1,wy=N*.06;for(let i=0;i<4;i++){ox.beginPath();ox.arc(wx-N*.03,wy+N*.02,N*(.04+i*.01),Math.PI*1.05,Math.PI*1.6);ox.stroke();ox.beginPath();ox.arc(wx+N*.03,wy+N*.02,N*(.04+i*.01),Math.PI*1.4,Math.PI*1.95);ox.stroke()}ox.beginPath();ox.ellipse(wx,wy+N*.012,N*.02,N*.011,0,0,7);ox.stroke();ox.beginPath();ox.arc(wx,wy+N*.012,N*.006,0,7);ox.fill()}
+  if(on('grid')&&D>=4){P(col.side);ox.lineWidth=3;grid(N*.83+j()*.3,N*.3,N*.043,5,4,R)}
+  if(on('text')&&D>=1){P(col.side);ox.lineWidth=3;words(N*.03,N*.42,9,4,N*.022,R);words(N*.74,N*.21,10,3,N*.022,R);if(D>=3)words(N*.81,N*.48,8,6,N*.022,R);if(D>=6)words(N*.04,N*.72,9,3,N*.022,R);P(col.main);if(D>=2){words(N*.12,N*.87,14,3,N*.022,R);words(N*.68,N*.87,12,3,N*.022,R)}}
+  if(on('grid')&&D>=7){P(col.acc);ox.lineWidth=3;grid(N*.85,N*.9,N*.035,3,4,R)}
+  if(D>=8){P(col.acc);ox.lineWidth=5;ox.beginPath();ox.moveTo(N*.765,N*.19);ox.lineTo(N*.75,N*.215);ox.lineTo(N*.77,N*.215);ox.lineTo(N*.755,N*.245);ox.stroke()}
+  ox.lineWidth=4.5;P(col.main);
+  if(on('eye'))eyeTri(cx,cy-Rh*1.22,Rh*.62);
+  if(on('hex')){hexa(cx,cy,Rh);ox.lineWidth=3.2;metatron(cx,cy-Rh*.66,Rh*.17);grid(cx-Rh*.37,cy+Rh*.5,Rh*.15,2,5,R);cube(cx,cy+Rh*1.15,Rh*.24);for(let i=0;i<6;i++)for(const s2 of [-1,1]){ox.beginPath();ox.ellipse(cx+s2*Rh*.36,cy+Rh*.95+i*Rh*.075,Rh*.035,Rh*.022,0,0,7);ox.stroke()}}
+  if(on('halo')){ox.lineWidth=3.2;const hy=N*.83;ox.beginPath();ox.ellipse(cx,hy,N*.35,N*.078,0,0,7);ox.stroke();ox.beginPath();ox.ellipse(cx,hy,N*.28,N*.055,0,0,7);ox.stroke();for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.3;ox.beginPath();ox.arc(cx+Math.cos(a)*N*.35,hy+Math.sin(a)*N*.078,N*.018,0,7);ox.stroke()}tree(cx,hy-N*.11,N*.038)}
+  const g=+$('occgr').value/100;if(g){ox.save();ox.globalAlpha=g*.9;ox.globalCompositeOperation='overlay';ox.fillStyle=ox.createPattern(noiseTile(),'repeat');ox.fillRect(0,0,N,N);ox.restore()}}
+ const queue2=()=>{if(qd)return;qd=requestAnimationFrame(()=>{qd=0;draw()})};
+ $('occ').querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{if(el.id==='occsrc'&&el.value==='up'&&!SRC){$('occfile').click()}if(el.id==='occbg'){CUT=CUTK===((src()||{})._id)?CUT:null}queue2()}));
+ $('occfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{im._id=++IMGID;SRC=im;CUT=null;queue2()};im.src=URL.createObjectURL(f)};
+ $('occgen').onclick=()=>{seed=1+Math.floor(Math.random()*1e6);snd('gen');queue2()};
+ $('occdl').onclick=()=>{OC.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='occult_pfp.png';document.body.appendChild(a);a.click();a.remove();msg('💾 Saved occult_pfp.png')},'image/png')};
+ window.__occOpen=()=>{show('occ',true);draw();if(innerWidth<900)$('occ').scrollIntoView({behavior:'smooth'})};
+ $('occbtn').onclick=window.__occOpen;
+ window.__occDraw=draw}
 // ===== cursor sparkles + screensaver =====
 if(!RM){let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<45||innerWidth<900)return;last=n;const d=document.createElement('div');d.textContent=['✦','✧','★','·'][Math.floor(Math.random()*4)];d.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;z-index:60;pointer-events:none;color:hsl(${Math.random()*360},100%,70%);font-size:${10+Math.random()*10}px;transition:transform .8s ease-out,opacity .8s;`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${(Math.random()-.5)*40}px,${20+Math.random()*30}px)`;d.style.opacity='0'});setTimeout(()=>d.remove(),850)})}
 {let idle=0,ss=null;const reset=()=>{idle=0;if(ss){ss.remove();ss=null}};['pointermove','keydown','pointerdown','wheel'].forEach(ev=>addEventListener(ev,reset,{passive:true}));
