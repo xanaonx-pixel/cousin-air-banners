@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>retardio banners</title>
-<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an old Windows 98 dialog with the banner shown large at the top; drag the NFTs and text boxes on the banner to move them, and it links to the collections and token charts.">
+<meta name="claude:search" content="A Windows 98 style desktop app for making NFT header banners. Pick Retardio Cousins Classic or Milady, enter your number or upload the picture, write greentext, and a single imageboard post floats over a dithered 256-colour landscape. Looks like an imageboard (4chan-style) inside Windows 98 windows floating in an animated galaxy, with alien, Picasso-style and art backgrounds plus Braille Art, Alien Text and Picasso PFP tools; it is an old Windows 98 dialog with the banner shown large at the top; drag the NFTs and text boxes on the banner to move them, and it links to the collections and token charts.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unifrakturmaguntia@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/index.css">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bangers@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/index.css">
 <style>
 /* VOICE: late-90s desktop, deadpan, a little cursed, cute in places
    IDEA: a Display Properties dialog that "sets" your banner as wallpaper
@@ -97,6 +98,13 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="title-bar"><div class="title-bar-text">✨ <span data-brand="name">retardio banners</span> — Display Properties ✨</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
 <div class="window-body">
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+<div class="board">
+<div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
+<canvas id="bban" width="300" height="100" aria-label="Board banner — click for another"></canvas>
+<div class="btitle" data-text="/rb/ - Retardio Banners">/rb/ - Retardio Banners</div>
+<div class="bglyph" aria-hidden="true">⟟ ⏃⋔ ⏃ ⌇⍜⎍⌰ ⎎⍀⍜⋔ ⏃⋏⍜⏁⊑⟒⍀ ☌⏃⌰⏃⌖⊬</div>
+<div class="bsub">transmitting cousins from another galaxy · no rules · no mods</div>
+<hr></div>
 <div class="links" role="navigation" aria-label="Links"><b>Links</b>
 <span class="grp">Retardio:</span>
 <a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Cousins Classic · Magic Eden</a>
@@ -114,7 +122,7 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <div class="screen"><canvas id="out" width="1500" height="500" aria-label="Banner preview — drag things to move them"></canvas></div>
 <p class="tip" id="tip">Click anything on the banner to pick it · drag to move · corner squares = size · top circle = turn · <b>right-click</b> for more · <b>Ctrl+Z</b> undo · keys: <b>G</b> generate, <b>H</b> holy, <b>D</b> download, <b>M</b> music</p>
-<div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled title="Ctrl+Z">↶ Undo</button><button id="fwd" type="button" disabled title="Ctrl+Y">↷ Redo</button><button id="holy" type="button" title="H">✝ Holy mode</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
+<div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled title="Ctrl+Z">↶ Undo</button><button id="fwd" type="button" disabled title="Ctrl+Y">↷ Redo</button><button id="holy" type="button" title="H">✝ Holy mode</button><button id="alien" type="button" title="A">🛸 Alien mode</button><button id="artm" type="button" title="P">🎨 Art mode</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
 
 <style>
 .panes{margin-top:8px}
@@ -147,7 +155,8 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="tabp" id="p-post">
 <fieldset><legend>Your NFTs (up to 4)</legend>
 <div id="slots" style="display:grid;gap:8px"></div>
-<div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button><button id="occbtn" type="button">✨ Occult PFP</button></div>
+<div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button></div>
+<p class="sub" style="margin:0">🧰 Tools</p><div class="r"><button id="occbtn" type="button">✨ Occult PFP</button><button type="button" data-tool="pic">🎨 Picasso PFP</button><button type="button" data-tool="brl">⠿ Braille Art</button><button type="button" data-tool="xen">👽 Alien Text</button></div>
 <div class="msg" id="msg"></div>
 <div id="cutpanel" style="display:none;gap:6px;padding:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">
 <p class="sub" style="margin:0">✂️ Cut-out &amp; blend into the banner</p>
@@ -172,7 +181,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 </div>
 <div class="tabp" id="p-txt" hidden>
 <fieldset><legend>Board post text — full control</legend>
-<div class="r"><div class="f"><label for="card">Card style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option><option value="prayer">✝ Prayer card</option><option value="gold">✝ Gold &amp; night</option><option value="vapor">Vaporwave</option><option value="term">Terminal green</option><option value="paper">Plain paper</option></select></div>
+<div class="r"><div class="f"><label for="card">Card style</label><select id="card"><option value="blue">Board blue</option><option value="peach">Board peach</option><option value="win">Win98 window</option><option value="night">Night board</option><option value="prayer">✝ Prayer card</option><option value="gold">✝ Gold &amp; night</option><option value="vapor">Vaporwave</option><option value="term">Terminal green</option><option value="paper">Plain paper</option><option value="alien">🛸 Alien terminal</option></select></div>
 <div class="f"><label for="pos">Position</label><select id="pos"><option value="r">Text on the right</option><option value="l">Text on the left</option></select></div></div>
 <div class="r"><div class="f"><label for="txfont">Font</label><select class="fontsel" id="txfont" data-tx="font"></select></div><div class="f"><label for="scale">Size</label><input type="range" id="scale" min="60" max="160" value="100"></div></div>
 <div class="chk"><div class="field-row"><input type="checkbox" id="txb" data-tx="bold"><label for="txb">Bold</label></div><div class="field-row"><input type="checkbox" id="txi" data-tx="ital"><label for="txi">Italic</label></div><div class="field-row"><input type="checkbox" id="txu" data-tx="up"><label for="txu">CAPITALS</label></div><div class="field-row"><input type="checkbox" id="txall" data-tx="all"><label for="txall">Same font on all boxes</label></div></div>
@@ -203,6 +212,8 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 </div>
 <div class="tabp" id="p-bg" hidden>
 <fieldset class="wide"><legend>Background</legend><div class="thumbs" id="thumbs"></div>
+<p class="sub">🎨 Art — Picasso style &amp; more (drawn fresh, made in code)</p><div class="thumbs" id="artthumbs"></div>
+<p class="sub">🌌 Galaxy — from another world</p><div class="thumbs" id="galthumbs"></div>
 <p class="sub">✝ Catholic art — famous old paintings</p><div class="thumbs" id="holythumbs"></div><p id="holycred" style="margin:0;font-size:11px"></p>
 <div class="r"><div class="f"><label for="blend">Blend between NFTs (wide background) — low = each NFT stays clear</label><input type="range" id="blend" min="0" max="100" value="20"></div></div>
 </fieldset>
@@ -213,7 +224,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 </fieldset>
 <fieldset><legend>NFT layout</legend>
 <div class="f"><label for="nlay">NFT frame</label><select id="nlay"><option value="plain">No frame (just the NFT)</option><option value="round">Rounded corners</option><option value="circle">Circles</option><option value="sticker">Stickers (white outline)</option><option value="row">Thin white border</option><option value="win">Image windows (Win98)</option><option value="pol">Polaroids</option><option value="card">Trading card</option><option value="tv">Retro TV</option><option value="stamp">Postage stamp</option><option value="tape">Taped photo (scrapbook)</option><option value="glow">Neon glow</option><option value="heart">Hearts</option><option value="hex">Hexagons</option><option value="icon">✝ Gold icon (halo)</option><option value="halo">✝ Holy glow + halo</option><option value="none">Hidden (only in the post)</option></select></div>
-<div class="f"><label for="nfx">NFT effect</label><select id="nfx"><option value="none">None</option><option value="bw">Black &amp; white</option><option value="sepia">Old photo</option><option value="gold">Gold</option><option value="sat">Extra colour</option><option value="hue">Alien colours</option><option value="invert">Negative</option><option value="pixel">Pixel</option><option value="glitch">Glitch</option></select></div>
+<div class="f"><label for="nfx">NFT effect</label><select id="nfx"><option value="none">None</option><option value="bw">Black &amp; white</option><option value="sepia">Old photo</option><option value="gold">Gold</option><option value="sat">Extra colour</option><option value="hue">Alien colours</option><option value="invert">Negative</option><option value="pixel">Pixel</option><option value="glitch">Glitch</option><option value="holo">🛸 Hologram</option><option value="cubism">🎨 Cubism (Picasso)</option></select></div>
 <div class="r"><button id="resetpos" type="button">↺ Reset positions</button></div>
 
 </fieldset>
@@ -280,17 +291,111 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="chk" id="occparts"><div class="field-row"><input type="checkbox" id="occ-hex" checked><label for="occ-hex">Star + planets</label></div><div class="field-row"><input type="checkbox" id="occ-eye" checked><label for="occ-eye">All-seeing eye</label></div><div class="field-row"><input type="checkbox" id="occ-tree" checked><label for="occ-tree">Tree of life</label></div><div class="field-row"><input type="checkbox" id="occ-halo" checked><label for="occ-halo">Halo rings</label></div><div class="field-row"><input type="checkbox" id="occ-text" checked><label for="occ-text">Secret writing</label></div><div class="field-row"><input type="checkbox" id="occ-grid" checked><label for="occ-grid">Grids</label></div></div>
 <button id="occgen" type="button">🎲 New layout</button><button id="occdl" type="button" style="font-weight:bold">💾 Download PNG</button>
 <p id="occmsg" style="margin:0;font-size:11px"></p></div></div></div></div>
+<div class="window pwin" id="brl" style="display:none"><div class="title-bar"><div class="title-bar-text">⠿ Braille Art.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="brl"></button></div></div>
+<div class="window-body"><p class="tnote">Turns your NFT (or any picture) into dot text. Copy it and paste it in a post on X.</p>
+<div class="occgrid"><textarea id="brlout" readonly spellcheck="false" aria-label="Braille art text"></textarea>
+<div class="tctl">
+<div class="f"><label for="brlsrc">Picture</label><select id="brlsrc"><option value="nft">NFT 1 from the banner</option><option value="up">Upload a picture…</option></select><input type="file" id="brlfile" accept="image/*" hidden></div>
+<div class="f"><label for="brlw">Width (characters)</label><input type="range" id="brlw" min="8" max="60" value="30"></div>
+<div class="f"><label for="brlt">Dark ↔ light cut</label><input type="range" id="brlt" min="5" max="95" value="50"></div>
+<div class="f"><label for="brlc">Contrast</label><input type="range" id="brlc" min="20" max="150" value="60"></div>
+<div class="field-row"><input type="checkbox" id="brlbg" checked><label for="brlbg">Remove plain background</label></div>
+<div class="field-row"><input type="checkbox" id="brldi"><label for="brldi">Shading dots</label></div>
+<div class="field-row"><input type="checkbox" id="brlinv"><label for="brlinv">Invert (for dark mode)</label></div>
+<div class="field-row"><input type="checkbox" id="brlblank"><label for="brlblank">Tiny dot in empty spots</label></div>
+<p id="brlcount" style="margin:0"></p>
+<button id="brlfit" type="button">📏 Fit for X (280)</button><button id="brlcopy" type="button" style="font-weight:bold">Copy</button>
+</div></div></div></div>
+<div class="window pwin" id="xen" style="display:none"><div class="title-bar"><div class="title-bar-text">👽 Alien Text.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="xen"></button></div></div>
+<div class="window-body"><p class="tnote">Type once — get your words in alien and fancy letters for your bio, posts and name. ➕ puts it on the banner.</p>
+<textarea id="xenin" maxlength="200" aria-label="Your text">gm cousins</textarea><div id="xenlist"></div></div></div>
+<div class="window pwin" id="pic" style="display:none"><div class="title-bar"><div class="title-bar-text">🎨 Picasso PFP.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="pic"></button></div></div>
+<div class="window-body"><p class="tnote">Breaks your NFT into sharp pieces like a cubist painting. Square, ready for a profile picture.</p>
+<div class="occgrid"><canvas id="piccv" width="1200" height="1200" style="width:100%;aspect-ratio:1;background:#e9d8b4;display:block"></canvas>
+<div class="tctl">
+<div class="f"><label for="picsrc">Picture</label><select id="picsrc"><option value="nft">NFT 1 from the banner</option><option value="up">Upload a picture…</option></select><input type="file" id="picfile" accept="image/*" hidden></div>
+<div class="f"><label for="picpal">Painting style</label><select id="picpal"><option value="classic">Cubist (brown &amp; ochre)</option><option value="blue">Blue period</option><option value="rose">Rose period</option><option value="gray">Black &amp; white (war painting)</option><option value="pop">Pop colours</option></select></div>
+<div class="f"><label for="picn">Number of pieces</label><input type="range" id="picn" min="3" max="12" value="5"></div>
+<div class="f"><label for="picsh">Shift the pieces</label><input type="range" id="picsh" min="0" max="100" value="35"></div>
+<div class="f"><label for="pictint">Paint colour on pieces</label><input type="range" id="pictint" min="0" max="100" value="45"></div>
+<div class="f"><label for="piclw">Black lines</label><input type="range" id="piclw" min="0" max="16" value="6"></div>
+<div class="field-row"><input type="checkbox" id="picframe" checked><label for="picframe">Frame</label></div>
+<div class="field-row"><input type="checkbox" id="picpaper" checked><label for="picpaper">Canvas texture</label></div>
+<div class="field-row"><input type="checkbox" id="picsig" checked><label for="picsig">Signature</label></div>
+<div class="f"><label for="picname">Signature name</label><input type="text" id="picname" maxlength="16" placeholder="anon"></div>
+<button id="picgen" type="button">🎲 New layout</button><button id="picdl" type="button" style="font-weight:bold">💾 Download PNG</button>
+<p id="picmsg" style="margin:0"></p></div></div></div></div>
 <div class="window" id="ctx" role="menu" aria-label="Menu"><div class="window-body" id="ctxb"></div></div>
 <div class="window" id="errdlg" role="alertdialog" aria-label="Error"><div class="title-bar"><div class="title-bar-text">retardio_banners.exe</div><div class="title-bar-controls"><button aria-label="Close" id="errx"></button></div></div>
 <div class="window-body"><p style="display:flex;gap:10px;align-items:center;margin:8px">❌ <span id="errtxt">You can't close retardio banners. It's too based.</span></p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:6px"><button id="errok" type="button">Abort</button><button type="button" id="errok2">Retry</button><button type="button" id="errok3">Ignore</button></div></div></div>
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
-<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="6" y="6" width="68" height="74" rx="6" fill="#2d6cdf" stroke="#000" stroke-width="3"/><rect x="18" y="6" width="40" height="24" fill="#d9d9d9" stroke="#000" stroke-width="2"/><rect x="44" y="10" width="9" height="16" fill="#555"/><rect x="16" y="44" width="48" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="2"/><circle cx="31" cy="57" r="5" fill="#000"/><circle cx="50" cy="57" r="5" fill="#000"/><circle cx="32.5" cy="55.5" r="1.6" fill="#fff"/><circle cx="51.5" cy="55.5" r="1.6" fill="#fff"/><path d="M33 68 q7 6 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 60 l-6 8 M74 60 l6 8" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg></div>
-<div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>98</b></div><ul>
-<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
+<svg viewBox="0 -8 80 98" aria-hidden="true"><path d="M30 8 l-7 -12 M50 8 l7 -12" stroke="#000" stroke-width="3"/><circle cx="23" cy="-4" r="3.5" fill="#ff2fa0" stroke="#000"/><circle cx="57" cy="-4" r="3.5" fill="#00e5ff" stroke="#000"/><rect x="24" y="70" width="32" height="18" rx="7" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="40" cy="38" rx="30" ry="34" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="27" cy="41" rx="9" ry="15" transform="rotate(-25 27 41)" fill="#000"/><ellipse cx="53" cy="41" rx="9" ry="15" transform="rotate(25 53 41)" fill="#000"/><circle cx="24" cy="35" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/><path d="M33 60 q7 5 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>∞</b></div><ul>
+<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
 <li><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">📈 $RETARDIO chart</a></li><li><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT chart</a></li></ul></div></div>
-<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button></div><div id="clock"></div></div>
+<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button><button type="button" data-task="pic">🎨 Picasso</button><button type="button" data-task="brl">⠿ Braille</button><button type="button" data-task="xen">👽 Alien Text</button></div><div id="clock"></div></div>
 <div id="splash"><div><h2 id="splt"></h2><p style="font:bold 18px Tahoma,Arial;color:#fff;margin:0 0 6px;letter-spacing:6px" data-brand="sub">BANNERS</p><p>no rules. no mods. just cousins on the timeline.</p><div class="bar"><i id="splbar"></i></div><button type="button" id="enter">► ENTER</button></div></div>
+<style id="galaxy-theme">
+/* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
+:root{--maroon:#800000;--ybg:#ffffee;--post:#f0e0d6;--postbd:#d9bfb7;--link:#34345c;--cy:#00e5ff;--mg:#ff2fa0;--vi:#7a3cff}
+body{background:#030010}
+.title-bar{background:linear-gradient(90deg,#14003a,#5b12b8,#ff2fa0,#00b8ff,#5b12b8,#14003a)!important;background-size:300% 100%!important;animation:neb 14s linear infinite}
+@keyframes neb{to{background-position:300% 0}}
+.title-bar-text{text-shadow:0 0 6px rgba(0,229,255,.9),1px 1px 0 #000}
+#mainwin,.pwin{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,0 0 0 1px var(--vi),0 0 26px rgba(0,229,255,.32),0 0 70px rgba(160,40,255,.25)}
+.pwin{animation:pop .28s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.9;opacity:0}}
+#mainwin,#mainwin>.window-body{background:var(--ybg)}
+#mainwin .window[role=tabpanel]{background:var(--post);box-shadow:inset 0 0 0 1px var(--postbd),inset 1px 1px #fff}
+#mainwin fieldset{border:1px solid var(--postbd);border-image:none;background:rgba(255,255,238,.6);border-radius:2px;transition:box-shadow .2s}
+#mainwin fieldset:hover{box-shadow:0 0 0 1px #c9a89c,0 2px 10px rgba(122,60,255,.15)}
+#mainwin legend{color:var(--maroon);font-weight:bold;font-family:Tahoma,Arial,sans-serif;background:var(--ybg);padding:0 4px}
+#tabs>li{background:#ead6ca}#tabs>li[aria-selected=true]{background:var(--post)}#tabs>li a{color:var(--maroon);font-weight:bold}
+#mainwin .links{background:#fff8f0}#mainwin .links a{color:var(--link)}#mainwin .links a:hover{color:#dd0000;background:var(--post)}
+#mainwin .links b,#mainwin .grp{color:var(--maroon)}
+button:not(:disabled){transition:box-shadow .15s,filter .15s}
+button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 9px rgba(0,229,255,.85)}
+button:not(:disabled):active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey,0 0 12px rgba(255,47,160,.95)}
+.title-bar-controls button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 6px #fff}
+.screen{animation:glow 6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a,0 0 16px rgba(0,229,255,.35)}50%{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a,0 0 22px rgba(255,47,160,.45)}}
+.ticker{background:#0a0020;color:#7cff6b;text-shadow:0 0 6px #7cff6b}
+/* board header */
+.board{text-align:center;margin:2px 0 6px}
+.bnav{font-size:11px;color:#89a;text-align:left;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}
+.bnav a{color:var(--link);text-decoration:none;cursor:pointer}.bnav a:hover{color:#dd0000;text-shadow:0 0 6px rgba(255,47,160,.6)}
+#bban{display:block;margin:8px auto 2px;width:300px;max-width:100%;height:auto;aspect-ratio:3/1;border:1px solid #000;cursor:pointer;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ybg),0 0 0 3px var(--vi),0 0 18px rgba(0,229,255,.5);transition:transform .2s}
+#bban:hover{transform:scale(1.03) rotate(-.5deg)}
+.btitle{font:bold 28px Tahoma,Arial,sans-serif;letter-spacing:-1px;color:#af0a0f;position:relative;display:inline-block;margin:2px 0 0}
+.btitle::before,.btitle::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+.btitle::before{color:var(--cy);animation:g1 5s steps(1) infinite}.btitle::after{color:var(--mg);animation:g2 5s steps(1) infinite}
+@keyframes g1{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(45% 0 0 0)}}
+@keyframes g2{0%,92%,100%{opacity:0;transform:none}94%{opacity:.8;transform:translate(3px,0);clip-path:inset(30% 0 30% 0)}97%{opacity:.8;transform:translate(-2px,1px);clip-path:inset(0 0 70% 0)}}
+.bglyph{font-size:12px;color:#7a3cff;letter-spacing:3px;margin-top:1px;text-shadow:0 0 6px rgba(122,60,255,.45)}
+.bsub{font-size:11px;color:#555;margin:2px 0}
+.board hr{border:0;border-top:1px solid #b7c5d9;margin:6px 0 0}
+.modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+/* tools */
+#brl,#xen,#pic{left:calc(50% - 340px);top:34px;width:680px;z-index:6}
+.tnote{margin:0 0 6px;font-size:11px}.tctl{display:grid;gap:5px;align-content:start;font-size:11px}
+#brlout{width:100%;min-height:330px;resize:vertical;background:#05010f;color:#e9fbff;font:11px/1.08 "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",monospace;white-space:pre;overflow:auto;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,0 0 14px rgba(0,229,255,.25) inset;padding:6px}
+#xenlist{display:grid;gap:3px;max-height:360px;overflow:auto;margin-top:6px}
+.xrow{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:5px;align-items:center;background:var(--post);border:1px solid var(--postbd);padding:3px 4px;font-size:11px}
+.xrow:hover{background:#f7ebe4;box-shadow:0 0 0 1px var(--vi)}.xrow .xn{color:var(--maroon);font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xrow output{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"Segoe UI Symbol","Segoe UI","DejaVu Sans",sans-serif}
+.xrow button{min-width:0;padding:0 8px;height:22px;font-size:11px}
+@media(max-width:640px){.xrow{grid-template-columns:minmax(0,1fr) auto auto}.xrow .xn{grid-column:1/-1}}
+#xenin{width:100%;min-height:44px;font-size:14px}
+#startmenu .side{background:linear-gradient(#14003a,#7a1fb8,#ff2fa0)}
+#startmenu li button:hover,#startmenu li a:hover,#ctx button:hover,#ctx button:focus-visible{background:linear-gradient(90deg,#3b0a8a,#7a1fb8)}
+#splash{background:radial-gradient(circle at 50% 42%,#2a0a5e,#05010f 66%);color:#00e5ff}
+#splash::before{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#9ff6ff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#ffb3f0,transparent),radial-gradient(1px 1px at 85% 15%,#fff,transparent);background-size:180px 180px;animation:warp 3s linear infinite;pointer-events:none}
+@keyframes warp{from{transform:scale(1)}to{transform:scale(1.6);opacity:.4}}
+#splash>div{position:relative}
+#splash .bar{border-color:#00e5ff}#splash .bar i{background:repeating-linear-gradient(90deg,#00e5ff 0 10px,#7a3cff 10px 12px)}
+#mascot .bubble{background:#f0e0d6;border-color:var(--maroon)}
+.float{filter:drop-shadow(0 0 8px rgba(0,229,255,.7))}
+</style>
 <script>
 {
 const BRAND={name:'retardio banners',short:'RETARDIO',sub:'BANNERS',fm:'Retardio FM'};
@@ -304,12 +409,15 @@ const CARDS={
  gold:{bg:'rgba(26,16,40,.92)',bd:'#d4af37',txt:'#f3e2a9',name:'#ffd700',subj:'#ff9ad5',green:'#9be36b',ql:'#ff6b6b',file:'#d4af37'},
  vapor:{bg:'rgba(255,214,245,.92)',bd:'#ff71ce',txt:'#4b2a7a',name:'#0099cc',subj:'#b967ff',green:'#00a86b',ql:'#ff3fa4',file:'#b967ff'},
  term:{bg:'rgba(0,0,0,.9)',bd:'#00ff41',txt:'#00ff41',name:'#d6ffd6',subj:'#fff',green:'#7cff00',ql:'#ff3b3b',file:'#00ff41'},
- paper:{bg:'rgba(255,255,255,.97)',bd:'#000',txt:'#000',name:'#000',subj:'#000',green:'#2a8a2a',ql:'#c00',file:'#000'}
+ paper:{bg:'rgba(255,255,255,.97)',bd:'#000',txt:'#000',name:'#000',subj:'#000',green:'#2a8a2a',ql:'#c00',file:'#000'},
+ alien:{bg:'rgba(10,4,32,.9)',bd:'#00e5ff',txt:'#d8f9ff',name:'#7cff6b',subj:'#ff5cf0',green:'#7cff6b',ql:'#ff5cf0',file:'#00e5ff'}
 };
-const FONTS=[['Arial','Arial'],['Tahoma','Tahoma'],['Times New Roman','Times'],['Georgia','Georgia'],['Courier New','Courier'],['Comic Sans MS','Comic Sans'],['Impact','Impact'],['Arial Black','Arial Black'],['UnifrakturMaguntia','✝ Blackletter (church)'],['Cinzel','✝ Cinzel (Roman)'],['Pirata One','Pirata (gothic)'],['Press Start 2P','Pixel 8-bit'],['VT323','Old terminal'],['Silkscreen','Silkscreen pixel'],['Bangers','Comic book'],['Permanent Marker','Marker pen']];
+const FONTS=[['Arial','Arial'],['Tahoma','Tahoma'],['Times New Roman','Times'],['Georgia','Georgia'],['Courier New','Courier'],['Comic Sans MS','Comic Sans'],['Impact','Impact'],['Arial Black','Arial Black'],['UnifrakturMaguntia','✝ Blackletter (church)'],['Cinzel','✝ Cinzel (Roman)'],['Pirata One','Pirata (gothic)'],['Press Start 2P','Pixel 8-bit'],['VT323','Old terminal'],['Silkscreen','Silkscreen pixel'],['Bangers','Comic book'],['Permanent Marker','Marker pen'],['Orbitron','🛸 Orbitron (alien)']];
 const FILLS=[['rainbow','Rainbow'],['chrome','Chrome'],['fire','Fire'],['neon','Neon glow'],['gold','Gold'],['holy','✝ Holy gold & blue'],['vapor','Vaporwave'],['ice','Ice'],['blood','Blood red'],['toxic','Toxic green'],['solid','One colour']];
 const FILLC={rainbow:['#ff3b3b','#ff9f1a','#ffe600','#2bd94f','#2f7bff','#b44dff'],chrome:['#fff','#9aa6b2','#fff','#566270','#e8eef5'],fire:['#fff36b','#ffb000','#ff4a1c','#b80000'],neon:['#39ff14','#00e5ff','#ff00e6'],gold:['#fff6c2','#e6b422','#8a6a00','#ffe680'],holy:['#fffbe0','#ffd700','#b8860b','#3b5bdb','#1b2a6b'],vapor:['#ff71ce','#01cdfe','#05ffa1','#b967ff'],ice:['#ffffff','#bdf3ff','#4fc3f7','#1565c0'],blood:['#ff6b6b','#c80000','#4a0000'],toxic:['#f4ff00','#39ff14','#007a1f']};
 const STK_MAIN=['💀','✨','🔥','👁️','🗿','🤡','🐸','👑','💊','❤️','⭐','💾','🖕','😈','🌸','🍄','🎀','⚠️','🦋','🍒','🌈','🧸','💸','🫧'];
+const STK_SPACE=['🛸','👽','🪐','🌌','☄️','🌠','🚀','👾','🌙','🌍','🔭','🛰️','💫','🌑','⭐','🧑‍🚀'];
+const STK_ART=['🎨','🖌️','🖼️','👁️','👄','👃','🎭','🌀','🔺','🔵','🟥','✒️','🗿','🌻'];
 const STK_HOLY=['✝️','🙏','😇','🕊️','⛪','📿','🕯️','👼','🌹','⚜️','🔔','💒','❤️‍🔥','🌟','☦️','🩸'];
 const HOLYTXT=['>be me','>blessed','pray for the floor','deus vult','have faith anon','saint cousin, pray for us','god is good','he is risen','ora pro nobis','in floor we trust','blessed are the cousins','peace be with you anon','amen','the timeline is my parish','forgive them, they sold','light a candle for the chart'];
 function fam(f){f=f||'Arial';return `"${f}", ${/Courier|VT323|Press|Silk/.test(f)?'monospace':/Times|Georgia|Cinzel|Unifraktur|Pirata/.test(f)?'serif':'sans-serif'}`}
@@ -333,16 +441,17 @@ const POOL=[
 ];
 const pickLines=n=>{const a=[...POOL].sort(()=>Math.random()-.5);return a.slice(0,n)};
 
-const BGS=[['nftzoom','NFT zoom blur'],['stained','✝ Stained glass'],['chapel','✝ Candle chapel'],['heaven','✝ Heaven rays'],['goldleaf','✝ Gold icon'],['nftext','NFT background (wide)'],['nfthaze','Dreamy haze'],['nftsky','Sky from NFT colours'],['nftbokeh','Bokeh lights'],['nftneon','Neon grid'],['nfthalf','Halftone print'],['nftvhs','VHS tape'],['nftfilm','Old film']];
+const BGS=[['nftzoom','NFT zoom blur'],['stained','✝ Stained glass'],['chapel','✝ Candle chapel'],['heaven','✝ Heaven rays'],['goldleaf','✝ Gold icon'],['nftext','NFT background (wide)'],['nfthaze','Dreamy haze'],['nftsky','Sky from NFT colours'],['nftbokeh','Bokeh lights'],['nftneon','Neon grid'],['nfthalf','Halftone print'],['nftvhs','VHS tape'],['nftfilm','Old film'],['picasso','🎨 Picasso faces'],['bluep','🎨 Blue period'],['rosep','🎨 Rose period'],['guernica','🎨 War painting (B&W)'],['nftcube','🎨 Cubist NFT'],['nftwarhol','🎨 Pop art NFT grid'],['kandinsky','🎨 Circles & lines'],['mondrian','🎨 Red-blue-yellow grid'],['swirl','🎨 Starry swirls'],['nebula','🌌 Nebula'],['alienworld','🌌 Alien planet'],['warp','🌌 Warp speed'],['nftholo','🌌 NFT hologram']];
 const KINDS=[['post','tpost','Board post','📝'],['err','terr','Error windows','⚠️'],['cmd','tcmd','Command prompt','⬛'],['hack','thack','Hacker screen','💻'],['note','tnote','Notepad','🗒️'],['chat','tchat','Chat window','💬'],['sticky','tstick','Sticky notes','🟨'],['bubble','tbub','Speech bubbles','🗯️'],['ransom','tran','Ransom letters','✂️'],['scroll','tscroll','✝ Holy scroll','📜'],['led','tled','LED sign','🚨'],['meme','tmeme','Meme text (no box)','🅰️']];
 const PER={post:3,err:3,cmd:3,hack:4,note:4,chat:3,sticky:3,bubble:2,ransom:2,scroll:3,led:1,meme:2};
 const activeKinds=()=>KINDS.filter(x=>S[x[1]]).map(x=>x[0]);
-const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,tnote:false,tchat:false,tstick:false,tbub:false,tran:false,tscroll:false,tled:false,tmeme:false,cut:false,cutm:'ai',cuttol:30,cutol:'none',cutw:3,cutblend:40,cutwrap:45,cutfade:0,cutsoft:3,cutsh:'soft',cutdith:true,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',blend:20,stk:[],off:{},nsc:1,snd:true,dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:'',nfx:'none',wall:'matrix',rot:{},psc:{},
+const DEF={slots:[{coll:'rcc',num:''}],tpost:true,terr:true,tcmd:false,thack:false,tnote:false,tchat:false,tstick:false,tbub:false,tran:false,tscroll:false,tled:false,tmeme:false,cut:false,cutm:'ai',cuttol:30,cutol:'none',cutw:3,cutblend:40,cutwrap:45,cutfade:0,cutsoft:3,cutsh:'soft',cutdith:true,name:'',subj:'',com:['>be me','>post cousin','>mods are asleep','checked','lurk moar','anon.exe has stopped responding','u mad?','it\'s happening','problem?','kek'].join('\n'),v:5,bgs:'nftzoom',nlay:'plain',blend:20,stk:[],off:{},nsc:1,snd:true,dith:'1',scan:false,spark:true,card:'blue',pos:'r',scale:100,size:'1500x500',safe:true,no:'',nfx:'none',wall:'galaxy',rot:{},psc:{},
  tx:{font:'Arial',bold:false,ital:false,up:false,all:false,col:'',green:'',name:'',oc:'#000000',ow:0,sc:'#000000',sb:0,ls:0,lh:130,al:'left',bcol:'',bop:93,bd:'',bw:2,rad:0},
  adj:{br:100,ct:100,sa:100,hu:0,bl:0,zm:100,px:0,py:0,tint:'#ff3fa4',ta:0,tm:'color',vig:0,gr:0,flip:false}};
 let SEL=null,LSIG='',HOLY=[],NOISE=null,snapT=0,RESTORING=false;const UNDO=[],REDO=[],FXC=new Map();
 let S=JSON.parse(JSON.stringify(DEF)),IMGS=[],IMG=null,BGIMG=null,BGC=null,RECTS=[],HOVER=null,DRAG=null,RAF=0,IMGID=0,HOSTED=false,CV=null,LIB=[];
 try{const sv=JSON.parse(localStorage.getItem('cousinbanners98')||'{}');if(sv.v===5){Object.assign(S,sv);S.off=S.off||{};S.nsc=S.nsc||1;if(S.snd===undefined)S.snd=true;if(!BGS.some(b=>b[0]===S.bgs))S.bgs='nftzoom';if(S.blend===undefined)S.blend=20;if(S.bgs==='nftext')S.bgs='nftzoom';S.nlay=S.nlay||'win'}}catch(e){}
+if(!S.gx){S.gx=1;if(!S.wall||S.wall==='matrix')S.wall='galaxy'}
 for(const k of ['tx','adj'])S[k]=Object.assign(JSON.parse(JSON.stringify(DEF[k])),S[k]||{});S.rot=S.rot||{};S.psc=S.psc||{};S.stk=S.stk||[];S.off=S.off||{};
 if(!Array.isArray(S.slots)||!S.slots.length)S.slots=[{coll:S.coll||'rcc',num:S.num||''}];S.slots=S.slots.slice(0,4);
 if(S.bgs==='upload'||String(S.bgs).startsWith('lib:')||S.bgs==='mountain'){S.bgs='nftext';S.pos='r'}
@@ -356,8 +465,102 @@ function cover(c,img,x,y,w,h){const r=Math.max(w/img.width,h/img.height),sw=w/r,
 function rng(seed){let x=seed;return()=>(x=(x*16807)%2147483647)/2147483647}
 function grad(c,H,stops,x1){const g=c.createLinearGradient(0,0,x1||0,H);stops.forEach((col,i)=>g.addColorStop(i/(stops.length-1),col));return g}
 function nftColor(){if(!IMG)return null;const t=document.createElement('canvas');t.width=t.height=16;const x=t.getContext('2d');x.drawImage(IMG,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(const [px,py] of [[0,0],[15,0],[0,15],[15,15],[1,1],[14,1],[8,0],[0,8],[15,8]]){const i=(py*16+px)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}return[r/n|0,g/n|0,b/n|0]}
+// ===== 🎨 art + 🌌 galaxy backgrounds (original drawings, made in code) =====
+const CUBEPAL={
+ classic:{bg:'#e9d8b4',pl:['#c96f3b','#e3b04b','#4f7cac','#7a8b5a','#d9c6a0','#a34a3a','#2e4a6b'],skin:['#e8b88a','#f0d0a0','#8fb3d9','#d9774b','#b6c48a'],hair:'#2b2420',eye:'#3a6ea5',lip:'#c0392b',ink:'#1a1410',mode:'multiply'},
+ blue:{bg:'#1c3557',pl:['#24477a','#3d6aa3','#16294a','#5b86b8','#2f5a8a','#0f1e36'],skin:['#8fb3d9','#a9c7e6','#5f88b8','#c4d8ec'],hair:'#0b1526',eye:'#0b1526',lip:'#2f5a8a',ink:'#08101c',mode:'color'},
+ rose:{bg:'#f2c9bd',pl:['#e89a8c','#f6d6c8','#c96b6b','#f0b48a','#d98fa0','#fbe3d6','#a8574f'],skin:['#f7d2c0','#efb3a0','#f9e0d0','#e59a8a'],hair:'#6b2e2a',eye:'#7a3b3b',lip:'#c0392b',ink:'#3a1612',mode:'multiply'},
+ gray:{bg:'#cfcfc8',pl:['#e8e8e0','#9a9a94','#5c5c58','#2a2a28','#b8b8b0','#f5f5ee'],skin:['#f0f0ea','#bdbdb5','#8a8a84','#e0e0d8'],hair:'#1c1c1a',eye:'#1c1c1a',lip:'#444444',ink:'#0d0d0c',mode:'color'},
+ pop:{bg:'#ffe600',pl:['#ff2e88','#00c2ff','#ffe600','#ff6a00','#7b2cff','#00e070'],skin:['#ffb3c7','#9ff0ff','#fff27a','#ffcf99'],hair:'#111111',eye:'#0047ff',lip:'#ff0040',ink:'#111111',mode:'color'}};
+function cubeFace(c,cx,cy,s,R,P,u,scream){
+ const pick=a=>a[Math.floor(R()*a.length)];
+ c.save();c.translate(cx,cy);c.rotate((R()-.5)*.25);c.lineJoin='round';c.lineCap='round';c.lineWidth=Math.max(1,6*u);c.strokeStyle=P.ink;
+ c.fillStyle=pick(P.skin);c.beginPath();c.moveTo(-s*.25,s*.6);c.lineTo(s*.2,s*.55);c.lineTo(s*.32,s*1.5);c.lineTo(-s*.38,s*1.5);c.closePath();c.fill();c.stroke();
+ c.fillStyle=P.hair;c.beginPath();c.moveTo(-s*.75,-s*.2);c.quadraticCurveTo(-s*.6,-s*1.05,s*.2,-s*.95);c.quadraticCurveTo(s*.9,-s*.8,s*.72,s*.1);c.lineTo(s*.55,s*.4);c.lineTo(-s*.7,s*.5);c.closePath();c.fill();c.stroke();
+ c.fillStyle=pick(P.skin);c.beginPath();c.moveTo(0,-s*.75);c.quadraticCurveTo(-s*.62,-s*.7,-s*.58,-s*.05);c.quadraticCurveTo(-s*.5,s*.55,0,s*.68);c.closePath();c.fill();c.stroke();
+ c.fillStyle=pick(P.skin);c.beginPath();c.moveTo(0,-s*.75);c.quadraticCurveTo(s*.5,-s*.72,s*.52,-s*.2);c.lineTo(s*.8,s*.12);c.lineTo(s*.5,s*.2);c.quadraticCurveTo(s*.56,s*.3,s*.45,s*.38);c.quadraticCurveTo(s*.5,s*.6,0,s*.68);c.closePath();c.fill();c.stroke();
+ c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.moveTo(0,-s*.75);c.lineTo(s*.14,s*.1);c.lineTo(0,s*.68);c.fill();
+ const eye=(x,y,w,h,rot)=>{c.save();c.translate(x,y);c.rotate(rot);c.fillStyle='#fff';c.beginPath();c.moveTo(-w,0);c.quadraticCurveTo(0,-h*2,w,0);c.quadraticCurveTo(0,h*2,-w,0);c.fill();c.stroke();c.fillStyle=P.eye;c.beginPath();c.arc(0,0,h*.8,0,7);c.fill();c.fillStyle=P.ink;c.beginPath();c.arc(0,0,h*.35,0,7);c.fill();c.restore()};
+ eye(-s*.28,-s*.22+(R()-.5)*s*.12,s*.16,s*.07,(R()-.5)*.4);eye(s*.3,-s*.12,s*.1,s*.06,.5);
+ c.beginPath();c.moveTo(-s*.45,-s*.38);c.quadraticCurveTo(-s*.28,-s*.5,-s*.1,-s*.36);c.moveTo(s*.18,-s*.3);c.lineTo(s*.45,-s*.35);c.stroke();
+ c.fillStyle=P.skin[0];c.beginPath();c.moveTo(-s*.05,-s*.2);c.lineTo(-s*.2,s*.18);c.lineTo(s*.02,s*.2);c.closePath();c.fill();c.stroke();
+ if(scream){c.fillStyle=P.ink;c.beginPath();c.ellipse(-s*.05,s*.42,s*.1,s*.15,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-s*.1,s*.29);c.lineTo(-s*.07,s*.37);c.lineTo(-s*.03,s*.3);c.fill()}
+ else{c.fillStyle=P.lip;c.beginPath();c.moveTo(-s*.28,s*.4);c.quadraticCurveTo(-s*.1,s*.3,s*.05,s*.38);c.quadraticCurveTo(s*.18,s*.32,s*.3,s*.4);c.quadraticCurveTo(0,s*.56,-s*.28,s*.4);c.fill();c.stroke()}
+ c.lineWidth=Math.max(1,3*u);c.beginPath();c.arc(-s*.38,s*.15,s*.07,0,7);c.stroke();c.restore()}
+function cubistScene(c,W,H,u,P,scream){const R=rng(+S.no||13);c.fillStyle=P.bg;c.fillRect(0,0,W,H);c.lineJoin='round';
+ for(let i=0;i<Math.round(W/H*16);i++){c.fillStyle=P.pl[Math.floor(R()*P.pl.length)];c.beginPath();const x=R()*W,y=R()*H,s=H*(.25+R()*.6),n=3+Math.floor(R()*2);for(let k=0;k<n;k++){const a=R()*6.28;c.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}c.closePath();c.globalAlpha=.88;c.fill();c.globalAlpha=1;c.lineWidth=Math.max(1,4*u);c.strokeStyle=P.ink;c.stroke()}
+ c.strokeStyle=P.ink;c.globalAlpha=.22;c.lineWidth=Math.max(1,1.5*u);for(let i=0;i<Math.round(W/H*40);i++){const x=R()*W,y=R()*H,l=H*.08;c.beginPath();for(let k=0;k<5;k++){c.moveTo(x+k*5*u,y);c.lineTo(x+k*5*u+l*.3,y+l)}c.stroke()}c.globalAlpha=1;
+ if(scream){const x=W*.5,y=H*.14,r=H*.09;c.fillStyle='#fffbe0';c.strokeStyle=P.ink;c.lineWidth=Math.max(1,4*u);c.beginPath();for(let i=0;i<18;i++){const a=i/18*6.28,rr=i%2?r:r*1.7;c.lineTo(x+Math.cos(a)*rr*1.5,y+Math.sin(a)*rr*.8)}c.closePath();c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(x,y,r*.45,0,7);c.fill();c.stroke()}
+ const n=Math.max(2,Math.round(W/H*1.3));for(let i=0;i<n;i++)cubeFace(c,W*(i+.5)/n+(R()-.5)*W*.05,H*(.5+(R()-.5)*.1),H*(.33+R()*.08),R,P,u,scream);
+ c.globalAlpha=.12;c.fillStyle=P.ink;for(let i=0;i<W*H/900;i++)c.fillRect(R()*W,R()*H,1,1);c.globalAlpha=1}
+// cut a picture into sharp shards and shift them (cubism). Used by a background, an NFT effect and the Picasso PFP tool
+function cubify(c,W,H,im,o){const R=rng(o.seed||7),P=CUBEPAL[o.pal||'classic'],sh=o.shift==null?.12:o.shift;
+ c.save();c.filter=o.pal==='gray'?'grayscale(1) contrast(1.2)':'saturate(1.1) contrast(1.08)';cover(c,im,0,0,W,H);c.filter='none';
+ const cols=o.n||6,rows=Math.max(2,Math.round(cols*H/W)),cw=W/cols,ch=H/rows,pts=[];
+ for(let r=0;r<=rows;r++){pts[r]=[];for(let q=0;q<=cols;q++){const ex=q===0||q===cols,ey=r===0||r===rows;pts[r][q]=[q*cw+(ex?0:(R()-.5)*cw*.8),r*ch+(ey?0:(R()-.5)*ch*.8)]}}
+ const tris=[];for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const a=pts[r][q],b=pts[r][q+1],d=pts[r+1][q],e=pts[r+1][q+1];if(R()<.5)tris.push([a,b,e],[a,e,d]);else tris.push([a,b,d],[b,e,d])}
+ for(const t of tris){c.save();c.beginPath();c.moveTo(t[0][0],t[0][1]);c.lineTo(t[1][0],t[1][1]);c.lineTo(t[2][0],t[2][1]);c.closePath();c.clip();
+  const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3,z=1+R()*sh*1.4;c.translate(cx,cy);c.rotate((R()-.5)*sh*1.6);c.scale(z,z);c.translate(-cx+(R()-.5)*W*sh*.6,-cy+(R()-.5)*H*sh*.6);
+  if(o.pal==='gray')c.filter='grayscale(1) contrast(1.2)';cover(c,im,0,0,W,H);c.filter='none';c.setTransform(1,0,0,1,0,0);
+  if(R()<(o.tint==null?.45:o.tint)){c.globalCompositeOperation=P.mode;c.globalAlpha=.35+R()*.3;c.fillStyle=P.pl[Math.floor(R()*P.pl.length)];c.fillRect(0,0,W,H);c.globalAlpha=1;c.globalCompositeOperation='source-over'}
+  if(R()<.3){c.strokeStyle=P.ink;c.globalAlpha=.28;c.lineWidth=Math.max(1,(o.line||4)*.3);c.beginPath();for(let k=-H;k<W+H;k+=Math.max(4,(o.line||4)*2.2)){c.moveTo(k,0);c.lineTo(k+H*.4,H)}c.stroke();c.globalAlpha=1}
+  c.restore()}
+ if(o.line){c.strokeStyle=P.ink;c.lineWidth=o.line;c.lineJoin='round';c.beginPath();for(const t of tris){if(R()<.35)continue;c.moveTo(t[0][0],t[0][1]);c.lineTo(t[1][0],t[1][1]);c.lineTo(t[2][0],t[2][1])}c.stroke()}
+ c.restore()}
+function stars(c,W,H,R,n,u){for(let i=0;i<n;i++){const x=R()*W,y=R()*H,r=R()<.97?(.4+R()*1.1)*u:(1.5+R()*2.5)*u;c.fillStyle=`rgba(255,255,255,${.4+R()*.6})`;c.beginPath();c.arc(x,y,r,0,7);c.fill();if(r>1.6*u){c.strokeStyle='rgba(200,240,255,.6)';c.lineWidth=Math.max(.5,.8*u);c.beginPath();c.moveTo(x-r*5,y);c.lineTo(x+r*5,y);c.moveTo(x,y-r*5);c.lineTo(x,y+r*5);c.stroke()}}}
+function nebulaFill(c,W,H,R,cols,k){c.save();c.globalCompositeOperation='screen';for(let i=0;i<k;i++){const x=R()*W,y=R()*H,r=(.12+R()*.4)*Math.max(W,H),g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${cols[i%cols.length]},${.26+R()*.3})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}c.restore()}
+function ringPlanet(c,x,y,r,u,c1,c2,ring){const g=c.createRadialGradient(x-r*.4,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c1);g.addColorStop(1,c2);
+ const band=back=>{c.save();c.translate(x,y);c.rotate(-.35);c.strokeStyle=ring;c.lineWidth=r*.16;c.globalAlpha=.85;c.beginPath();c.ellipse(0,0,r*1.9,r*.45,0,back?Math.PI:0,back?Math.PI*2:Math.PI);c.stroke();c.lineWidth=r*.05;c.globalAlpha=.5;c.beginPath();c.ellipse(0,0,r*2.25,r*.56,0,back?Math.PI:0,back?Math.PI*2:Math.PI);c.stroke();c.restore()};
+ band(true);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();c.globalAlpha=.18;c.fillStyle='#000';for(let i=-3;i<4;i++)c.fillRect(x-r,y+i*r*.26,r*2,r*.09);c.restore();band(false)}
+function warholTile(c,im,x,y,w,h,cols){const t=document.createElement('canvas');t.width=Math.max(8,Math.round(w));t.height=Math.max(8,Math.round(h));const q=t.getContext('2d');q.filter='grayscale(1) contrast(1.35)';cover(q,im,0,0,t.width,t.height);q.filter='none';
+ const d=q.getImageData(0,0,t.width,t.height),p=d.data,hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=hx(cols[0]),B=hx(cols[1]),C=hx(cols[2]);
+ for(let i=0;i<p.length;i+=4){const v=p[i],o=v<85?C:v<170?B:A;p[i]=o[0];p[i+1]=o[1];p[i+2]=o[2]}q.putImageData(d,0,0);c.drawImage(t,x,y,w,h)}
+const ARTBG={
+ picasso:(c,W,H,u)=>cubistScene(c,W,H,u,CUBEPAL.classic),
+ bluep:(c,W,H,u)=>cubistScene(c,W,H,u,CUBEPAL.blue),
+ rosep:(c,W,H,u)=>cubistScene(c,W,H,u,CUBEPAL.rose),
+ guernica:(c,W,H,u)=>cubistScene(c,W,H,u,CUBEPAL.gray,true),
+ nftcube:(c,W,H,u,imgs)=>{const n=imgs.length;if(n<2)cubify(c,W,H,imgs[0],{seed:+S.no||5,n:Math.round(W/H*4),shift:.1,line:Math.max(1,4*u),pal:'classic'});else imgs.forEach((im,i)=>{const t=document.createElement('canvas');t.width=Math.ceil(W/n);t.height=H;cubify(t.getContext('2d'),t.width,H,im,{seed:(+S.no||5)+i,n:4,shift:.1,line:Math.max(1,4*u),pal:'classic'});c.drawImage(t,i*W/n,0)})},
+ nftwarhol:(c,W,H,u,imgs)=>{const rows=2,cols=Math.max(2,Math.round(W/H*rows)),tw=W/cols,th=H/rows,PAL=[['#ffe600','#ff2e88','#1b1464'],['#00e0ff','#ff6a00','#200040'],['#ff9ad5','#7b2cff','#0a0a0a'],['#b6ff3b','#0047ff','#2a0010'],['#ffffff','#ff0040','#003a5c'],['#ffb000','#00b894','#2d0057']];let k=0;
+  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){warholTile(c,imgs[k%imgs.length],q*tw,r*th,tw,th,PAL[(k*5+r)%PAL.length]);k++}c.strokeStyle='#111';c.lineWidth=Math.max(1,3*u);for(let q=1;q<cols;q++){c.beginPath();c.moveTo(q*tw,0);c.lineTo(q*tw,H);c.stroke()}c.beginPath();c.moveTo(0,th);c.lineTo(W,th);c.stroke()},
+ kandinsky:(c,W,H,u)=>{const R=rng(+S.no||5),C=['#e63946','#f4a261','#2a9d8f','#264653','#e9c46a','#1d3557','#8338ec','#ff006e','#111111'],pick=()=>C[Math.floor(R()*C.length)];c.fillStyle='#efe6d2';c.fillRect(0,0,W,H);
+  c.strokeStyle='#111';for(let i=0;i<Math.round(W/H*10);i++){c.lineWidth=Math.max(1,(1+R()*6)*u);c.beginPath();const x=R()*W,y=R()*H,a=R()*6.28,l=H*(.3+R()*.9);c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}
+  for(let i=0;i<Math.round(W/H*4);i++){const x=R()*W,y=R()*H,r=H*(.08+R()*.2);for(let k=4;k>0;k--){c.fillStyle=pick();c.beginPath();c.arc(x,y,r*k/4,0,7);c.fill()}}
+  for(let i=0;i<Math.round(W/H*5);i++){c.fillStyle=pick();c.globalAlpha=.85;c.beginPath();const x=R()*W,y=R()*H,s=H*(.08+R()*.18);c.moveTo(x,y-s);c.lineTo(x+s,y+s*.7);c.lineTo(x-s,y+s*.7);c.fill();c.globalAlpha=1}
+  for(let i=0;i<Math.round(W/H*3);i++){const x=R()*W,y=R()*H,cs=H*.025;for(let a=0;a<4;a++)for(let b=0;b<4;b++){c.fillStyle=(a+b)%2?'#111':pick();c.fillRect(x+a*cs,y+b*cs,cs,cs)}}
+  for(let i=0;i<Math.round(W/H*3);i++){c.strokeStyle='#111';c.lineWidth=Math.max(1,2*u);const x=R()*W,y=R()*H,r=H*(.05+R()*.08);c.beginPath();c.arc(x,y,r,Math.PI,0);c.stroke();c.fillStyle=pick();c.beginPath();c.arc(x,y,r*.6,Math.PI,0);c.fill()}
+  c.strokeStyle='#111';c.lineWidth=Math.max(1,3*u);c.beginPath();for(let x=0;x<W;x+=4)c.lineTo(x,H*.8+Math.sin(x/(H*.05))*H*.04);c.stroke()},
+ mondrian:(c,W,H,u)=>{const R=rng(+S.no||9);c.lineWidth=Math.max(2,10*u);c.strokeStyle='#111';const split=(x,y,w,h,d)=>{if(d>4||(w<H*.2&&h<H*.2)||(d>1&&R()<.22)){const big=w*h>W*H*.06;c.fillStyle=R()<.38?(big?['#d4161c','#1a3fa0','#f5d10b']:['#d4161c','#1a3fa0','#f5d10b','#111111'])[Math.floor(R()*(big?3:4))]:'#f4f1ea';c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h);return}if(w>h){const s=w*(.3+R()*.4);split(x,y,s,h,d+1);split(x+s,y,w-s,h,d+1)}else{const s=h*(.3+R()*.4);split(x,y,w,s,d+1);split(x,y+s,w,h-s,d+1)}};split(0,0,W,H,0)},
+ swirl:(c,W,H,u)=>{const R=rng(+S.no||21);c.fillStyle='#0b1f4d';c.fillRect(0,0,W,H);const V=[[W*.3,H*.35,1],[W*.55,H*.28,-1],[W*.78,H*.4,1]].map(v=>[v[0]+(R()-.5)*W*.08,v[1],v[2]]),moon=[W*.9,H*.18],SP=[];for(let i=0;i<Math.round(W/H*4);i++)SP.push([R()*W,R()*H*.6]);
+  const fld=(x,y)=>{let vx=.35,vy=0;for(const [cx,cy,s] of V){const dx=x-cx,dy=y-cy,d2=dx*dx+dy*dy+H*H*.002;vx+=-dy*s*H*.05/d2*6;vy+=dx*s*H*.05/d2*6}return Math.atan2(vy,vx)};
+  c.lineCap='round';const n=Math.round(W*H/(18*u*18*u)*3.2),SKY=['#1d3f8f','#2a5bbf','#3d73d6','#123070','#6fa0e8','#a9c8f0','#0e2560'];
+  for(let i=0;i<n;i++){let x=R()*W,y=R()*H*.78;const nearS=SP.some(([a,b])=>Math.hypot(x-a,y-b)<H*.09)||Math.hypot(x-moon[0],y-moon[1])<H*.16;c.strokeStyle=nearS?(R()<.6?'#ffe066':'#fff7c2'):(R()<.08?'#f3efc8':SKY[Math.floor(R()*SKY.length)]);c.lineWidth=Math.max(1,(3+R()*3)*u);c.beginPath();c.moveTo(x,y);for(let k=0;k<4;k++){const a=fld(x,y);x+=Math.cos(a)*5*u;y+=Math.sin(a)*5*u;c.lineTo(x,y)}c.stroke()}
+  for(const [x,y] of SP){c.fillStyle='#fff3a0';c.beginPath();c.arc(x,y,H*.022,0,7);c.fill();c.strokeStyle='#ffd23f';c.lineWidth=Math.max(1,3*u);for(let k=1;k<4;k++){c.beginPath();c.arc(x,y,H*(.022+k*.018),0,7);c.stroke()}}
+  c.fillStyle='#ffe066';c.beginPath();c.arc(moon[0],moon[1],H*.07,0,7);c.fill();c.fillStyle='#0b1f4d';c.beginPath();c.arc(moon[0]+H*.03,moon[1]-H*.02,H*.06,0,7);c.fill();
+  c.fillStyle='#0d1f3a';c.beginPath();c.moveTo(0,H);c.lineTo(0,H*.82);for(let x=0;x<=W;x+=W/12)c.lineTo(x,H*(.78+Math.sin(x/W*9)*.03));c.lineTo(W,H);c.fill();
+  for(let i=0;i<Math.round(W/H*9);i++){const x=R()*W,y=H*(.84+R()*.12),s=H*.03;c.fillStyle='#22324f';c.fillRect(x,y,s*1.4,s);c.fillStyle='#ffd23f';c.fillRect(x+s*.3,y+s*.3,s*.3,s*.3)}
+  c.fillStyle='#0f2a14';c.strokeStyle='#1d4a22';c.lineWidth=Math.max(1,3*u);const cx=W*.07;c.beginPath();c.moveTo(cx-H*.07,H);for(let k=0;k<=10;k++){const t=k/10;c.lineTo(cx+(k%2?-1:1)*H*.07*(1-t)+(R()-.5)*H*.02,H-t*H*.95)}c.lineTo(cx+H*.07,H);c.fill();c.stroke()},
+ nebula:(c,W,H,u)=>{const R=rng(+S.no||31);c.fillStyle='#04010f';c.fillRect(0,0,W,H);nebulaFill(c,W,H,R,['140,40,255','255,40,170','0,200,255','80,0,160','255,140,60'],30);
+  c.save();c.globalCompositeOperation='multiply';c.filter=`blur(${Math.max(2,H*.02)}px)`;c.strokeStyle='rgba(10,0,25,.65)';c.lineCap='round';for(let i=0;i<6;i++){c.lineWidth=H*(.02+R()*.05);c.beginPath();c.moveTo(R()*W,R()*H);c.bezierCurveTo(R()*W,R()*H,R()*W,R()*H,R()*W,R()*H);c.stroke()}c.restore();stars(c,W,H,R,Math.round(W*H/700),u)},
+ alienworld:(c,W,H,u)=>{const R=rng(+S.no||41);c.fillStyle=grad(c,H,['#14002e','#4a0f7a','#c2368f','#ff9e6b']);c.fillRect(0,0,W,H);stars(c,W,H*.55,R,Math.round(W*H/1500),u);
+  ringPlanet(c,W*.72,H*.32,H*.22,u,'#ffd3a8','#a2378a','rgba(255,230,200,.9)');c.fillStyle='#d8f6ff';c.beginPath();c.arc(W*.22,H*.18,H*.05,0,7);c.fill();c.fillStyle='#9ff0c8';c.beginPath();c.arc(W*.3,H*.12,H*.025,0,7);c.fill();
+  const hills=(y0,col,amp,f)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=W/80)c.lineTo(x,H*(y0+Math.sin(x/W*f+y0*9)*amp+Math.sin(x/W*f*3.1)*amp*.3));c.lineTo(W,H);c.fill()};
+  hills(.62,'#5b1a7a',.06,7);hills(.72,'#3a0f5a',.05,11);hills(.84,'#1d0533',.04,15);
+  for(let i=0;i<Math.round(W/H*7);i++){const x=R()*W,y=H*(.86+R()*.12),h=H*(.06+R()*.12),col=['#00f0ff','#ff4fd8','#7cff6b'][Math.floor(R()*3)];c.save();c.shadowColor=col;c.shadowBlur=12*u;c.fillStyle=col;c.globalAlpha=.85;c.beginPath();c.moveTo(x,y-h);c.lineTo(x+h*.18,y);c.lineTo(x-h*.18,y);c.fill();c.restore()}
+  for(let i=0;i<Math.round(W/H*4);i++){const x=R()*W,y=H*(.8+R()*.15),h=H*(.1+R()*.1);c.strokeStyle='#120020';c.lineWidth=Math.max(1,4*u);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+h*.3,y-h*.6,x,y-h);c.stroke();c.fillStyle='#7cff6b';c.beginPath();c.arc(x,y-h,h*.12,0,7);c.fill()}
+  const ux=W*(.35+R()*.3),uy=H*.36,us=H*.08;c.save();c.globalCompositeOperation='screen';const bg2=c.createLinearGradient(0,uy,0,H);bg2.addColorStop(0,'rgba(160,255,200,.55)');bg2.addColorStop(1,'rgba(160,255,200,0)');c.fillStyle=bg2;c.beginPath();c.moveTo(ux-us*.5,uy);c.lineTo(ux+us*.5,uy);c.lineTo(ux+us*1.6,H*.92);c.lineTo(ux-us*1.6,H*.92);c.fill();c.restore();
+  c.fillStyle='#b9c4d6';c.beginPath();c.ellipse(ux,uy,us*1.3,us*.32,0,0,7);c.fill();c.fillStyle='#7ff7ff';c.beginPath();c.ellipse(ux,uy-us*.18,us*.55,us*.38,0,Math.PI,0);c.fill();for(let k=-2;k<=2;k++){c.fillStyle=k%2?'#ff4fd8':'#ffe066';c.beginPath();c.arc(ux+k*us*.45,uy+us*.08,us*.07,0,7);c.fill()}},
+ warp:(c,W,H,u)=>{const R=rng(+S.no||51);c.fillStyle='#02000a';c.fillRect(0,0,W,H);const cx=W*.5,cy=H*.5,g=c.createRadialGradient(cx,cy,0,cx,cy,H*.45);g.addColorStop(0,'rgba(200,240,255,.9)');g.addColorStop(.3,'rgba(80,120,255,.35)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.lineCap='round';for(let i=0;i<Math.round(W*H/300);i++){const a=R()*6.28,d1=H*(.05+R()*.5),d2=d1*(1.3+R()*1.2),col=['200,240,255','150,120,255','255,120,230','120,255,255'][Math.floor(R()*4)];const x1=cx+Math.cos(a)*d1,y1=cy+Math.sin(a)*d1*.9,x2=cx+Math.cos(a)*d2,y2=cy+Math.sin(a)*d2*.9,lg=c.createLinearGradient(x1,y1,x2,y2);lg.addColorStop(0,`rgba(${col},0)`);lg.addColorStop(1,`rgba(${col},.95)`);c.strokeStyle=lg;c.lineWidth=Math.max(1,(.6+R()*1.8)*u*d1/H*2);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}},
+ nftholo:(c,W,H,u,imgs)=>{const R=rng(+S.no||61);c.fillStyle='#020014';c.fillRect(0,0,W,H);nebulaFill(c,W,H,R,['60,0,160','0,120,200','200,0,140'],12);stars(c,W,H,R,Math.round(W*H/900),u);
+  const n=imgs.length,cw=W/Math.max(n,1),s=Math.min(cw*.8,H*.78);imgs.forEach((im,i)=>{const x=cw*(i+.5),y=H*.44;c.save();c.globalCompositeOperation='screen';const bm=c.createLinearGradient(0,H,0,y);bm.addColorStop(0,'rgba(60,240,255,.45)');bm.addColorStop(1,'rgba(60,240,255,0)');c.fillStyle=bm;c.beginPath();c.moveTo(x-s*.08,H);c.lineTo(x+s*.08,H);c.lineTo(x+s*.55,y-s*.4);c.lineTo(x-s*.55,y-s*.4);c.fill();
+   const t=document.createElement('canvas');t.width=t.height=Math.max(16,Math.round(s));const q=t.getContext('2d');q.filter='grayscale(1) contrast(1.3) brightness(1.2)';cover(q,im,0,0,t.width,t.height);q.filter='none';q.globalCompositeOperation='multiply';q.fillStyle='#38f6ff';q.fillRect(0,0,t.width,t.height);q.globalCompositeOperation='destination-out';for(let yy=0;yy<t.height;yy+=Math.max(2,Math.round(t.height/90)))q.fillRect(0,yy,t.width,Math.max(1,Math.round(t.height/220)));
+   c.globalAlpha=.9;c.drawImage(t,x-s/2,y-s/2,s,s);c.globalAlpha=.35;c.drawImage(t,x-s/2+s*.02,y-s/2,s,s);c.restore();c.strokeStyle='rgba(120,255,255,.8)';c.lineWidth=Math.max(1,2*u);for(let k=0;k<3;k++){c.beginPath();c.ellipse(x,H*.93,s*(.3+k*.12),s*(.05+k*.02),0,0,7);c.stroke()}})}
+};
+const ART_KEYS=['picasso','bluep','rosep','guernica','nftcube','nftwarhol','kandinsky','mondrian','swirl'],GAL_KEYS=['nebula','alienworld','warp','nftholo'];
 function paintBG(c,W,H,T){
  const k=S.bgs,R=rng(42),u=H/500;
+ if(ARTBG[k]){ARTBG[k](c,W,H,u,IMGS.filter(Boolean));return true}
  if(k==='board')return false;
  if(k==='upload'||k.startsWith('lib:')){if(!BGIMG){c.fillStyle=T.bg;c.fillRect(0,0,W,H);return false}cover(c,BGIMG,0,0,W,H);return true}
  if(k==='nft'){const col=nftColor();if(!col){c.fillStyle=T.bg;c.fillRect(0,0,W,H);return false}const [r,g,b]=col,dk=`rgb(${r*.78|0},${g*.78|0},${b*.78|0})`;c.fillStyle=grad(c,H,[`rgb(${r},${g},${b})`,dk]);c.fillRect(0,0,W,H);c.globalAlpha=.08;c.fillStyle='#fff';for(let y=0;y<H;y+=6*u)c.fillRect(0,y,W,2*u);c.globalAlpha=1;return true}
@@ -568,6 +771,8 @@ function fxImg(im){const f=S.nfx;if(!im||!f||f==='none')return im;const key=im._
  if(F){x.filter=F;x.drawImage(im,0,0);x.filter='none'}
  else if(f==='pixel'){const z=Math.max(6,Math.round(w/48)),sm=document.createElement('canvas');sm.width=Math.ceil(w/z);sm.height=Math.ceil(h/z);sm.getContext('2d').drawImage(im,0,0,sm.width,sm.height);x.imageSmoothingEnabled=false;x.drawImage(sm,0,0,w,h)}
  else if(f==='glitch'){x.drawImage(im,0,0);const tint=(col,dx)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const y=q.getContext('2d');y.drawImage(im,0,0);y.globalCompositeOperation='multiply';y.fillStyle=col;y.fillRect(0,0,w,h);y.globalCompositeOperation='destination-in';y.drawImage(im,0,0);x.globalAlpha=.6;x.globalCompositeOperation='screen';x.drawImage(q,dx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'};tint('#ff0000',w*.02);tint('#00ffff',-w*.02);const R=rng(im._id*31+7);for(let i=0;i<7;i++){const y=R()*h,hh=h*(.01+R()*.05);x.drawImage(t,0,y,w,hh,(R()-.5)*w*.08,y,w,hh)}}
+ else if(f==='holo'){x.filter='grayscale(1) contrast(1.2) brightness(1.15)';x.drawImage(im,0,0);x.filter='none';x.globalCompositeOperation='multiply';x.fillStyle='#38f6ff';x.fillRect(0,0,w,h);x.globalCompositeOperation='screen';const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,60,220,.35)');g.addColorStop(1,'rgba(40,0,120,.2)');x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';x.fillStyle='rgba(0,10,30,.3)';const st=Math.max(2,Math.round(h/160));for(let y=0;y<h;y+=st*2)x.fillRect(0,y,w,st);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);x.globalCompositeOperation='source-over'}
+ else if(f==='cubism'){cubify(x,w,h,im,{seed:im._id*7+3,pal:'classic',n:5,shift:.1,line:Math.max(2,w/200),tint:.3});x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);x.globalCompositeOperation='source-over'}
  else return im;
  t._id=im._id;FXC.set(key,t);return t}
 function drawNote(c,[x,y,w,h],lines,u){const top=win98(c,x,y,w,h,'anon.txt - Notepad',u);c.fillStyle='#000';c.font=`${12*u}px Tahoma, Arial, sans-serif`;let mx=x+10*u;for(const m of ['File','Edit','Search','Help']){c.fillText(m,mx,top+15*u);mx+=c.measureText(m).width+14*u}
@@ -811,12 +1016,12 @@ function render(){
  const sig=JSON.stringify([activeKinds().join(),S.nlay,n,(S.stk||[]).map(t=>t.v),SEL]);if(sig!==LSIG){LSIG=sig;layersUI()}
 }
 function thumbs(){
- const list=[...BGS,...LIB.map(n=>['lib:'+n,n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')])];
- $('thumbs').innerHTML=list.map(([k,n])=>`<button type="button" data-b="${k.replace(/"/g,'')}" aria-pressed="${S.bgs===k}"><canvas width="150" height="50"></canvas><span></span></button>`).join('');
- [...$('thumbs').children].forEach((b,i)=>{b.querySelector('span').textContent=list[i][1];const k=list[i][0],t=b.querySelector('canvas').getContext('2d');
+ const all=[...BGS,...LIB.map(n=>['lib:'+n,n.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')])],grp=[['thumbs',all.filter(b=>!ART_KEYS.includes(b[0])&&!GAL_KEYS.includes(b[0]))],['artthumbs',BGS.filter(b=>ART_KEYS.includes(b[0]))],['galthumbs',BGS.filter(b=>GAL_KEYS.includes(b[0]))]];
+ for(const [id,list] of grp){const el=$(id);el.innerHTML=list.map(([k])=>`<button type="button" data-b="${k.replace(/"/g,'')}" aria-pressed="${S.bgs===k}"><canvas width="150" height="50"></canvas><span></span></button>`).join('');
+ [...el.children].forEach((b,i)=>{b.querySelector('span').textContent=list[i][1];const k=list[i][0],t=b.querySelector('canvas').getContext('2d');
   if(k==='upload'){t.fillStyle='#808080';t.fillRect(0,0,150,50);t.fillStyle='#fff';t.font='12px Arial';t.textAlign='center';t.fillText('click to pick',75,30);return}
   if(k.startsWith('lib:')){const im=new Image();im.onload=()=>cover(t,im,0,0,150,50);im.src='/backgrounds/'+encodeURIComponent(k.slice(4));return}
-  t.imageSmoothingEnabled=false;t.drawImage(background(450,150,k),0,0,150,50)});
+  t.imageSmoothingEnabled=false;t.drawImage(background(450,150,k),0,0,150,50)})}
 }
 function slotsUI(){
  $('slots').innerHTML=S.slots.map((sl,i)=>`<div class="slot" data-i="${i}"><div class="f"><label>NFT ${i+1}</label><select data-k="coll"><option value="rcc">Retardio Cousins Classic</option><option value="milady">Milady</option><option value="remilio">Remilio</option><option value="other">Other / upload only</option></select></div><div class="f"><label>Number</label><input type="text" data-k="num" inputmode="numeric" autocomplete="off" placeholder="1189"></div><button type="button" data-a="find">Find</button><button type="button" data-a="del" aria-label="Remove NFT ${i+1}" ${S.slots.length<2?'disabled':''}>✕</button><input type="file" accept="image/*" data-a="file" aria-label="Upload picture for NFT ${i+1}"></div>`).join('');
@@ -880,6 +1085,7 @@ function loadBG(){const k=S.bgs||'';if(!(k.startsWith('holy:')||k.startsWith('li
 function pickBG(k){S.bgs=k;if(k==='nftext'){S.nlay='none';$('nlay').value='none'}loadBG();thumbs();holyThumbs();holyCred();render();snd('drop')}
 $('thumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(b)pickBG(b.dataset.b)};
 $('holythumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(b)pickBG(b.dataset.b)};
+$('artthumbs').onclick=$('galthumbs').onclick=e=>{const b=e.target.closest('[data-b]');if(b)pickBG(b.dataset.b)};
 function holyThumbs(){const el=$('holythumbs');if(!HOLY.length){el.innerHTML=`<p style="font-size:11px;margin:0;grid-column:1/-1">${HOSTED?'The paintings are being downloaded to the server — they appear here by themselves in a minute.':'The paintings show on the live site. The ✝ backgrounds above work everywhere.'}</p>`;return}
  el.innerHTML=HOLY.map(h=>`<button type="button" data-b="holy:${esc(h.file)}" aria-pressed="${S.bgs==='holy:'+h.file}" title="${esc(h.title+' — '+h.artist)}"><img alt="" loading="lazy" src="/holy/${esc(h.file)}" style="width:100%;aspect-ratio:3/1;object-fit:cover;display:block"><span>${esc(h.title)}</span></button>`).join('')}
 function holyCred(){const h=HOLY.find(x=>'holy:'+x.file===S.bgs);$('holycred').textContent=h?`Now: “${h.title}” — ${h.artist} · ${h.license} (Wikimedia Commons)`:'Old master paintings — public domain (free to use), from Wikimedia Commons.'}
@@ -982,12 +1188,12 @@ function itemMenu(k){const L1=isL(k),st=L1?LY(k):null,it=[];
  if(L1)it.push(['⧉ Copy   Ctrl+D',dupItem],['⬆ Bring to front',()=>zmove(2)],['⬇ Send to back',()=>zmove(-2)],['⇋ Mirror',()=>{st.flip=!st.flip;render();lyUI()}]);
  it.push('-',['↻ Turn right 15°',()=>{setRot(k,getRot(k)+Math.PI/12);render();lyUI()}],['↺ Turn left 15°',()=>{setRot(k,getRot(k)-Math.PI/12);render();lyUI()}],['⊕ Bigger',()=>{setScale(k,getScale(k)*1.15);render();lyUI()}],['⊖ Smaller',()=>{setScale(k,getScale(k)/1.15);render();lyUI()}],['◎ Reset size, turn & place',()=>resetItem(k)],'-');
  it.push(L1?['🗑️ Delete   Del',()=>delItem(k)]:['✕ Hide this',()=>hideItem(k)]);return it}
-const canvasMenu=()=>[['🎲 Generate   G',()=>$('gen').click()],['✝ Holy mode   H',holyMode],['🖼️ Next background',()=>nextBG(1)],['🖼️ Previous background',()=>nextBG(-1)],'-',['✨ Add random sticker',()=>addLayer({t:'e',v:rnd([...STK_MAIN,...STK_HOLY])})],['🔤 Add text',()=>{tab('txt');$('watext').focus()}],'-',['↶ Undo   Ctrl+Z',undo],['↷ Redo   Ctrl+Y',redo],['◎ Reset all positions',()=>$('resetpos').click()],'-',['💾 Download PNG   D',()=>$('dl').click()]];
+const canvasMenu=()=>[['🎲 Generate   G',()=>$('gen').click()],['✝ Holy mode   H',holyMode],['🛸 Alien mode   A',alienMode],['🎨 Art mode   P',artMode],['🖼️ Next background',()=>nextBG(1)],['🖼️ Previous background',()=>nextBG(-1)],'-',['✨ Add random sticker',()=>addLayer({t:'e',v:rnd([...STK_MAIN,...STK_HOLY,...STK_SPACE,...STK_ART])})],['🔤 Add text',()=>{tab('txt');$('watext').focus()}],'-',['↶ Undo   Ctrl+Z',undo],['↷ Redo   Ctrl+Y',redo],['◎ Reset all positions',()=>$('resetpos').click()],'-',['💾 Download PNG   D',()=>$('dl').click()]];
 $('out').addEventListener('contextmenu',e=>{e.preventDefault();const k=hit(toB(e));select(k);menu(e.clientX,e.clientY,k?itemMenu(k):canvasMenu())});
 // ---------- desktop wallpaper ----------
 function wall(m){S.wall=m;keep();const b=document.body;b.classList.remove('wall-teal','wall-holy','wall-heaven');b.style.background='';if(m==='teal')b.classList.add('wall-teal');if(m==='holy'||m==='heaven'){b.classList.add('wall-'+m);const cv=background(1600,800,m==='holy'?'stained':'heaven');b.style.background=`#000 url(${cv.toDataURL('image/jpeg',.85)}) center/cover fixed`}}
-document.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.closest('.window,#taskbar,#ctx,a,input,textarea')||innerWidth<900)return;e.preventDefault();const ck=m=>(S.wall||'matrix')===m?'✓ ':'   ';
- menu(e.clientX,e.clientY,[['🔄 Refresh (new banner)',()=>$('gen').click()],['✝ Holy mode',holyMode],'-',[ck('matrix')+'Wallpaper: Matrix rain',()=>wall('matrix')],[ck('teal')+'Wallpaper: Teal 98',()=>wall('teal')],[ck('holy')+'Wallpaper: Stained glass',()=>wall('holy')],[ck('heaven')+'Wallpaper: Heaven',()=>wall('heaven')],'-',['📻 '+BRAND.fm,()=>show('fm',true)],['📈 Live prices',()=>show('prices',true)],['🪟 Banner maker window',()=>show('main',true)],'-',['💡 Help',()=>tip()]])});
+document.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.closest('.window,#taskbar,#ctx,a,input,textarea')||innerWidth<900)return;e.preventDefault();const ck=m=>(S.wall||'galaxy')===m?'✓ ':'   ';
+ menu(e.clientX,e.clientY,[['🔄 Refresh (new banner)',()=>$('gen').click()],['✝ Holy mode',holyMode],['🛸 Alien mode',alienMode],'-',[ck('galaxy')+'Wallpaper: Galaxy',()=>wall('galaxy')],[ck('matrix')+'Wallpaper: Matrix rain',()=>wall('matrix')],[ck('teal')+'Wallpaper: Teal 98',()=>wall('teal')],[ck('holy')+'Wallpaper: Stained glass',()=>wall('holy')],[ck('heaven')+'Wallpaper: Heaven',()=>wall('heaven')],'-',['📻 '+BRAND.fm,()=>show('fm',true)],['📈 Live prices',()=>show('prices',true)],['🪟 Banner maker window',()=>show('main',true)],'-',['💡 Help',()=>tip()]])});
 // ---------- keyboard ----------
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName),k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
  if(mod&&!typing){if(k==='z'&&!e.shiftKey){e.preventDefault();undo();return}if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo();return}if(k==='d'){e.preventDefault();dupItem();return}}
@@ -997,7 +1203,7 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if(e.key==='Escape'){select(null);CTX.classList.remove('on');return}
  if(SEL&&(e.key==='['||e.key===']')){e.preventDefault();setRot(SEL,getRot(SEL)+(e.key===']'?1:-1)*Math.PI/36);queue();return}
  if(SEL&&(e.key==='+'||e.key==='='||e.key==='-')){e.preventDefault();setScale(SEL,getScale(SEL)*(e.key==='-'?1/1.06:1.06));queue();return}
- if(k==='g'){e.preventDefault();$('gen').click()}else if(k==='z'){e.preventDefault();undo()}else if(k==='d'){e.preventDefault();$('dl').click()}else if(k==='m'){e.preventDefault();window.__fmToggle&&window.__fmToggle()}else if(k==='h'){e.preventDefault();holyMode()}});
+ if(k==='g'){e.preventDefault();$('gen').click()}else if(k==='z'){e.preventDefault();undo()}else if(k==='d'){e.preventDefault();$('dl').click()}else if(k==='m'){e.preventDefault();window.__fmToggle&&window.__fmToggle()}else if(k==='h'){e.preventDefault();holyMode()}else if(k==='a'){e.preventDefault();alienMode()}else if(k==='p'){e.preventDefault();artMode()}});
 // ---------- text tab ----------
 const TXD=JSON.parse(JSON.stringify(DEF.tx));
 function autoCol(k){const K=CARDS[S.card]||CARDS.blue;return toHex({col:K.txt,green:K.green,name:K.name,bcol:K.bg,bd:K.bd}[k]||'#000000')}
@@ -1035,20 +1241,34 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 {const t=$('splt'),cols=['#ff3b3b','#ff9f1a','#ffe600','#2bd94f','#2f7bff','#b44dff'];t.innerHTML=[...BRAND.short].map((ch,i)=>`<span style="color:${cols[i%6]};animation-delay:${i*.08}s">${ch}</span>`).join('');
  requestAnimationFrame(()=>$('splbar').style.width='100%');setTimeout(()=>$('enter').style.visibility='visible',RM?0:1700);
  $('enter').onclick=()=>{$('splash').remove();snd('gen');if(innerWidth>=900)setTimeout(()=>tip(),2500)}}
-// matrix rain
-{const cv=$('rain'),x=cv.getContext('2d'),ch='01アイウエオカキクケコサシスセソ<>/{}#$%&ABCDEF★';let cols=[],fs=16;
- const fit=()=>{cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs)};fit();addEventListener('resize',fit);
- const step=()=>{x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,0,cv.width,cv.height);x.font=fs+'px monospace';cols.forEach((y,i)=>{x.fillStyle=Math.random()<.04?'#d6ffd6':'#1f8f3a';x.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.975?0:y+1})};
- if(RM){for(let i=0;i<60;i++)step()}else setInterval(step,70)}
+// desktop wallpaper: 🌌 galaxy (default) or matrix rain
+{const cv=$('rain'),x=cv.getContext('2d'),ch='01アイウエオカキクケコサシスセソ<>/{}#$%&ABCDEF★';let cols=[],fs=16,ST=[],NEB=null,mx=0,my=0,sx=0,sy=0,shoot=[],ufo=null,nextU=performance.now()+6000,last=0;
+ const fit=()=>{cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs);ST=Array(Math.min(900,Math.round(cv.width*cv.height/2400))).fill(0).map(()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,z:Math.random()*.9+.1,p:Math.random()*6.28,c:Math.random()<.12?(Math.random()<.5?'#9ff6ff':'#ffb3f0'):'#fff'}));NEB=null};fit();addEventListener('resize',fit);
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const neb=()=>{const o=document.createElement('canvas');o.width=Math.ceil(cv.width/3);o.height=Math.ceil(cv.height/3);const c=o.getContext('2d');c.fillStyle='#030010';c.fillRect(0,0,o.width,o.height);nebulaFill(c,o.width,o.height,rng(77),['120,30,220','255,40,160','0,190,255','60,0,140','255,120,60'],22);return o};
+ const matrix=()=>{x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,0,cv.width,cv.height);x.font=fs+'px monospace';cols.forEach((y,i)=>{x.fillStyle=Math.random()<.04?'#d6ffd6':'#1f8f3a';x.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.975?0:y+1})};
+ const galaxy=t=>{const W=cv.width,H=cv.height;if(!NEB)NEB=neb();sx+=(mx-sx)*.05;sy+=(my-sy)*.05;x.imageSmoothingEnabled=true;x.drawImage(NEB,-20-sx*20,-20-sy*20,W+40,H+40);
+  for(const s of ST){const a=.35+.65*Math.abs(Math.sin(t*.0012*s.z+s.p)),px=((s.x-sx*60*s.z)%W+W)%W,py=((s.y-sy*60*s.z+t*.004*s.z)%H+H)%H;x.globalAlpha=a;x.fillStyle=s.c;x.fillRect(px,py,s.z*2.2,s.z*2.2)}x.globalAlpha=1;
+  const pr=Math.min(W,H)*.16,ppx=W*.86-sx*90,ppy=H*.78-sy*90;x.save();x.shadowColor='#b45cff';x.shadowBlur=40;ringPlanet(x,ppx,ppy,pr,1,'#ffcfa0','#7a2a9a','rgba(255,220,190,.75)');x.restore();
+  x.fillStyle='#e8f8ff';x.shadowColor='#9ff6ff';x.shadowBlur=24;x.beginPath();x.arc(W*.1-sx*40,H*.16-sy*40,Math.min(W,H)*.03,0,7);x.fill();x.shadowBlur=0;
+  if(Math.random()<.008&&shoot.length<2)shoot.push({x:Math.random()*W,y:Math.random()*H*.5,vx:-(6+Math.random()*6),vy:3+Math.random()*3,l:1});
+  shoot=shoot.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.l-=.012;const g=x.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);g.addColorStop(0,`rgba(255,255,255,${s.l})`);g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*14,s.y-s.vy*14);x.stroke();return s.l>0});
+  if(!ufo&&t>nextU)ufo={x:-120,y:H*(.15+Math.random()*.45),v:1.6+Math.random()*1.4,t0:t};
+  if(ufo){const u=ufo;u.x+=u.v;const yy=u.y+Math.sin((t-u.t0)*.004)*14;u.cy=yy;x.save();x.translate(u.x,yy);x.rotate(Math.sin((t-u.t0)*.003)*.12);if(Math.floor((t-u.t0)/1600)%3===1){const g=x.createLinearGradient(0,0,0,170);g.addColorStop(0,'rgba(160,255,200,.45)');g.addColorStop(1,'rgba(160,255,200,0)');x.fillStyle=g;x.beginPath();x.moveTo(-16,6);x.lineTo(16,6);x.lineTo(46,170);x.lineTo(-46,170);x.fill()}
+   x.fillStyle='#c4cede';x.beginPath();x.ellipse(0,0,46,12,0,0,7);x.fill();x.fillStyle='#7ff7ff';x.beginPath();x.ellipse(0,-7,19,15,0,Math.PI,0);x.fill();x.font='14px serif';x.textAlign='center';x.fillText('👽',0,-4);for(let k=-2;k<=2;k++){x.fillStyle=(Math.floor(t/200)+k)%2?'#ff4fd8':'#ffe066';x.beginPath();x.arc(k*17,3,3.2,0,7);x.fill()}x.restore();if(u.x>W+140){ufo=null;nextU=t+18000+Math.random()*20000}}};
+ window.__ufoHit=(cx,cy)=>ufo&&Math.abs(cx-ufo.x)<55&&Math.abs(cy-(ufo.cy||ufo.y))<35;
+ const loop=t=>{requestAnimationFrame(loop);if(t-last<33)return;last=t;const m=S.wall||'galaxy';if(m==='matrix')matrix();else if(m==='galaxy')galaxy(t)};
+ if(RM){for(let i=0;i<60;i++)(S.wall==='matrix'?matrix:()=>galaxy(1))()}else requestAnimationFrame(loop);
+ document.addEventListener('click',e=>{if((e.target===document.body||e.target===document.documentElement||e.target===cv)&&window.__ufoHit(e.clientX,e.clientY)){ufo.v=14;alienMode();$('st1').textContent='🛸 You caught the UFO — Alien mode!'}})}
 // floating icons (your NFTs + little icons) — click one to generate
-{const icons=['💾','✨','📁','🖱️','💿'],F=[];
+{const icons=['🛸','👽','🪐','☄️','💾'],F=[];
  const make=(html)=>{const d=document.createElement('div');d.className='float';d.innerHTML=html;d.title='click me';d.onclick=()=>{$('gen').click()};document.body.appendChild(d);const o={d,x:Math.random()*(innerWidth-50),y:Math.random()*(innerHeight-90),vx:(Math.random()<.5?-1:1)*(.6+Math.random()),vy:(Math.random()<.5?-1:1)*(.6+Math.random())};F.push(o);return o};
  icons.forEach(i=>make(i));
  window.__nftFloats=()=>{F.filter(o=>o.nft).forEach(o=>{o.d.remove();F.splice(F.indexOf(o),1)});IMGS.filter(Boolean).forEach(im=>{const t=document.createElement('canvas');t.width=t.height=88;cover(t.getContext('2d'),im,0,0,88,88);const o=make(`<img alt="" src="${t.toDataURL()}">`);o.nft=1})};
  if(!RM){const tick=()=>{F.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>innerWidth-46)o.vx*=-1;if(o.y<0||o.y>innerHeight-92)o.vy*=-1;o.d.style.transform=`translate(${o.x}px,${o.y}px)`});requestAnimationFrame(tick)};tick()}}
 const _setImg=setImg;setImg=function(i,src){_setImg(i,src);setTimeout(()=>window.__nftFloats&&window.__nftFloats(),600)};
 // draggable windows (desktop only)
-const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm'),occ:$('occ')};let Z=5;
+const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm'),occ:$('occ'),brl:$('brl'),xen:$('xen'),pic:$('pic')};let Z=5;
 Object.entries(wins).forEach(([k,w])=>{const bar=w.querySelector('.title-bar');w.addEventListener('pointerdown',()=>{w.style.zIndex=++Z});
  bar.addEventListener('pointerdown',e=>{if(innerWidth<900||e.target.closest('button'))return;w.classList.add('drag');const r=w.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(w).transform),sx=e.clientX,sy=e.clientY;bar.setPointerCapture(e.pointerId);
   const mv=ev=>{w.style.transform=`translate(${m.e+ev.clientX-sx}px,${m.f+ev.clientY-sy}px)`},up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);snd('drop')};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
@@ -1066,7 +1286,7 @@ const clk=()=>{const d=new Date();$('clock').textContent=`${pad(d.getHours())}:$
 // ticker
 $('tick').textContent=('★ '+BRAND.name+' ★ '+POOL.slice(0,24).join(' ★ ')+' ★ retardio cousins classic ★ milady ★ remilio ★ never log off ★ ').toUpperCase();
 // mascot tips
-const TIPS=["It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
+const TIPS=['Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
 let tipT=0;function tip(){$('mtext').textContent=TIPS[tipT++%TIPS.length];$('mascot').classList.add('on');snd('drop')}
 $('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(innerWidth>=900&&!$('mascot').classList.contains('on'))tip()},45000);
 // live prices
@@ -1105,7 +1325,7 @@ setTimeout(prices,800);setInterval(prices,60000);
  window.__fmToggle=()=>on?stop():start()}
 // ===== stickers & WordArt on the banner =====
 {const btn=v=>`<button type="button" data-e="${v}" aria-label="Add ${v}">${v}</button>`;
- $('stkpal').innerHTML='<p class="sub" style="width:100%">Classic</p>'+STK_MAIN.map(btn).join('')+'<p class="sub" style="width:100%">✝ Holy</p>'+STK_HOLY.map(btn).join('');$('stkpal').style.cssText='display:flex;flex-wrap:wrap;gap:4px';
+ $('stkpal').innerHTML='<p class="sub" style="width:100%">Classic</p>'+STK_MAIN.map(btn).join('')+'<p class="sub" style="width:100%">✝ Holy</p>'+STK_HOLY.map(btn).join('')+'<p class="sub" style="width:100%">🛸 Space</p>'+STK_SPACE.map(btn).join('')+'<p class="sub" style="width:100%">🎨 Art</p>'+STK_ART.map(btn).join('');$('stkpal').style.cssText='display:flex;flex-wrap:wrap;gap:4px';
  $('stkpal').onclick=e=>{const b=e.target.closest('[data-e]');if(b)addLayer({t:'e',v:b.dataset.e})};
  $('waadd').onclick=()=>{const v=$('watext').value.trim();if(!v)return;addLayer({t:'w',v:v.slice(0,120),st:$('wastyle').value,font:S.tx.font!=='Arial'?S.tx.font:'Arial Black'});$('watext').value='';openLayerEditor()};
  $('watext').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('waadd').click()}};
@@ -1163,6 +1383,92 @@ if(!RM){let last=0;addEventListener('pointermove',e=>{const n=performance.now();
 {let idle=0,ss=null;const reset=()=>{idle=0;if(ss){ss.remove();ss=null}};['pointermove','keydown','pointerdown','wheel'].forEach(ev=>addEventListener(ev,reset,{passive:true}));
  setInterval(()=>{if(++idle<90||ss||innerWidth<900||RM||document.getElementById('splash'))return;ss=document.createElement('canvas');ss.style.cssText='position:fixed;inset:0;z-index:70;background:#000;cursor:none';ss.width=innerWidth;ss.height=innerHeight;document.body.appendChild(ss);const c=ss.getContext('2d'),imgs=IMGS.filter(Boolean);const B=Array.from({length:Math.max(3,imgs.length*2)},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()<.5?-1:1)*2,vy:(Math.random()<.5?-1:1)*2,im:imgs[i%Math.max(1,imgs.length)]}));
   const loop=()=>{if(!ss)return;c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,0,ss.width,ss.height);B.forEach(b=>{b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>ss.width-120)b.vx*=-1;if(b.y<0||b.y>ss.height-120)b.vy*=-1;if(b.im)c.drawImage(b.im,b.x,b.y,120,120);else{c.font='bold 40px Arial Black';c.fillStyle=`hsl(${(b.x+b.y)%360},100%,60%)`;c.fillText(BRAND.short,b.x,b.y+60)}});requestAnimationFrame(loop)};loop()},1000)}
+// ===== 🛸 alien mode + 🎨 art mode =====
+const ALIENTXT=['>be me','>get abducted','>they ask about the cousins','>show them my bag','take me to your floor','we come in peace','i want to believe','gm from mars','not from this galaxy','>probe\'d','anon has left the planet','earth is a testnet','they walk among us','kek from orbit'];
+function alienMode(){snapNow();S.bgs=rnd(['nebula','alienworld','warp','nftholo','alienworld']);if(S.bgs==='nftholo'&&!IMGS.some(Boolean))S.bgs='nebula';loadBG();S.card='alien';S.tx.font=rnd(['Orbitron','VT323','Silkscreen','Orbitron']);fontReady(S.tx.font);
+ S.com=[...ALIENTXT].sort(()=>Math.random()-.5).slice(0,10).join('\n');S.spark=true;S.nfx=rnd(['holo','none','hue','holo']);
+ const keepL=S.stk.map((s2,j)=>j).filter(j=>S.stk[j].t!=='e');remapStk(keepL);[...STK_SPACE].sort(()=>Math.random()-.5).slice(0,3).forEach(v=>S.stk.push({t:'e',v,x:.06+Math.random()*.88,y:.12+Math.random()*.72,s:.55+Math.random()*.5,r:(Math.random()-.5)*.5}));
+ SEL=null;ui();thumbs();holyThumbs();render();snd('gen');$('st1').textContent='🛸 Alien mode'}
+function artMode(){snapNow();S.bgs=rnd(ART_KEYS.filter(k=>!k.startsWith('nft')||IMGS.some(Boolean)));loadBG();S.card=rnd(['paper','peach','paper']);S.tx.font=rnd(['Permanent Marker','Georgia','Permanent Marker']);fontReady(S.tx.font);S.nfx=chance(.4)?'cubism':'none';
+ const keepL=S.stk.map((s2,j)=>j).filter(j=>S.stk[j].t!=='e');remapStk(keepL);[...STK_ART].sort(()=>Math.random()-.5).slice(0,2).forEach(v=>S.stk.push({t:'e',v,x:.06+Math.random()*.88,y:.12+Math.random()*.72,s:.55+Math.random()*.5,r:(Math.random()-.5)*.5}));
+ SEL=null;ui();thumbs();holyThumbs();render();snd('gen');$('st1').textContent='🎨 Art mode'}
+$('alien').onclick=alienMode;$('artm').onclick=artMode;
+const toolSrc=(sel,own)=>sel.value==='up'?own:(IMGS.find(Boolean)||null);
+const copyTxt=(t,el)=>{const ok=()=>{el.textContent='✓ Copied';setTimeout(()=>el.textContent='Copy',1400)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>{prompt('Copy this:',t)});else prompt('Copy this:',t)};
+const pickFile=(inp,cb)=>{inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{im._id=++IMGID;cb(im)};im.src=URL.createObjectURL(f)}};
+
+// ===== ⠿ Braille Art: picture → dot text to paste on X =====
+{let SRC=null;const out=$('brlout');
+ function make(){const im=toolSrc($('brlsrc'),SRC);if(!im){out.value='Load an NFT in the banner maker first — or pick "Upload a picture".';$('brlcount').textContent='';return}
+  const cw=+$('brlw').value,asp=im.height/im.width,rows=Math.max(1,Math.round(cw*asp*.5)),W=cw*2,H=rows*4,t=document.createElement('canvas');t.width=W;t.height=H;const q=t.getContext('2d',{willReadFrequently:true});q.fillStyle='#fff';q.fillRect(0,0,W,H);q.drawImage(im,0,0,W,H);
+  const d=q.getImageData(0,0,W,H).data,L=new Float32Array(W*H),BG=new Uint8Array(W*H);
+  const big=document.createElement('canvas');big.width=big.height=32;const bq=big.getContext('2d');bq.drawImage(im,0,0,32,32);const bd=bq.getImageData(0,0,32,32).data,corner=[0,31,32*31,32*32-1].map(i=>[bd[i*4],bd[i*4+1],bd[i*4+2]]),cc=[0,1,2].map(k=>corner.reduce((a,b)=>a+b[k],0)/4);
+  const ct=+$('brlc').value/50;for(let i=0;i<W*H;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];L[i]=Math.max(0,Math.min(255,((r*.3+g*.59+b*.11)-128)*ct+128));if($('brlbg').checked&&Math.hypot(r-cc[0],g-cc[1],b-cc[2])<60)BG[i]=1}
+  const th=+$('brlt').value*2.55,inv=$('brlinv').checked,on=new Uint8Array(W*H);
+  if($('brldi').checked){for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,o=L[i],n=o<th?0:255,e=o-n;on[i]=n===0?1:0;if(x+1<W)L[i+1]+=e*7/16;if(y+1<H){if(x>0)L[i+W-1]+=e*3/16;L[i+W]+=e*5/16;if(x+1<W)L[i+W+1]+=e/16}}}
+  else for(let i=0;i<W*H;i++)on[i]=L[i]<th?1:0;
+  const BIT=[[0x1,0x8],[0x2,0x10],[0x4,0x20],[0x40,0x80]],lines=[];
+  for(let r=0;r<rows;r++){let s='';for(let c=0;c<cw;c++){let v=0;for(let dy=0;dy<4;dy++)for(let dx=0;dx<2;dx++){const i=(r*4+dy)*W+c*2+dx;let p=on[i];if(inv)p=1-p;if(BG[i])p=0;if(p)v|=BIT[dy][dx]}s+=String.fromCharCode(0x2800+(v||($('brlblank').checked?0x40:0)))}lines.push(s)}
+  out.value=lines.join('\n');const xl=cw*rows*2+(rows-1);$('brlcount').innerHTML=`X length: <b style="color:${xl<=280?'#117743':'#cc1105'}">${xl}</b> / 280 (free account) · ${cw}×${rows} characters`}
+ const q2=()=>requestAnimationFrame(make);$('brl').querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{if(el.id==='brlsrc'&&el.value==='up'&&!SRC)$('brlfile').click();q2()}));
+ pickFile($('brlfile'),im=>{SRC=im;q2()});
+ $('brlfit').onclick=()=>{const im=toolSrc($('brlsrc'),SRC);if(!im)return;const asp=im.height/im.width;let w=60;while(w>6){const r=Math.max(1,Math.round(w*asp*.5));if(w*r*2+r-1<=280)break;w--}$('brlw').value=w;make();snd('drop')};
+ $('brlcopy').onclick=e=>copyTxt(out.value,e.target);
+ window.__brlOpen=()=>{show('brl',true);make()}}
+
+// ===== 👽 Alien Text: fancy letters for bios, posts and the banner =====
+{const A='abcdefghijklmnopqrstuvwxyz',map=(s,f)=>[...s].map(f).join(''),math=(up,lo,dg,ex)=>ch=>{if(ex&&ex[ch])return ex[ch];const c=ch.codePointAt(0);if(c>=65&&c<=90&&up)return String.fromCodePoint(up+c-65);if(c>=97&&c<=122&&lo)return String.fromCodePoint(lo+c-97);if(c>=48&&c<=57&&dg)return String.fromCodePoint(dg+c-48);return ch};
+ const tab=(from,to)=>ch=>{const i=from.indexOf(ch.toLowerCase());return i<0?ch:[...to][i]};
+ const SGA=['ᔑ','ʖ','ᓵ','↸','ᒷ','⎓','⊣','⍑','╎','⋮','ꖌ','ꖎ','ᒲ','リ','𝙹','!¡','ᑑ','∷','ᓭ','ℸ ̣','⚍','⍊','∴',' ̇/','||','⨅'];
+ const ZM=['̀','́','̂','̃','̈','̊','̖','̗','̛','̣','̤','̰','̴','̶','̸','͆','͊','͓','͙','͜','͡'];
+ const STY=[
+  ['👽 Alien glyphs',s=>map(s,tab(A,'⏃⏚☊⎅⟒⎎☌⊑⟟⟊☍⌰⋔⋏⍜⌿⍾⍀⌇⏁⎍⎐⍙⌖⊬⋉'))],
+  ['🛸 Galactic alphabet',s=>map(s,ch=>{const i=A.indexOf(ch.toLowerCase());return i<0?ch:SGA[i]})],
+  ['Ｖａｐｏｒｗａｖｅ',s=>map(s,ch=>{const c=ch.codePointAt(0);return c===32?'　':c>32&&c<127?String.fromCodePoint(c+0xFEE0):ch})],
+  ['𝖂𝖎𝖟𝖆𝖗𝖉 (blackletter)',s=>map(s,math(0x1D56C,0x1D586))],
+  ['𝓢𝓬𝓻𝓲𝓹𝓽',s=>map(s,math(0x1D4D0,0x1D4EA))],
+  ['𝕊𝕡𝕒𝕔𝕖 𝕓𝕠𝕝𝕕',s=>map(s,math(0x1D538,0x1D552,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}))],
+  ['𝙲𝚘𝚍𝚎 (typewriter)',s=>map(s,math(0x1D670,0x1D68A,0x1D7F6))],
+  ['Ⓑⓤⓑⓑⓛⓔ',s=>map(s,ch=>{const c=ch.codePointAt(0);if(c>=65&&c<=90)return String.fromCodePoint(0x24B6+c-65);if(c>=97&&c<=122)return String.fromCodePoint(0x24D0+c-97);if(c>=49&&c<=57)return String.fromCodePoint(0x2460+c-49);if(c===48)return '⓪';return ch})],
+  ['sᴍᴀʟʟ ᴄᴀᴘs',s=>map(s,tab(A,'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ'))],
+  ['uʍop ǝpısdn',s=>[...map(s,tab(A,'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz'))].reverse().join('')],
+  ['Z̷a̴l̶g̸o̵ (cursed)',s=>map(s,ch=>ch===' '?ch:ch+Array.from({length:2+Math.floor(Math.random()*4)},()=>ZM[Math.floor(Math.random()*ZM.length)]).join(''))],
+  ['S̶t̶r̶i̶k̶e̶',s=>map(s,ch=>ch+'̶')],
+  ['s p a c e d',s=>[...s].join(' ')],
+  ['>greentext',s=>s.split('\n').map(l=>'>'+l).join('\n')],
+  ['✦ sparkle ✦',s=>'⋆｡°✩ '+s+' ✩°｡⋆']];
+ function make(){const s=$('xenin').value||'gm cousins';$('xenlist').innerHTML=STY.map(([n],i)=>`<div class="xrow"><span class="xn">${n.replace(/</g,'&lt;')}</span><output data-i="${i}"></output><button type="button" data-c="${i}">Copy</button><button type="button" data-b="${i}" title="Put it on the banner">➕</button></div>`).join('');
+  $('xenlist').querySelectorAll('output').forEach(o=>o.textContent=STY[+o.dataset.i][1](s))}
+ $('xenin').addEventListener('input',make);
+ $('xenlist').onclick=e=>{const c=e.target.closest('[data-c]'),b=e.target.closest('[data-b]');if(c)copyTxt($('xenlist').querySelector(`output[data-i="${c.dataset.c}"]`).textContent,c);if(b){const v=$('xenlist').querySelector(`output[data-i="${b.dataset.b}"]`).textContent.slice(0,120);addLayer({t:'w',v,st:rnd(['neon','chrome','vapor','toxic']),font:'Arial Black'});$('st1').textContent='➕ Text added to the banner'}};
+ window.__xenOpen=()=>{show('xen',true);make();$('xenin').focus()}}
+
+// ===== 🎨 Picasso PFP: cubist remix of your NFT =====
+{const PC=$('piccv'),px=PC.getContext('2d'),N=1200;let SRC=null,seed=1+Math.floor(Math.random()*1e6),qd=0;
+ function draw(){const im=toolSrc($('picsrc'),SRC);px.setTransform(1,0,0,1,0,0);
+  if(!im){px.fillStyle='#e9d8b4';px.fillRect(0,0,N,N);px.fillStyle='#1a1410';px.font='bold 56px Tahoma, Arial';px.textAlign='center';px.fillText($('picsrc').value==='up'?'Upload a picture':'Load an NFT first',N/2,N/2);px.textAlign='left';return}
+  const pal=$('picpal').value,P=CUBEPAL[pal];px.fillStyle=P.bg;px.fillRect(0,0,N,N);
+  cubify(px,N,N,im,{seed,pal,n:+$('picn').value,shift:+$('picsh').value/250,line:+$('piclw').value,tint:+$('pictint').value/100});
+  if($('picframe').checked){px.strokeStyle=P.ink;px.lineWidth=28;px.strokeRect(14,14,N-28,N-28)}
+  if($('picsig').checked){px.save();px.font='54px "Permanent Marker", cursive';px.fillStyle=P.ink;px.globalAlpha=.85;px.textAlign='right';px.fillText(($('picname').value||'anon')+" '26",N-50,N-48);px.restore()}
+  if($('picpaper').checked){px.save();px.globalAlpha=.5;px.globalCompositeOperation='overlay';px.fillStyle=px.createPattern(noiseTile(),'repeat');px.fillRect(0,0,N,N);px.restore()}}
+ const q2=()=>{if(qd)return;qd=requestAnimationFrame(()=>{qd=0;draw()})};
+ $('pic').querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{if(el.id==='picsrc'&&el.value==='up'&&!SRC)$('picfile').click();q2()}));
+ pickFile($('picfile'),im=>{SRC=im;q2()});
+ $('picgen').onclick=()=>{seed=1+Math.floor(Math.random()*1e6);snd('gen');q2()};
+ $('picdl').onclick=()=>PC.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='picasso_pfp.png';document.body.appendChild(a);a.click();a.remove();$('picmsg').textContent='💾 Saved picasso_pfp.png'},'image/png');
+ if(document.fonts)document.fonts.load('54px "Permanent Marker"').then(q2).catch(()=>{});
+ window.__picOpen=()=>{show('pic',true);draw()}}
+
+// ===== tool buttons, board nav, start menu =====
+const TOOLOPEN={brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.tool;snd('drop');$('startmenu').classList.remove('open');
+ if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
+// board banner (like the rotating banners on top of a board): a fresh mini art piece, click for another
+{const bb=$('bban'),bx=bb.getContext('2d'),KEYS=['picasso','bluep','guernica','kandinsky','mondrian','swirl','nebula','alienworld','warp','rosep'];let k=0;
+ const paint=()=>{const key=KEYS[k++%KEYS.length];bx.imageSmoothingEnabled=false;bx.drawImage(background(600,200,key),0,0,300,100);bx.fillStyle='rgba(0,0,0,.45)';bx.fillRect(0,72,300,28);bx.fillStyle='#fff';bx.font='bold 17px Tahoma, Arial';bx.textAlign='center';bx.fillText('/rb/ — '+(BGS.find(b=>b[0]===key)||['',''])[1].replace(/^\S+\s/,''),150,92)};
+ k=Math.floor(Math.random()*KEYS.length);setTimeout(paint,50);bb.onclick=()=>{paint();snd('drop')};setInterval(()=>{if(!document.hidden&&$('mainwin').style.display!=='none')paint()},15000)}
+
 // ===== brand name in one place =====
 document.querySelectorAll('[data-brand]').forEach(el=>{const k=el.dataset.brand;el.textContent=k==='name'?BRAND.name:k==='sub'?BRAND.sub:k==='fm'?BRAND.fm:BRAND.short});document.title=BRAND.name;
 }
