@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bangers@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/luckiest-guy@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
 <style>
 /* VOICE: late-90s desktop, deadpan, a little cursed, cute in places
    IDEA: a Display Properties dialog that "sets" your banner as wallpaper
@@ -80,7 +82,7 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="th-classic">
 <style>
 .win{max-width:1280px;margin:0 auto}
 .title-bar{background:linear-gradient(90deg,#000080,#1084d0)}
@@ -98,8 +100,11 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="title-bar"><div class="title-bar-text">✨ <span data-brand="name">retardio banners</span> — Display Properties ✨</div><div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div></div>
 <div class="window-body">
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+<div class="hero"><canvas class="hpfp" id="hpfp" width="280" height="280" title="Your NFT — click for a new banner"></canvas>
+<div class="hmid"><div class="hlogo rbw" id="hlogo"></div><p class="htag">no rules. no mods. just cousins on the timeline.<br>banners for the solana blockchain.</p><div class="hsub">Banner World Order</div>
+<div class="hbtns"><a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Retardio Classic</a><a href="#" data-tool="gen">Generate</a><a href="#" data-tool="fm">Retardio FM</a><a href="#" data-tool="prices">Prices</a><a href="#" data-tool="pic" class="wide">🎨 Art tools</a></div></div></div>
 <div class="board">
-<div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
+<div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="classic">classic</a>] [<a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
 <canvas id="bban" width="300" height="100" aria-label="Board banner — click for another"></canvas>
 <div class="btitle" data-text="/rb/ - Retardio Banners">/rb/ - Retardio Banners</div>
 <div class="bglyph" aria-hidden="true">⟟ ⏃⋔ ⏃ ⌇⍜⎍⌰ ⎎⍀⍜⋔ ⏃⋏⍜⏁⊑⟒⍀ ☌⏃⌰⏃⌖⊬</div>
@@ -122,6 +127,7 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <div class="screen"><canvas id="out" width="1500" height="500" aria-label="Banner preview — drag things to move them"></canvas></div>
 <p class="tip" id="tip">Click anything on the banner to pick it · drag to move · corner squares = size · top circle = turn · <b>right-click</b> for more · <b>Ctrl+Z</b> undo · keys: <b>G</b> generate, <b>H</b> holy, <b>D</b> download, <b>M</b> music</p>
+<button id="cultbtn" type="button">💊 MAKE YOUR BANNER 💊</button>
 <div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled title="Ctrl+Z">↶ Undo</button><button id="fwd" type="button" disabled title="Ctrl+Y">↷ Redo</button><button id="holy" type="button" title="H">✝ Holy mode</button><button id="alien" type="button" title="A">🛸 Alien mode</button><button id="artm" type="button" title="P">🎨 Art mode</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
 
 <style>
@@ -331,70 +337,100 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
 <svg viewBox="0 -8 80 98" aria-hidden="true"><path d="M30 8 l-7 -12 M50 8 l7 -12" stroke="#000" stroke-width="3"/><circle cx="23" cy="-4" r="3.5" fill="#ff2fa0" stroke="#000"/><circle cx="57" cy="-4" r="3.5" fill="#00e5ff" stroke="#000"/><rect x="24" y="70" width="32" height="18" rx="7" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="40" cy="38" rx="30" ry="34" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="27" cy="41" rx="9" ry="15" transform="rotate(-25 27 41)" fill="#000"/><ellipse cx="53" cy="41" rx="9" ry="15" transform="rotate(25 53 41)" fill="#000"/><circle cx="24" cy="35" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/><path d="M33 60 q7 5 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
 <div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>∞</b></div><ul>
-<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
+<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
 <li><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">📈 $RETARDIO chart</a></li><li><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT chart</a></li></ul></div></div>
 <div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button><button type="button" data-task="pic">🎨 Picasso</button><button type="button" data-task="brl">⠿ Braille</button><button type="button" data-task="xen">👽 Alien Text</button></div><div id="clock"></div></div>
-<div id="splash"><div><h2 id="splt"></h2><p style="font:bold 18px Tahoma,Arial;color:#fff;margin:0 0 6px;letter-spacing:6px" data-brand="sub">BANNERS</p><p>no rules. no mods. just cousins on the timeline.</p><div class="bar"><i id="splbar"></i></div><button type="button" id="enter">► ENTER</button></div></div>
+<div id="toplogo" class="rbw" aria-hidden="true"></div>
+<div id="splash"><div><h2 id="splt"></h2><p style="font:bold 18px Tahoma,Arial;color:#fff;margin:0 0 6px;letter-spacing:6px" data-brand="sub">BANNERS</p><p>no rules. no mods. just cousins on the timeline.</p><div class="bar"><i id="splbar"></i></div><button type="button" id="enter">► ENTER THE BANNER ORDER</button></div></div>
+<style id="classic-theme">
+/* RETARDIO CLASSIC theme: classic Win98 desktop, green matrix rain, rainbow cartoon logo, green hero panel, big gradient button */
+.hero,#cultbtn,#toplogo{display:none}
+.rbw span{display:inline-block;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 4px 0 #000}
+body.th-classic .board{display:none}
+body.th-classic #toplogo{display:block;position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:1;font:46px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:2px;pointer-events:none;white-space:nowrap}
+body.th-classic{padding-top:58px}
+body.th-classic #mainwin,body.th-classic .pwin{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,4px 4px 0 rgba(0,0,0,.55)}
+body.th-classic .hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:4px 0 8px;padding:12px 14px;border:3px solid #ffe600;outline:1px solid #000;background-color:#22b322;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 9px);box-shadow:inset 0 0 0 2px #138a13}
+.hero .hpfp{width:140px;height:140px;transform:rotate(-4deg);border:3px solid #fff;outline:2px solid #000;box-shadow:5px 5px 0 #000;background:#111;display:block;transition:transform .2s;cursor:pointer}
+.hero .hpfp:hover{transform:rotate(3deg) scale(1.05)}
+.hero .hmid{text-align:center;min-width:0}
+.hlogo{font:clamp(34px,6vw,62px)/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:1px}
+.hlogo .l2{display:block;font-size:.55em;letter-spacing:.35em;margin-top:2px}
+.htag{font:17px/1.1 VT323,"Courier New",monospace;color:#fff;margin:8px 0 4px;text-shadow:1px 1px 0 #000}
+.hsub{font:clamp(20px,3vw,30px)/1.1 "Luckiest Guy",Impact,sans-serif;color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,2px 0 0 #000,0 2px 0 #000,-1px 1px 0 #000}
+.hbtns{display:grid;grid-template-columns:repeat(2,minmax(96px,124px));gap:6px;justify-content:center;margin-top:8px}
+.hbtns a{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf;color:#0000a8;font:bold 13px Tahoma,Arial,sans-serif;text-decoration:none;padding:6px 4px;text-align:center}
+.hbtns a:hover{color:#c00000}.hbtns a:active{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px grey,inset -2px -2px #dfdfdf}
+.hbtns a.wide{grid-column:1/-1}
+@media(max-width:640px){body.th-classic .hero{grid-template-columns:1fr}.hero .hpfp{margin:0 auto;width:110px;height:110px}body.th-classic #toplogo{font-size:34px}}
+body.th-classic #cultbtn{display:block;width:100%;margin:8px 0 4px;padding:10px 6px;height:auto;font:clamp(20px,3vw,28px)/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:1px;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,2px 0 0 #000,0 2px 0 #000;background:linear-gradient(90deg,#6dff1a,#d9ff1a 30%,#ffb01a 62%,#ff1a1a);box-shadow:inset -2px -2px #0a0a0a,inset 2px 2px #fff,3px 3px 0 #000;border:0;cursor:pointer;transition:filter .15s}
+body.th-classic #cultbtn:hover{filter:brightness(1.1) saturate(1.2)}body.th-classic #cultbtn:active{box-shadow:inset 2px 2px #0a0a0a,inset -2px -2px #fff;transform:translate(1px,1px)}
+body.th-classic .ticker{background:#000}body.th-classic .ticker div{font:19px/1.1 VT323,"Courier New",monospace;color:#25e625}
+body.th-classic #splash{background:radial-gradient(circle,#05210c,#000 70%)}
+body.th-classic #splash h2{font:clamp(44px,9vw,104px)/1 "Luckiest Guy",Impact,sans-serif}
+body.th-classic #splash p{font:18px/1.2 VT323,"Courier New",monospace;color:#25e625}
+body.th-classic #splash button{color:#6b0033;font:bold 18px Tahoma,Arial,sans-serif;padding:10px 26px}
+</style>
 <style id="galaxy-theme">
 /* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
 :root{--maroon:#800000;--ybg:#ffffee;--post:#f0e0d6;--postbd:#d9bfb7;--link:#34345c;--cy:#00e5ff;--mg:#ff2fa0;--vi:#7a3cff}
-body{background:#030010}
-.title-bar{background:linear-gradient(90deg,#14003a,#5b12b8,#ff2fa0,#00b8ff,#5b12b8,#14003a)!important;background-size:300% 100%!important;animation:neb 14s linear infinite}
+body.th-galaxy{background:#030010}
+body.th-galaxy .title-bar{background:linear-gradient(90deg,#14003a,#5b12b8,#ff2fa0,#00b8ff,#5b12b8,#14003a)!important;background-size:300% 100%!important;animation:neb 14s linear infinite}
 @keyframes neb{to{background-position:300% 0}}
-.title-bar-text{text-shadow:0 0 6px rgba(0,229,255,.9),1px 1px 0 #000}
-#mainwin,.pwin{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,0 0 0 1px var(--vi),0 0 26px rgba(0,229,255,.32),0 0 70px rgba(160,40,255,.25)}
-.pwin{animation:pop .28s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.9;opacity:0}}
-#mainwin,#mainwin>.window-body{background:var(--ybg)}
-#mainwin .window[role=tabpanel]{background:var(--post);box-shadow:inset 0 0 0 1px var(--postbd),inset 1px 1px #fff}
-#mainwin fieldset{border:1px solid var(--postbd);border-image:none;background:rgba(255,255,238,.6);border-radius:2px;transition:box-shadow .2s}
-#mainwin fieldset:hover{box-shadow:0 0 0 1px #c9a89c,0 2px 10px rgba(122,60,255,.15)}
-#mainwin legend{color:var(--maroon);font-weight:bold;font-family:Tahoma,Arial,sans-serif;background:var(--ybg);padding:0 4px}
-#tabs>li{background:#ead6ca}#tabs>li[aria-selected=true]{background:var(--post)}#tabs>li a{color:var(--maroon);font-weight:bold}
-#mainwin .links{background:#fff8f0}#mainwin .links a{color:var(--link)}#mainwin .links a:hover{color:#dd0000;background:var(--post)}
-#mainwin .links b,#mainwin .grp{color:var(--maroon)}
-button:not(:disabled){transition:box-shadow .15s,filter .15s}
-button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 9px rgba(0,229,255,.85)}
-button:not(:disabled):active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey,0 0 12px rgba(255,47,160,.95)}
-.title-bar-controls button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 6px #fff}
-.screen{animation:glow 6s ease-in-out infinite}
+body.th-galaxy .title-bar-text{text-shadow:0 0 6px rgba(0,229,255,.9),1px 1px 0 #000}
+body.th-galaxy #mainwin,body.th-galaxy .pwin{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,0 0 0 1px var(--vi),0 0 26px rgba(0,229,255,.32),0 0 70px rgba(160,40,255,.25)}
+body.th-galaxy .pwin{animation:pop .28s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.9;opacity:0}}
+body.th-galaxy #mainwin,body.th-galaxy #mainwin>.window-body{background:var(--ybg)}
+body.th-galaxy #mainwin .window[role=tabpanel]{background:var(--post);box-shadow:inset 0 0 0 1px var(--postbd),inset 1px 1px #fff}
+body.th-galaxy #mainwin fieldset{border:1px solid var(--postbd);border-image:none;background:rgba(255,255,238,.6);border-radius:2px;transition:box-shadow .2s}
+body.th-galaxy #mainwin fieldset:hover{box-shadow:0 0 0 1px #c9a89c,0 2px 10px rgba(122,60,255,.15)}
+body.th-galaxy #mainwin legend{color:var(--maroon);font-weight:bold;font-family:Tahoma,Arial,sans-serif;background:var(--ybg);padding:0 4px}
+body.th-galaxy #tabs>li{background:#ead6ca}body.th-galaxy #tabs>li[aria-selected=true]{background:var(--post)}body.th-galaxy #tabs>li a{color:var(--maroon);font-weight:bold}
+body.th-galaxy #mainwin .links{background:#fff8f0}body.th-galaxy #mainwin .links a{color:var(--link)}body.th-galaxy #mainwin .links a:hover{color:#dd0000;background:var(--post)}
+body.th-galaxy #mainwin .links b,body.th-galaxy #mainwin .grp{color:var(--maroon)}
+body.th-galaxy button:not(:disabled){transition:box-shadow .15s,filter .15s}
+body.th-galaxy button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 9px rgba(0,229,255,.85)}
+body.th-galaxy button:not(:disabled):active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey,0 0 12px rgba(255,47,160,.95)}
+body.th-galaxy .title-bar-controls button:not(:disabled):hover{box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf,0 0 6px #fff}
+body.th-galaxy .screen{animation:glow 6s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a,0 0 16px rgba(0,229,255,.35)}50%{box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a,0 0 22px rgba(255,47,160,.45)}}
-.ticker{background:#0a0020;color:#7cff6b;text-shadow:0 0 6px #7cff6b}
+body.th-galaxy .ticker{background:#0a0020;color:#7cff6b;text-shadow:0 0 6px #7cff6b}
 /* board header */
-.board{text-align:center;margin:2px 0 6px}
-.bnav{font-size:11px;color:#89a;text-align:left;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}
-.bnav a{color:var(--link);text-decoration:none;cursor:pointer}.bnav a:hover{color:#dd0000;text-shadow:0 0 6px rgba(255,47,160,.6)}
-#bban{display:block;margin:8px auto 2px;width:300px;max-width:100%;height:auto;aspect-ratio:3/1;border:1px solid #000;cursor:pointer;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ybg),0 0 0 3px var(--vi),0 0 18px rgba(0,229,255,.5);transition:transform .2s}
-#bban:hover{transform:scale(1.03) rotate(-.5deg)}
-.btitle{font:bold 28px Tahoma,Arial,sans-serif;letter-spacing:-1px;color:#af0a0f;position:relative;display:inline-block;margin:2px 0 0}
-.btitle::before,.btitle::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
-.btitle::before{color:var(--cy);animation:g1 5s steps(1) infinite}.btitle::after{color:var(--mg);animation:g2 5s steps(1) infinite}
+body.th-galaxy .board{text-align:center;margin:2px 0 6px}
+body.th-galaxy .bnav{font-size:11px;color:#89a;text-align:left;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}
+body.th-galaxy .bnav a{color:var(--link);text-decoration:none;cursor:pointer}body.th-galaxy .bnav a:hover{color:#dd0000;text-shadow:0 0 6px rgba(255,47,160,.6)}
+body.th-galaxy #bban{display:block;margin:8px auto 2px;width:300px;max-width:100%;height:auto;aspect-ratio:3/1;border:1px solid #000;cursor:pointer;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ybg),0 0 0 3px var(--vi),0 0 18px rgba(0,229,255,.5);transition:transform .2s}
+body.th-galaxy #bban:hover{transform:scale(1.03) rotate(-.5deg)}
+body.th-galaxy .btitle{font:bold 28px Tahoma,Arial,sans-serif;letter-spacing:-1px;color:#af0a0f;position:relative;display:inline-block;margin:2px 0 0}
+body.th-galaxy .btitle::before,body.th-galaxy .btitle::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+body.th-galaxy .btitle::before{color:var(--cy);animation:g1 5s steps(1) infinite}body.th-galaxy .btitle::after{color:var(--mg);animation:g2 5s steps(1) infinite}
 @keyframes g1{0%,92%,100%{opacity:0;transform:none}93%{opacity:.8;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}96%{opacity:.8;transform:translate(2px,-1px);clip-path:inset(45% 0 0 0)}}
 @keyframes g2{0%,92%,100%{opacity:0;transform:none}94%{opacity:.8;transform:translate(3px,0);clip-path:inset(30% 0 30% 0)}97%{opacity:.8;transform:translate(-2px,1px);clip-path:inset(0 0 70% 0)}}
-.bglyph{font-size:12px;color:#7a3cff;letter-spacing:3px;margin-top:1px;text-shadow:0 0 6px rgba(122,60,255,.45)}
-.bsub{font-size:11px;color:#555;margin:2px 0}
-.board hr{border:0;border-top:1px solid #b7c5d9;margin:6px 0 0}
-.modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+body.th-galaxy .bglyph{font-size:12px;color:#7a3cff;letter-spacing:3px;margin-top:1px;text-shadow:0 0 6px rgba(122,60,255,.45)}
+body.th-galaxy .bsub{font-size:11px;color:#555;margin:2px 0}
+body.th-galaxy .board hr{border:0;border-top:1px solid #b7c5d9;margin:6px 0 0}
+body.th-galaxy .modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 /* tools */
-#brl,#xen,#pic{left:calc(50% - 340px);top:34px;width:680px;z-index:6}
-.tnote{margin:0 0 6px;font-size:11px}.tctl{display:grid;gap:5px;align-content:start;font-size:11px}
-#brlout{width:100%;min-height:330px;resize:vertical;background:#05010f;color:#e9fbff;font:11px/1.08 "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",monospace;white-space:pre;overflow:auto;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,0 0 14px rgba(0,229,255,.25) inset;padding:6px}
-#xenlist{display:grid;gap:3px;max-height:360px;overflow:auto;margin-top:6px}
-.xrow{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:5px;align-items:center;background:var(--post);border:1px solid var(--postbd);padding:3px 4px;font-size:11px}
-.xrow:hover{background:#f7ebe4;box-shadow:0 0 0 1px var(--vi)}.xrow .xn{color:var(--maroon);font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.xrow output{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"Segoe UI Symbol","Segoe UI","DejaVu Sans",sans-serif}
-.xrow button{min-width:0;padding:0 8px;height:22px;font-size:11px}
-@media(max-width:640px){.xrow{grid-template-columns:minmax(0,1fr) auto auto}.xrow .xn{grid-column:1/-1}}
-#xenin{width:100%;min-height:44px;font-size:14px}
-#startmenu .side{background:linear-gradient(#14003a,#7a1fb8,#ff2fa0)}
-#startmenu li button:hover,#startmenu li a:hover,#ctx button:hover,#ctx button:focus-visible{background:linear-gradient(90deg,#3b0a8a,#7a1fb8)}
-#splash{background:radial-gradient(circle at 50% 42%,#2a0a5e,#05010f 66%);color:#00e5ff}
-#splash::before{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#9ff6ff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#ffb3f0,transparent),radial-gradient(1px 1px at 85% 15%,#fff,transparent);background-size:180px 180px;animation:warp 3s linear infinite;pointer-events:none}
+body.th-galaxy #brl,body.th-galaxy #xen,body.th-galaxy #pic{left:calc(50% - 340px);top:34px;width:680px;z-index:6}
+body.th-galaxy .tnote{margin:0 0 6px;font-size:11px}body.th-galaxy .tctl{display:grid;gap:5px;align-content:start;font-size:11px}
+body.th-galaxy #brlout{width:100%;min-height:330px;resize:vertical;background:#05010f;color:#e9fbff;font:11px/1.08 "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",monospace;white-space:pre;overflow:auto;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,0 0 14px rgba(0,229,255,.25) inset;padding:6px}
+body.th-galaxy #xenlist{display:grid;gap:3px;max-height:360px;overflow:auto;margin-top:6px}
+body.th-galaxy .xrow{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:5px;align-items:center;background:var(--post);border:1px solid var(--postbd);padding:3px 4px;font-size:11px}
+body.th-galaxy .xrow:hover{background:#f7ebe4;box-shadow:0 0 0 1px var(--vi)}body.th-galaxy .xrow .xn{color:var(--maroon);font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.th-galaxy .xrow output{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"Segoe UI Symbol","Segoe UI","DejaVu Sans",sans-serif}
+body.th-galaxy .xrow button{min-width:0;padding:0 8px;height:22px;font-size:11px}
+@media(max-width:640px){body.th-galaxy .xrow{grid-template-columns:minmax(0,1fr) auto auto}body.th-galaxy .xrow .xn{grid-column:1/-1}}
+body.th-galaxy #xenin{width:100%;min-height:44px;font-size:14px}
+body.th-galaxy #startmenu .side{background:linear-gradient(#14003a,#7a1fb8,#ff2fa0)}
+body.th-galaxy #startmenu li button:hover,body.th-galaxy #startmenu li a:hover,body.th-galaxy #ctx button:hover,body.th-galaxy #ctx button:focus-visible{background:linear-gradient(90deg,#3b0a8a,#7a1fb8)}
+body.th-galaxy #splash{background:radial-gradient(circle at 50% 42%,#2a0a5e,#05010f 66%);color:#00e5ff}
+body.th-galaxy #splash::before{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#9ff6ff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#ffb3f0,transparent),radial-gradient(1px 1px at 85% 15%,#fff,transparent);background-size:180px 180px;animation:warp 3s linear infinite;pointer-events:none}
 @keyframes warp{from{transform:scale(1)}to{transform:scale(1.6);opacity:.4}}
-#splash>div{position:relative}
-#splash .bar{border-color:#00e5ff}#splash .bar i{background:repeating-linear-gradient(90deg,#00e5ff 0 10px,#7a3cff 10px 12px)}
-#mascot .bubble{background:#f0e0d6;border-color:var(--maroon)}
-.float{filter:drop-shadow(0 0 8px rgba(0,229,255,.7))}
+body.th-galaxy #splash>div{position:relative}
+body.th-galaxy #splash .bar{border-color:#00e5ff}body.th-galaxy #splash .bar i{background:repeating-linear-gradient(90deg,#00e5ff 0 10px,#7a3cff 10px 12px)}
+body.th-galaxy #mascot .bubble{background:#f0e0d6;border-color:var(--maroon)}
+body.th-galaxy .float{filter:drop-shadow(0 0 8px rgba(0,229,255,.7))}
 </style>
 <script>
 {
@@ -1193,7 +1229,7 @@ $('out').addEventListener('contextmenu',e=>{e.preventDefault();const k=hit(toB(e
 // ---------- desktop wallpaper ----------
 function wall(m){S.wall=m;keep();const b=document.body;b.classList.remove('wall-teal','wall-holy','wall-heaven');b.style.background='';if(m==='teal')b.classList.add('wall-teal');if(m==='holy'||m==='heaven'){b.classList.add('wall-'+m);const cv=background(1600,800,m==='holy'?'stained':'heaven');b.style.background=`#000 url(${cv.toDataURL('image/jpeg',.85)}) center/cover fixed`}}
 document.addEventListener('contextmenu',e=>{if(e.defaultPrevented||e.target.closest('.window,#taskbar,#ctx,a,input,textarea')||innerWidth<900)return;e.preventDefault();const ck=m=>(S.wall||'galaxy')===m?'✓ ':'   ';
- menu(e.clientX,e.clientY,[['🔄 Refresh (new banner)',()=>$('gen').click()],['✝ Holy mode',holyMode],['🛸 Alien mode',alienMode],'-',[ck('galaxy')+'Wallpaper: Galaxy',()=>wall('galaxy')],[ck('matrix')+'Wallpaper: Matrix rain',()=>wall('matrix')],[ck('teal')+'Wallpaper: Teal 98',()=>wall('teal')],[ck('holy')+'Wallpaper: Stained glass',()=>wall('holy')],[ck('heaven')+'Wallpaper: Heaven',()=>wall('heaven')],'-',['📻 '+BRAND.fm,()=>show('fm',true)],['📈 Live prices',()=>show('prices',true)],['🪟 Banner maker window',()=>show('main',true)],'-',['💡 Help',()=>tip()]])});
+ menu(e.clientX,e.clientY,[['🔄 Refresh (new banner)',()=>$('gen').click()],['✝ Holy mode',holyMode],['🛸 Alien mode',alienMode],'-',[((S.theme||'classic')==='classic'?'✓ ':'   ')+'Theme: Retardio Classic',()=>setTheme('classic')],[(S.theme==='galaxy'?'✓ ':'   ')+'Theme: Galaxy /rb/',()=>setTheme('galaxy')],'-',[ck('galaxy')+'Wallpaper: Galaxy',()=>wall('galaxy')],[ck('matrix')+'Wallpaper: Matrix rain',()=>wall('matrix')],[ck('teal')+'Wallpaper: Teal 98',()=>wall('teal')],[ck('holy')+'Wallpaper: Stained glass',()=>wall('holy')],[ck('heaven')+'Wallpaper: Heaven',()=>wall('heaven')],'-',['📻 '+BRAND.fm,()=>show('fm',true)],['📈 Live prices',()=>show('prices',true)],['🪟 Banner maker window',()=>show('main',true)],'-',['💡 Help',()=>tip()]])});
 // ---------- keyboard ----------
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName),k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
  if(mod&&!typing){if(k==='z'&&!e.shiftKey){e.preventDefault();undo();return}if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo();return}if(k==='d'){e.preventDefault();dupItem();return}}
@@ -1203,7 +1239,7 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
  if(e.key==='Escape'){select(null);CTX.classList.remove('on');return}
  if(SEL&&(e.key==='['||e.key===']')){e.preventDefault();setRot(SEL,getRot(SEL)+(e.key===']'?1:-1)*Math.PI/36);queue();return}
  if(SEL&&(e.key==='+'||e.key==='='||e.key==='-')){e.preventDefault();setScale(SEL,getScale(SEL)*(e.key==='-'?1/1.06:1.06));queue();return}
- if(k==='g'){e.preventDefault();$('gen').click()}else if(k==='z'){e.preventDefault();undo()}else if(k==='d'){e.preventDefault();$('dl').click()}else if(k==='m'){e.preventDefault();window.__fmToggle&&window.__fmToggle()}else if(k==='h'){e.preventDefault();holyMode()}else if(k==='a'){e.preventDefault();alienMode()}else if(k==='p'){e.preventDefault();artMode()}});
+ if(k==='g'){e.preventDefault();$('gen').click()}else if(k==='z'){e.preventDefault();undo()}else if(k==='d'){e.preventDefault();$('dl').click()}else if(k==='m'){e.preventDefault();window.__fmToggle&&window.__fmToggle()}else if(k==='h'){e.preventDefault();holyMode()}else if(k==='a'){e.preventDefault();alienMode()}else if(k==='p'){e.preventDefault();artMode()}else if(k==='t'){e.preventDefault();setTheme(S.theme==='galaxy'?'classic':'galaxy')}});
 // ---------- text tab ----------
 const TXD=JSON.parse(JSON.stringify(DEF.tx));
 function autoCol(k){const K=CARDS[S.card]||CARDS.blue;return toHex({col:K.txt,green:K.green,name:K.name,bcol:K.bg,bd:K.bd}[k]||'#000000')}
@@ -1261,9 +1297,9 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(RM){for(let i=0;i<60;i++)(S.wall==='matrix'?matrix:()=>galaxy(1))()}else requestAnimationFrame(loop);
  document.addEventListener('click',e=>{if((e.target===document.body||e.target===document.documentElement||e.target===cv)&&window.__ufoHit(e.clientX,e.clientY)){ufo.v=14;alienMode();$('st1').textContent='🛸 You caught the UFO — Alien mode!'}})}
 // floating icons (your NFTs + little icons) — click one to generate
-{const icons=['🛸','👽','🪐','☄️','💾'],F=[];
+{const icons=[],F=[];
  const make=(html)=>{const d=document.createElement('div');d.className='float';d.innerHTML=html;d.title='click me';d.onclick=()=>{$('gen').click()};document.body.appendChild(d);const o={d,x:Math.random()*(innerWidth-50),y:Math.random()*(innerHeight-90),vx:(Math.random()<.5?-1:1)*(.6+Math.random()),vy:(Math.random()<.5?-1:1)*(.6+Math.random())};F.push(o);return o};
- icons.forEach(i=>make(i));
+ window.__themeFloats=list=>{F.filter(o=>o.th).forEach(o=>{o.d.remove();F.splice(F.indexOf(o),1)});list.forEach(i=>{const o=make(i);o.th=1})};
  window.__nftFloats=()=>{F.filter(o=>o.nft).forEach(o=>{o.d.remove();F.splice(F.indexOf(o),1)});IMGS.filter(Boolean).forEach(im=>{const t=document.createElement('canvas');t.width=t.height=88;cover(t.getContext('2d'),im,0,0,88,88);const o=make(`<img alt="" src="${t.toDataURL()}">`);o.nft=1})};
  if(!RM){const tick=()=>{F.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>innerWidth-46)o.vx*=-1;if(o.y<0||o.y>innerHeight-92)o.vy*=-1;o.d.style.transform=`translate(${o.x}px,${o.y}px)`});requestAnimationFrame(tick)};tick()}}
 const _setImg=setImg;setImg=function(i,src){_setImg(i,src);setTimeout(()=>window.__nftFloats&&window.__nftFloats(),600)};
@@ -1286,7 +1322,7 @@ const clk=()=>{const d=new Date();$('clock').textContent=`${pad(d.getHours())}:$
 // ticker
 $('tick').textContent=('★ '+BRAND.name+' ★ '+POOL.slice(0,24).join(' ★ ')+' ★ retardio cousins classic ★ milady ★ remilio ★ never log off ★ ').toUpperCase();
 // mascot tips
-const TIPS=['Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
+const TIPS=['Press T to switch between the Retardio Classic and Galaxy themes.','Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
 let tipT=0;function tip(){$('mtext').textContent=TIPS[tipT++%TIPS.length];$('mascot').classList.add('on');snd('drop')}
 $('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(innerWidth>=900&&!$('mascot').classList.contains('on'))tip()},45000);
 // live prices
@@ -1463,7 +1499,7 @@ const pickFile=(inp,cb)=>{inp.onchange=e=>{const f=e.target.files[0];if(!f)retur
 // ===== tool buttons, board nav, start menu =====
 const TOOLOPEN={brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.tool;snd('drop');$('startmenu').classList.remove('open');
- if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
+ if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='theme')setTheme(S.theme==='galaxy'?'classic':'galaxy');else if(k==='classic')setTheme('classic');else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
 // board banner (like the rotating banners on top of a board): a fresh mini art piece, click for another
 {const bb=$('bban'),bx=bb.getContext('2d'),KEYS=['picasso','bluep','guernica','kandinsky','mondrian','swirl','nebula','alienworld','warp','rosep'];let k=0;
  const paint=()=>{const key=KEYS[k++%KEYS.length];bx.imageSmoothingEnabled=false;bx.drawImage(background(600,200,key),0,0,300,100);bx.fillStyle='rgba(0,0,0,.45)';bx.fillRect(0,72,300,28);bx.fillStyle='#fff';bx.font='bold 17px Tahoma, Arial';bx.textAlign='center';bx.fillText('/rb/ — '+(BGS.find(b=>b[0]===key)||['',''])[1].replace(/^\S+\s/,''),150,92)};
@@ -1471,6 +1507,17 @@ document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e
 
 // ===== brand name in one place =====
 document.querySelectorAll('[data-brand]').forEach(el=>{const k=el.dataset.brand;el.textContent=k==='name'?BRAND.name:k==='sub'?BRAND.sub:k==='fm'?BRAND.fm:BRAND.short});document.title=BRAND.name;
+
+// ===== themes: Retardio Classic (default) or Galaxy /rb/ =====
+const RBW=['#ff3b30','#ff9500','#ffd60a','#34c759','#2f6bff','#ff3b30','#ff9500','#ffd60a'];
+const rbw=(t,off=0)=>[...t].map((ch,i)=>ch===' '?' ':`<span style="color:${RBW[(i+off)%RBW.length]}">${ch.replace(/</g,'&lt;')}</span>`).join('');
+function setTheme(t,quiet){S.theme=t;document.body.classList.toggle('th-classic',t==='classic');document.body.classList.toggle('th-galaxy',t==='galaxy');
+ if(!quiet){wall(t==='classic'?'matrix':'galaxy');snd('drop');$('st1').textContent=t==='classic'?'🖥️ Theme: Retardio Classic':'🌌 Theme: Galaxy /rb/'}
+ window.__themeFloats&&window.__themeFloats(t==='classic'?['💊','🤡','🎰','💊','💾']:['🛸','👽','🪐','☄️','💾']);try{keep()}catch(e){}}
+{$('toplogo').innerHTML=rbw('RB');$('hlogo').innerHTML=rbw(BRAND.short)+'<span class="l2">'+rbw('BANNERS',3)+'</span>';
+ $('cultbtn').onclick=()=>{$('gen').click();$('out').scrollIntoView({behavior:'smooth',block:'center'})};
+ const hp=$('hpfp'),hx=hp.getContext('2d');let lastId=-1;const drawP=()=>{const im=IMGS.find(Boolean),id=im?im._id:0;if(id===lastId)return;lastId=id;hx.fillStyle='#111';hx.fillRect(0,0,280,280);if(im)cover(hx,im,0,0,280,280);else{hx.font='120px serif';hx.textAlign='center';hx.fillText('🤡',140,185)}};drawP();setInterval(drawP,800);hp.onclick=()=>$('gen').click();
+ if(!S.th2){S.th2=1;S.theme='classic';S.wall='matrix'}setTheme(S.theme||'classic',true);if(S.wall&&S.wall!=='matrix')wall(S.wall);else wall('matrix')}
 }
 </script>
 </body>
