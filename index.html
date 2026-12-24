@@ -83,6 +83,18 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 </style>
 </head>
 <body class="th-classic">
+<div id="v2app">
+<div id="v2top"><div id="v2logo" class="rbw" title="New banner"></div>
+<div class="v2well" id="v2prices" aria-label="Live prices"></div>
+<div class="v2well" id="v2fm" aria-label="Retardio FM"><button type="button" id="v2prev2" title="Previous song">⏮</button><button type="button" id="v2play" title="Play / pause">►</button><button type="button" id="v2next2" title="Next song">⏭</button><span id="v2fmnow"></span></div>
+<span class="v2sp"></span>
+<div id="v2links"><button type="button">🔗 Links ▾</button><div id="v2linkmenu"></div></div>
+<button id="v2theme" type="button" title="Switch theme (T)">🎨 Theme</button><button id="v2old" type="button" title="Go back to the old layout">Old layout</button></div>
+<div id="v2main"><nav id="v2rail" aria-label="Steps"></nav>
+<section class="v2win" id="v2stage"><div class="title-bar"><div class="title-bar-text">🖼️ banner.png — 1500×500 preview</div></div><div class="body" id="v2sbody"></div><div id="v2nftbar" class="body" style="padding-top:0"><b>Your NFTs:</b><span id="v2nfts"></span></div></section>
+<aside class="v2win" id="v2panel"><div class="title-bar"><div class="title-bar-text" id="v2wtitle">Step</div></div><div class="body"><h2 id="v2ptitle"></h2><p id="v2psub"></p><div id="v2pbody"></div><div id="v2pnav"></div></div></aside>
+</div></div>
+
 <style>
 .win{max-width:1280px;margin:0 auto}
 .title-bar{background:linear-gradient(90deg,#000080,#1084d0)}
@@ -364,7 +376,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
 <svg viewBox="0 -8 80 98" aria-hidden="true"><path d="M30 8 l-7 -12 M50 8 l7 -12" stroke="#000" stroke-width="3"/><circle cx="23" cy="-4" r="3.5" fill="#ff2fa0" stroke="#000"/><circle cx="57" cy="-4" r="3.5" fill="#00e5ff" stroke="#000"/><rect x="24" y="70" width="32" height="18" rx="7" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="40" cy="38" rx="30" ry="34" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="27" cy="41" rx="9" ry="15" transform="rotate(-25 27 41)" fill="#000"/><ellipse cx="53" cy="41" rx="9" ry="15" transform="rotate(25 53 41)" fill="#000"/><circle cx="24" cy="35" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/><path d="M33 60 q7 5 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
 <div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>∞</b></div><ul>
-<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="ubx">📇 Userbox Banners</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
+<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="ubx">📇 Userbox Banners</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="layout">🔁 Switch layout (v1 / v2)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
 <li><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">📈 $RETARDIO chart</a></li><li><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT chart</a></li></ul></div></div>
 <div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button><button type="button" data-task="ubx">📇 Userbox</button><button type="button" data-task="pic">🎨 Picasso</button><button type="button" data-task="brl">⠿ Braille</button><button type="button" data-task="xen">👽 Alien Text</button></div><div id="clock"></div></div>
@@ -450,6 +462,75 @@ body.th-classic #cultbtn{margin:6px 0 2px}
 .tcard .ti{font-size:30px;text-align:center}.tcard b{font-size:13px}.tcard p{margin:2px 0 0;font-size:11px;color:#444}
 .tcard button{font-weight:bold}
 #taskbar button[data-task].off{display:none}
+</style>
+<style id="v2-css">
+/* ===== RETARDIO BANNERS v2 — one-screen editor: top bar · step rail · big preview · one panel ===== */
+#v2app{display:none}
+body.v2{padding:0!important;overflow-x:hidden}
+body.v2 #v2app{display:block;position:relative;z-index:2;min-height:100vh;padding:0 0 40px}
+body.v2 #mainwin,body.v2 #toplogo,body.v2 .float,body.v2 #mascot,body.v2 #prices,body.v2 #fm{display:none!important}
+/* top bar */
+#v2top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:#c0c0c0;box-shadow:inset 0 -1px #808080,inset 0 1px #fff,0 2px 0 #000}
+#v2logo{font:28px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:1px;white-space:nowrap;cursor:pointer;margin-right:2px}
+#v2logo .v{font:bold 11px Tahoma,Arial;color:#fff;background:#000080;padding:2px 5px;margin-left:6px;vertical-align:middle;letter-spacing:0;-webkit-text-stroke:0;text-shadow:none}
+.v2well{display:flex;align-items:center;gap:6px;padding:3px 8px;background:#000;color:#25e625;font:15px/1 VT323,"Courier New",monospace;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;min-height:28px;min-width:0}
+#v2prices{flex:0 1 auto;overflow:hidden;white-space:nowrap}
+#v2prices a{color:#25e625;text-decoration:none;margin-right:10px}#v2prices a:hover{color:#fff}
+#v2prices .dn{color:#ff5050}#v2prices .up{color:#25e625}
+#v2fm{flex:1 1 220px;max-width:420px}
+#v2fm button{min-width:0;height:22px;padding:0 7px;font-size:11px}
+#v2fmnow{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:60px}
+#v2links{position:relative}
+#v2links>button{font-weight:bold}
+#v2linkmenu{display:none;position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#c0c0c0;padding:6px;width:260px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,4px 4px 0 rgba(0,0,0,.5)}
+#v2links.open #v2linkmenu{display:grid;gap:6px}
+#v2linkmenu div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px}
+#v2linkmenu b{width:100%;color:#000080}
+#v2linkmenu a{background:#fff;color:#0000a8;padding:3px 7px;text-decoration:none;font-weight:bold;box-shadow:inset 1px 1px #808080,inset -1px -1px #dfdfdf}
+#v2linkmenu a:hover{color:#c00000}
+.v2sp{flex:1}
+/* main grid */
+#v2main{display:grid;grid-template-columns:92px minmax(0,1fr) 410px;gap:12px;padding:12px;max-width:1700px;margin:0 auto;align-items:start}
+#v2rail{position:sticky;top:58px;display:grid;gap:6px;background:#c0c0c0;padding:6px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,4px 4px 0 rgba(0,0,0,.5)}
+#v2rail button{display:grid;justify-items:center;gap:2px;height:auto;min-width:0;padding:8px 2px 6px;font-size:11px;line-height:1.1}
+#v2rail button i{font-style:normal;font-size:22px;line-height:1}
+#v2rail button[aria-current=true]{background:#000080;color:#fff;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff,inset 2px 2px grey}
+#v2rail .n{font-size:9px;opacity:.7}
+.v2win{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff,4px 4px 0 rgba(0,0,0,.5);padding:3px;min-width:0}
+.v2win>.title-bar{margin-bottom:6px}
+.v2win>.body{padding:4px 8px 10px}
+#v2stage{position:sticky;top:58px}
+#v2stage .screen{margin:0}
+#v2stage .tip{margin:6px 0 4px}
+#v2stage #cultbtn{display:block!important;width:100%;margin:6px 0;padding:12px 6px;height:auto;font:clamp(20px,2.4vw,30px)/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:1px;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,2px 0 0 #000,0 2px 0 #000;background:linear-gradient(90deg,#6dff1a,#d9ff1a 30%,#ffb01a 62%,#ff1a1a);box-shadow:inset -2px -2px #0a0a0a,inset 2px 2px #fff,3px 3px 0 #000;border:0;cursor:pointer}
+#v2stage #cultbtn:active{box-shadow:inset 2px 2px #0a0a0a,inset -2px -2px #fff;transform:translate(1px,1px)}
+#v2stage .actbar{margin:4px 0 0}
+#v2stage .actbar #gen{display:none}
+#v2nftbar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;flex-wrap:wrap}
+#v2nftbar canvas{width:44px;height:44px;box-shadow:inset 1px 1px #808080,0 0 0 1px #000;background:#111;cursor:pointer}
+#v2panel .tabp{display:grid;grid-template-columns:minmax(0,1fr)!important;padding:0;gap:10px}
+#v2panel .tabp[hidden]{display:none!important}
+#v2panel .window[role=tabpanel]{box-shadow:none;background:transparent;padding:0;margin:0}
+#v2panel fieldset{margin:0}
+#v2panel .msg{margin-top:4px}
+#v2ptitle{font:20px/1.1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.5px;margin:2px 0 2px}
+#v2psub{font-size:11px;color:#333;margin:0 0 10px}
+#v2pnav{display:flex;justify-content:space-between;margin-top:12px;gap:6px}
+#v2pnav button{font-weight:bold}
+#v2panel{max-height:calc(100vh - 74px);overflow:auto;position:sticky;top:58px}
+#tabs.v2hide{display:none!important}
+/* smaller screens */
+@media(max-width:1180px){#v2main{grid-template-columns:minmax(0,1fr) 380px}#v2rail{grid-column:1/-1;position:static;grid-auto-flow:column;grid-auto-columns:1fr}#v2rail button{padding:6px 2px}#v2stage,#v2panel{position:static;max-height:none}}
+@media(max-width:860px){#v2main{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}
+ #v2rail{position:fixed;left:0;right:0;top:auto;bottom:36px;height:auto;align-items:stretch;z-index:25;gap:2px;padding:4px;box-shadow:inset 0 1px #fff,0 -2px 0 #000}#v2rail .n{display:none}#v2rail button{font-size:10px;padding:4px 1px}#v2rail button i{font-size:18px}
+ body.v2 #v2app{padding-bottom:120px}#v2stage{position:sticky;top:44px;z-index:5}#v2stage .tip,#v2nftbar{display:none}#v2stage #cultbtn{padding:8px;font-size:20px}
+ #v2fm{order:5;flex-basis:100%;max-width:none}#v2logo{font-size:22px}#v2top{gap:6px;padding:5px 8px;position:relative}#v2top>button{height:24px;padding:0 6px;font-size:11px;min-width:0}#v2old{display:none}#v2stage{top:0!important}}
+@media(max-width:520px){#v2prices{display:none}#v2stage .actbar .ag:nth-child(2){display:none}}
+/* galaxy theme accents */
+body.v2.th-galaxy #v2top .title-bar,body.v2.th-galaxy .v2win>.title-bar{background:linear-gradient(90deg,#14003a,#5b12b8,#ff2fa0,#00b8ff,#5b12b8,#14003a)!important;background-size:300% 100%!important;animation:neb 14s linear infinite}
+body.v2.th-galaxy #v2rail button[aria-current=true]{background:linear-gradient(#5b12b8,#ff2fa0)}
+#v2nfts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+body.v2 #taskbar [data-task=prices],body.v2 #taskbar [data-task=fm],body.v2 #taskbar [data-task=main]{display:none!important}
 </style>
 <style id="galaxy-theme">
 /* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
@@ -1640,7 +1721,7 @@ const pickFile=(inp,cb)=>{inp.onchange=e=>{const f=e.target.files[0];if(!f)retur
 // ===== tool buttons, board nav, start menu =====
 const TOOLOPEN={ubx:()=>window.__ubxOpen(),brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.tool;snd('drop');$('startmenu').classList.remove('open');
- if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='theme')setTheme(S.theme==='galaxy'?'classic':'galaxy');else if(k==='classic')setTheme('classic');else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
+ if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='layout')window.setLayout(S.layout==='v1'?'v2':'v1');else if(k==='theme')setTheme(S.theme==='galaxy'?'classic':'galaxy');else if(k==='classic')setTheme('classic');else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
 // board banner (like the rotating banners on top of a board): a fresh mini art piece, click for another
 {const bb=$('bban'),bx=bb.getContext('2d'),KEYS=['picasso','bluep','guernica','kandinsky','mondrian','swirl','nebula','alienworld','warp','rosep'];let k=0;
  const paint=()=>{const key=KEYS[k++%KEYS.length];bx.imageSmoothingEnabled=false;bx.drawImage(background(600,200,key),0,0,300,100);bx.fillStyle='rgba(0,0,0,.45)';bx.fillRect(0,72,300,28);bx.fillStyle='#fff';bx.font='bold 17px Tahoma, Arial';bx.textAlign='center';bx.fillText('/rb/ — '+(BGS.find(b=>b[0]===key)||['',''])[1].replace(/^\S+\s/,''),150,92)};
@@ -1659,6 +1740,39 @@ function setTheme(t,quiet){S.theme=t;document.body.classList.toggle('th-classic'
  $('cultbtn').onclick=()=>{$('gen').click();$('out').scrollIntoView({behavior:'smooth',block:'center'})};
  const hp=$('hpfp'),hx=hp.getContext('2d');let lastId=-1;const drawP=()=>{const im=IMGS.find(Boolean),id=im?im._id:0;if(id===lastId)return;lastId=id;hx.fillStyle='#111';hx.fillRect(0,0,280,280);if(im)cover(hx,im,0,0,280,280);else{hx.font='120px serif';hx.textAlign='center';hx.fillText('🤡',140,185)}};drawP();setInterval(drawP,800);hp.onclick=()=>$('gen').click();
  if(!S.th2){S.th2=1;S.theme='classic';S.wall='matrix'}setTheme(S.theme||'classic',true);if(S.wall&&S.wall!=='matrix')wall(S.wall);else wall('matrix')}
+
+// ===== v2 layout: build the one-screen editor from the existing parts (same engine, new setup) =====
+{const STEPS=[['post','🖼️','Your NFT','Pick your NFT by number, then write the post.'],['txt','🔤','Text','Font, colours and WordArt for the words on your banner.'],['bg','🌄','Background','Art, galaxy, holy paintings or your own picture.'],['stk','✨','Stickers','Click a sticker to add it, then drag it on the banner.'],['tools','🧰','Tools','Userbox banners, Picasso PFP, Braille art and more.'],['out','💾','Save','Size and download. 1500×500 is the X header size.']];
+ const app=$('v2app'),rail=$('v2rail'),panel=$('v2pbody'),stage=$('v2sbody');
+ rail.innerHTML=STEPS.map(([k,i,n],j)=>`<button type="button" data-v2="${k}"><i>${i}</i>${n}<span class="n">${j+1}/${STEPS.length}</span></button>`).join('');
+ // move the real parts in (all their buttons and handlers keep working)
+ const sc=document.querySelector('#mainwin .screen');stage.append(sc,$('tip'),$('cultbtn'),document.querySelector('#mainwin .actbar'));
+ const tp=document.querySelector('#mainwin .window[role=tabpanel]');panel.append(tp);$('tabs').classList.add('v2hide');
+ $('v2pnav').innerHTML='<button type="button" id="v2prev">◀ Back</button><button type="button" id="v2next">Next ▶</button>';
+ let cur='post';const go=k=>{cur=k;tab(k);const s=STEPS.find(x=>x[0]===k),j=STEPS.indexOf(s);$('v2ptitle').textContent=`${j+1}. ${s[2]}`;$('v2psub').textContent=s[3];$('v2wtitle').textContent=s[1]+' '+s[2];
+  rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v2===k));$('v2prev').disabled=j===0;$('v2next').textContent=j===STEPS.length-1?'🎲 New banner':'Next ▶';$('v2panel').scrollTop=0};
+ rail.onclick=e=>{const b=e.target.closest('[data-v2]');if(b){go(b.dataset.v2);snd('drop');if(innerWidth<860)$('v2panel').scrollIntoView({behavior:'smooth'})}};
+ $('v2prev').onclick=()=>{const j=STEPS.findIndex(s=>s[0]===cur);if(j>0)go(STEPS[j-1][0])};
+ $('v2next').onclick=()=>{const j=STEPS.findIndex(s=>s[0]===cur);if(j<STEPS.length-1)go(STEPS[j+1][0]);else $('gen').click()};
+ // keep other code that calls tab() in step with the rail
+ document.querySelectorAll('#tabs [data-t]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.t;if(k!==cur){cur=k;rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v2===k));const s=STEPS.find(x=>x[0]===k);if(s){$('v2ptitle').textContent=`${STEPS.indexOf(s)+1}. ${s[2]}`;$('v2psub').textContent=s[3];$('v2wtitle').textContent=s[1]+' '+s[2]}}}));
+ // logo, links, mini prices, mini radio
+ $('v2logo').innerHTML=rbw('RETARDIO')+' '+rbw('BANNERS',3)+'<span class="v">v2</span>';$('v2logo').onclick=()=>$('gen').click();
+ const hl=document.querySelector('.hlinks');if(hl)$('v2linkmenu').innerHTML=[...hl.children].map(d=>d.outerHTML).join('');
+ $('v2links').querySelector('button').onclick=e=>{e.stopPropagation();$('v2links').classList.toggle('open')};document.addEventListener('click',e=>{if(!e.target.closest('#v2links'))$('v2links').classList.remove('open')});
+ const pp=()=>{const rows=[...document.querySelectorAll('#plist .prow')];$('v2prices').innerHTML=rows.length?rows.map(r=>{const sp=r.querySelectorAll('span');return `<a href="${r.href}" target="_blank" rel="noopener noreferrer">${r.querySelector('b').textContent} ${sp[0]?sp[0].textContent:''} <span class="${sp[1]&&sp[1].className||''}">${sp[1]?sp[1].textContent:''}</span></a>`}).join(''):'📈 prices on the live site'};
+ new MutationObserver(pp).observe($('plist'),{childList:true,subtree:true});pp();
+ const fmS=()=>{$('v2fmnow').textContent=($('fmnow').textContent||'♪').replace(/\s+/g,' ').trim();$('v2play').textContent=/pause|❚❚|II/i.test($('fmplay').textContent)?'❚❚':'►'};
+ new MutationObserver(fmS).observe($('fmnow'),{childList:true,subtree:true,characterData:true});new MutationObserver(fmS).observe($('fmplay'),{childList:true,subtree:true,characterData:true});fmS();
+ $('v2play').onclick=()=>$('fmplay').click();$('v2prev2').onclick=()=>$('fmprev').click();$('v2next2').onclick=()=>$('fmnext').click();
+ // NFT strip under the preview: shows loaded NFTs, click jumps to step 1
+ const nb=$('v2nfts');let sig='';setInterval(()=>{const im=IMGS.filter(Boolean),k=im.map(i=>i._id).join(',');if(k===sig)return;sig=k;nb.innerHTML='';im.forEach(i=>{const c=document.createElement('canvas');c.width=c.height=88;cover(c.getContext('2d'),i,0,0,88,88);c.title='Change NFT';c.onclick=()=>go('post');nb.append(c)});if(!im.length)nb.innerHTML='<span>No NFT yet — go to step 1 and type your number.</span>'},700);
+ $('v2theme').onclick=()=>setTheme(S.theme==='galaxy'?'classic':'galaxy');
+ $('v2old').onclick=()=>setLayout(S.layout==='v1'?'v2':'v1');
+ window.setLayout=l=>{S.layout=l;try{keep()}catch(e){}location.reload()};
+ if(S.layout!=='v1'){document.body.classList.add('v2');go('post')}else{rail.remove();app.remove();$('tabs').classList.remove('v2hide');
+  // put moved parts back for v1
+  const mb=document.querySelector('#mainwin .window-body'),tabs=$('tabs');tabs.before(sc,$('tip'),$('cultbtn'),document.querySelector('.actbar'));tabs.after(tp)}}
 }
 </script>
 </body>
