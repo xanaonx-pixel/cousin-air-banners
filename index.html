@@ -102,9 +102,9 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
 <div class="hero"><canvas class="hpfp" id="hpfp" width="280" height="280" title="Your NFT — click for a new banner"></canvas>
 <div class="hmid"><div class="hlogo rbw" id="hlogo"></div><p class="htag">no rules. no mods. just cousins on the timeline.<br>banners for the solana blockchain.</p><div class="hsub">Banner World Order</div>
-<div class="hbtns"><a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Retardio Classic</a><a href="#" data-tool="gen">Generate</a><a href="#" data-tool="fm">Retardio FM</a><a href="#" data-tool="prices">Prices</a><a href="#" data-tool="pic" class="wide">🎨 Art tools</a></div></div></div>
+<div class="hbtns"><a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Retardio Classic</a><a href="#" data-tool="gen">Generate</a><a href="#" data-tool="fm">Retardio FM</a><a href="#" data-tool="prices">Prices</a><a href="#" data-tool="ubx">📇 Userbox</a><a href="#" data-tool="pic">🎨 Art tools</a></div></div></div>
 <div class="board">
-<div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="classic">classic</a>] [<a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
+<div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="classic">classic</a>] [<a href="#" data-tool="ubx">userbox</a> / <a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
 <canvas id="bban" width="300" height="100" aria-label="Board banner — click for another"></canvas>
 <div class="btitle" data-text="/rb/ - Retardio Banners">/rb/ - Retardio Banners</div>
 <div class="bglyph" aria-hidden="true">⟟ ⏃⋔ ⏃ ⌇⍜⎍⌰ ⎎⍀⍜⋔ ⏃⋏⍜⏁⊑⟒⍀ ☌⏃⌰⏃⌖⊬</div>
@@ -162,7 +162,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <fieldset><legend>Your NFTs (up to 4)</legend>
 <div id="slots" style="display:grid;gap:8px"></div>
 <div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button></div>
-<p class="sub" style="margin:0">🧰 Tools</p><div class="r"><button id="occbtn" type="button">✨ Occult PFP</button><button type="button" data-tool="pic">🎨 Picasso PFP</button><button type="button" data-tool="brl">⠿ Braille Art</button><button type="button" data-tool="xen">👽 Alien Text</button></div>
+<p class="sub" style="margin:0">🧰 Tools</p><div class="r"><button id="occbtn" type="button">✨ Occult PFP</button><button type="button" data-tool="ubx" style="font-weight:bold">📇 Userbox Banners</button><button type="button" data-tool="pic">🎨 Picasso PFP</button><button type="button" data-tool="brl">⠿ Braille Art</button><button type="button" data-tool="xen">👽 Alien Text</button></div>
 <div class="msg" id="msg"></div>
 <div id="cutpanel" style="display:none;gap:6px;padding:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">
 <p class="sub" style="margin:0">✂️ Cut-out &amp; blend into the banner</p>
@@ -297,6 +297,25 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="chk" id="occparts"><div class="field-row"><input type="checkbox" id="occ-hex" checked><label for="occ-hex">Star + planets</label></div><div class="field-row"><input type="checkbox" id="occ-eye" checked><label for="occ-eye">All-seeing eye</label></div><div class="field-row"><input type="checkbox" id="occ-tree" checked><label for="occ-tree">Tree of life</label></div><div class="field-row"><input type="checkbox" id="occ-halo" checked><label for="occ-halo">Halo rings</label></div><div class="field-row"><input type="checkbox" id="occ-text" checked><label for="occ-text">Secret writing</label></div><div class="field-row"><input type="checkbox" id="occ-grid" checked><label for="occ-grid">Grids</label></div></div>
 <button id="occgen" type="button">🎲 New layout</button><button id="occdl" type="button" style="font-weight:bold">💾 Download PNG</button>
 <p id="occmsg" style="margin:0;font-size:11px"></p></div></div></div></div>
+<div class="window pwin" id="ubx" style="display:none"><div class="title-bar"><div class="title-bar-text">📇 Userbox Banners.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="ubx"></button></div></div>
+<div class="window-body"><p class="tnote">"This user..." banners in the style of old wiki userboxes, with your NFT inside. 1500×500, ready for your X header. Press 🎲 for a random one.</p>
+<canvas id="ubxcv" width="1500" height="500" aria-label="Userbox banner preview"></canvas>
+<div id="ubxtraits" aria-label="Traits"></div>
+<div class="ubxgrid">
+<div class="f"><label for="ubxlay">Layout</label><select id="ubxlay"></select></div>
+<div class="f"><label for="ubxsty">Box style</label><select id="ubxsty"></select></div>
+<div class="f"><label for="ubxsch">Colours</label><select id="ubxsch"></select></div>
+<div class="f"><label for="ubxbd">Border</label><select id="ubxbd"><option value="thin">Thin</option><option value="thick">Thick</option><option value="double">Double</option><option value="dashed">Dashed</option><option value="none">None</option></select></div>
+<div class="f"><label for="ubxfont">Font</label><select id="ubxfont"></select></div>
+<div class="f"><label for="ubxbg">Background</label><select id="ubxbg"></select></div>
+</div>
+<div class="f" style="margin-top:6px"><label for="ubxtxt">Your own lines — one per box (leave empty for random "This user..." lines)</label><textarea id="ubxtxt" maxlength="600" placeholder="This user loves the cousins.&#10;This user is from Riyadh."></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px">
+<div class="field-row"><input type="checkbox" id="ubxnft" checked><label for="ubxnft">Put my NFT in the boxes</label></div>
+<div class="field-row"><input type="checkbox" id="ubxdim"><label for="ubxdim">Darken background</label></div>
+<div class="field-row"><input type="checkbox" id="ubxsig" checked><label for="ubxsig">Small site name</label></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button id="ubxrnd" type="button" style="font-weight:bold">🎲 Random banner</button><button id="ubxnew" type="button">🔀 New lines &amp; colours</button><button id="ubxdl" type="button" style="font-weight:bold">💾 Download PNG</button></div>
+<p id="ubxmsg" style="margin:4px 0 0;font-size:11px"></p></div></div>
 <div class="window pwin" id="brl" style="display:none"><div class="title-bar"><div class="title-bar-text">⠿ Braille Art.exe</div><div class="title-bar-controls"><button aria-label="Close" data-min="brl"></button></div></div>
 <div class="window-body"><p class="tnote">Turns your NFT (or any picture) into dot text. Copy it and paste it in a post on X.</p>
 <div class="occgrid"><textarea id="brlout" readonly spellcheck="false" aria-label="Braille art text"></textarea>
@@ -337,10 +356,10 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
 <svg viewBox="0 -8 80 98" aria-hidden="true"><path d="M30 8 l-7 -12 M50 8 l7 -12" stroke="#000" stroke-width="3"/><circle cx="23" cy="-4" r="3.5" fill="#ff2fa0" stroke="#000"/><circle cx="57" cy="-4" r="3.5" fill="#00e5ff" stroke="#000"/><rect x="24" y="70" width="32" height="18" rx="7" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="40" cy="38" rx="30" ry="34" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="27" cy="41" rx="9" ry="15" transform="rotate(-25 27 41)" fill="#000"/><ellipse cx="53" cy="41" rx="9" ry="15" transform="rotate(25 53 41)" fill="#000"/><circle cx="24" cy="35" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/><path d="M33 60 q7 5 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
 <div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>∞</b></div><ul>
-<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
+<li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="ubx">📇 Userbox Banners</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
 <li><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">📈 $RETARDIO chart</a></li><li><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">📈 $CULT chart</a></li></ul></div></div>
-<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button><button type="button" data-task="pic">🎨 Picasso</button><button type="button" data-task="brl">⠿ Braille</button><button type="button" data-task="xen">👽 Alien Text</button></div><div id="clock"></div></div>
+<div id="taskbar"><button id="startbtn" type="button" aria-expanded="false">🪟 Start</button><div id="tbtasks"><button type="button" data-task="main">✨ <span data-brand="name">retardio banners</span></button><button type="button" data-task="prices">📈 Prices</button><button type="button" data-task="fm">📻 <span data-brand="fm">Retardio FM</span></button><button type="button" data-task="occ">✨ Occult PFP</button><button type="button" data-task="ubx">📇 Userbox</button><button type="button" data-task="pic">🎨 Picasso</button><button type="button" data-task="brl">⠿ Braille</button><button type="button" data-task="xen">👽 Alien Text</button></div><div id="clock"></div></div>
 <div id="toplogo" class="rbw" aria-hidden="true"></div>
 <div id="splash"><div><h2 id="splt"></h2><p style="font:bold 18px Tahoma,Arial;color:#fff;margin:0 0 6px;letter-spacing:6px" data-brand="sub">BANNERS</p><p>no rules. no mods. just cousins on the timeline.</p><div class="bar"><i id="splbar"></i></div><button type="button" id="enter">► ENTER THE BANNER ORDER</button></div></div>
 <style id="classic-theme">
@@ -371,6 +390,28 @@ body.th-classic #splash{background:radial-gradient(circle,#05210c,#000 70%)}
 body.th-classic #splash h2{font:clamp(44px,9vw,104px)/1 "Luckiest Guy",Impact,sans-serif}
 body.th-classic #splash p{font:18px/1.2 VT323,"Courier New",monospace;color:#25e625}
 body.th-classic #splash button{color:#6b0033;font:bold 18px Tahoma,Arial,sans-serif;padding:10px 26px}
+</style>
+<style id="tools-css">
+/* tools */
+#brl,#xen,#pic,#ubx{left:calc(50% - 340px);top:34px;width:680px;z-index:6}
+.tnote{margin:0 0 6px;font-size:11px}.tctl{display:grid;gap:5px;align-content:start;font-size:11px}
+#brlout{width:100%;min-height:330px;resize:vertical;background:#05010f;color:#e9fbff;font:11px/1.08 "Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2",monospace;white-space:pre;overflow:auto;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,0 0 14px rgba(0,229,255,.25) inset;padding:6px}
+#xenlist{display:grid;gap:3px;max-height:360px;overflow:auto;margin-top:6px}
+.xrow{display:grid;grid-template-columns:130px minmax(0,1fr) auto auto;gap:5px;align-items:center;background:var(--post);border:1px solid var(--postbd);padding:3px 4px;font-size:11px}
+.xrow:hover{background:#f7ebe4;box-shadow:0 0 0 1px var(--vi)}.xrow .xn{color:var(--maroon);font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xrow output{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"Segoe UI Symbol","Segoe UI","DejaVu Sans",sans-serif}
+.xrow button{min-width:0;padding:0 8px;height:22px;font-size:11px}
+@media(max-width:640px){.xrow{grid-template-columns:minmax(0,1fr) auto auto}.xrow .xn{grid-column:1/-1}}
+#xenin{width:100%;min-height:44px;font-size:14px}
+
+#ubx{width:760px;left:calc(50% - 380px)}
+#ubxcv{width:100%;aspect-ratio:3/1;display:block;background:#000;box-shadow:inset 1px 1px #808080,0 0 0 1px #000}
+.ubxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;margin-top:6px;font-size:11px}
+@media(max-width:640px){.ubxgrid{grid-template-columns:1fr 1fr}}
+#ubxtxt{width:100%;min-height:52px;font-size:12px}
+#ubxtraits{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
+#ubxtraits span{background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #dfdfdf;padding:2px 6px;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ubxtraits b{display:block;font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.5px}
 </style>
 <style id="galaxy-theme">
 /* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
@@ -1304,7 +1345,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!RM){const tick=()=>{F.forEach(o=>{o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>innerWidth-46)o.vx*=-1;if(o.y<0||o.y>innerHeight-92)o.vy*=-1;o.d.style.transform=`translate(${o.x}px,${o.y}px)`});requestAnimationFrame(tick)};tick()}}
 const _setImg=setImg;setImg=function(i,src){_setImg(i,src);setTimeout(()=>window.__nftFloats&&window.__nftFloats(),600)};
 // draggable windows (desktop only)
-const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm'),occ:$('occ'),brl:$('brl'),xen:$('xen'),pic:$('pic')};let Z=5;
+const wins={main:$('mainwin'),prices:$('prices'),fm:$('fm'),occ:$('occ'),brl:$('brl'),xen:$('xen'),pic:$('pic'),ubx:$('ubx')};let Z=5;
 Object.entries(wins).forEach(([k,w])=>{const bar=w.querySelector('.title-bar');w.addEventListener('pointerdown',()=>{w.style.zIndex=++Z});
  bar.addEventListener('pointerdown',e=>{if(innerWidth<900||e.target.closest('button'))return;w.classList.add('drag');const r=w.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(w).transform),sx=e.clientX,sy=e.clientY;bar.setPointerCapture(e.pointerId);
   const mv=ev=>{w.style.transform=`translate(${m.e+ev.clientX-sx}px,${m.f+ev.clientY-sy}px)`},up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);snd('drop')};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
@@ -1322,7 +1363,7 @@ const clk=()=>{const d=new Date();$('clock').textContent=`${pad(d.getHours())}:$
 // ticker
 $('tick').textContent=('★ '+BRAND.name+' ★ '+POOL.slice(0,24).join(' ★ ')+' ★ retardio cousins classic ★ milady ★ remilio ★ never log off ★ ').toUpperCase();
 // mascot tips
-const TIPS=['Press T to switch between the Retardio Classic and Galaxy themes.','Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
+const TIPS=['New: Userbox Banners — "This user..." X headers with your NFT inside, like the old wiki userboxes.','Press T to switch between the Retardio Classic and Galaxy themes.','Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
 let tipT=0;function tip(){$('mtext').textContent=TIPS[tipT++%TIPS.length];$('mascot').classList.add('on');snd('drop')}
 $('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(innerWidth>=900&&!$('mascot').classList.contains('on'))tip()},45000);
 // live prices
@@ -1496,8 +1537,68 @@ const pickFile=(inp,cb)=>{inp.onchange=e=>{const f=e.target.files[0];if(!f)retur
  if(document.fonts)document.fonts.load('54px "Permanent Marker"').then(q2).catch(()=>{});
  window.__picOpen=()=>{show('pic',true);draw()}}
 
+// ===== 📇 Userbox Banners: "This user..." banners like the early-00's wiki userboxes, with your NFT inside =====
+{const UC=$('ubxcv'),ux=UC.getContext('2d'),W=1500,H=500;let seed=1+Math.floor(Math.random()*1e6),qd=0,LAST={};
+ const SCH={blue:{n:'Blue',id:'#6495ed',in:'#d6e4ff',bd:'#2f4fbf',t:'#000'},pink:{n:'Pink',id:'#ff69b4',in:'#ffd6e8',bd:'#c71585',t:'#000'},green:{n:'Green',id:'#2e9e2e',in:'#c9f7c9',bd:'#0b5d0b',t:'#000'},black:{n:'Black',id:'#000000',in:'#3a3a3a',bd:'#000000',t:'#ffffff'},gold:{n:'Gold',id:'#daa520',in:'#fff6c8',bd:'#a87a0b',t:'#000'},purple:{n:'Purple',id:'#7b1fa2',in:'#ece0ff',bd:'#4b0082',t:'#000'},red:{n:'Red',id:'#c0392b',in:'#ffd4d0',bd:'#7d0000',t:'#000'},orange:{n:'Orange',id:'#ff8c00',in:'#ffe6bf',bd:'#c25a00',t:'#000'},teal:{n:'Teal',id:'#008080',in:'#c4f1f1',bd:'#004f4f',t:'#000'},gray:{n:'Gray',id:'#7d7d7d',in:'#e3e3e3',bd:'#4d4d4d',t:'#000'},milk:{n:'Milk',id:'#ffffff',in:'#f7f7f7',bd:'#a0a0a0',t:'#000'},matrix:{n:'Matrix',id:'#00ff9c',in:'#001a10',bd:'#00c070',t:'#00ff9c'},vapor:{n:'Vapor',id:'#ff71ce',in:'#b967ff',bd:'#01cdfe',t:'#ffffff'},sky:{n:'Sky',id:'#87ceeb',in:'#e8fbff',bd:'#4682b4',t:'#000'},cocoa:{n:'Cocoa',id:'#8b4513',in:'#f5deb3',bd:'#5c2e0b',t:'#000'}};
+ const SK=Object.keys(SCH);
+ const STY={classic:'Classic wiki',rounded:'Rounded',win98:'Win98 window',glossy:'Glossy Y2K',pixel:'Pixel',myspace:'MySpace blurb',sticker:'Sticker'};
+ const LAY={single:'One big box',stack:'Stack of 3',pfp:'Big NFT + boxes',wall:'Userpage wall (12)',scatter:'Scattered stickers'};
+ const GLY=['🤡','💊','☕','🖤','♡','🌐','Ξ','◎','98','♪','✝','👁','🍓','💾','🕯️','⚠️','📟','🌙','🎀','☢️','🐸',':3','>_<','4am'];
+ const TXT=['This user is terminally online.','This user posts cousins at 4am.','This user has never read the whitepaper.','This user is not financial advice.','This user lives on the blockchain and pays no rent.','This user was here before the chart went vertical.','This user\'s bag is down bad but the vibes are up.','This user thinks 1998 had the best UI.','This user believes in the network spirituality.','This user owns zero regrets and one JPEG.','This user replies "gm" to everything.','This user is a certified floor sweeper.','This user has seen the candle and felt nothing.','This user prefers MSN over every app made since.','This user still has a Geocities in their heart.','This user is powered by energy drinks and copium.','This user will not be taking questions.','This user is from another galaxy.','This user hodls through the rapture.','This user is part of the Banner World Order.','This user ironically likes everything, sincerely.','This user has 47 tabs open right now.','This user collects cousins, not friends.','This user dithers in 256 colours.','This user\'s favourite font is Comic Sans and they are proud.','This user knows what the moderators did.','This user is a hypercitation of a hypercitation.','This user thinks the timeline is a group chat.','This user sleeps with the matrix rain on.','This user is the main character of the comment section.','This user is fluent in greentext.','This user believes the PFP chooses you.','This user was banned from 3 Discords this week.','This user has a Retardio and a dream.','This user sees angels in the order book.','This user wants you to know they are fine.','This user reads the lore so you don\'t have to.','This user is gentle, cursed and online.','This user does not fade the vibes.','This user\'s screen time is a war crime.','This user microwaves their coffee twice.','This user would like to speak to the floor manager.','This user is too pretty for this market.','This user deletes tweets but never sells.','This user\'s alarm is the Solana block time.','This user believes milady is a lifestyle.','This user writes poetry in commit messages.','This user is a lurker who finally posted.'];
+ const FONT=[['Tahoma','Tahoma (classic)'],['Verdana','Verdana'],['Arial','Arial'],['Georgia','Georgia'],['VT323','VT323 (pixel)'],['Comic Sans MS','Comic Sans'],['Times New Roman','Times']];
+ const fill=(id,o)=>{$(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${typeof v==='string'?v:v.n}</option>`).join('')};
+ fill('ubxlay',LAY);fill('ubxsty',STY);$('ubxsch').innerHTML='<option value="mix">🎨 Mix (every box different)</option>'+SK.map(k=>`<option value="${k}">${SCH[k].n}</option>`).join('');$('ubxfont').innerHTML=FONT.map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ $('ubxbg').innerHTML='<option value="main">Same as my banner</option>'+BGS.filter(b=>b[0]!=='upload').map(([k,n])=>`<option value="${k}">${n.replace(/</g,'&lt;')}</option>`).join('');
+ function wrap(c,t,mw){const words=t.split(/\s+/),L=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(c.measureText(n).width>mw&&cur){L.push(cur);cur=w}else cur=n}if(cur)L.push(cur);return L}
+ function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+ function box(c,x,y,w,h,o){const S2=SCH[o.sch],st=o.sty,bw=o.bd==='none'?0:o.bd==='thick'?Math.max(3,h*.05):o.bd==='double'?Math.max(2,h*.022):Math.max(2,h*.022),R=st==='rounded'||st==='glossy'||st==='myspace'?h*.16:0;
+  c.save();c.translate(x+w/2,y+h/2);if(st==='sticker'||o.rot)c.rotate(o.rot||((o.r||0)-.5)*.12);c.translate(-w/2,-h/2);
+  if(st==='sticker'){c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=h*.12;c.shadowOffsetY=h*.05;c.fillStyle='#fff';rr(c,-h*.06,-h*.06,w+h*.12,h+h*.12,h*.1);c.fill();c.shadowColor='transparent'}
+  if(st==='glossy'){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=h*.15;c.shadowOffsetY=h*.06}
+  let top=0;if(st==='win98'){top=h*.22;c.fillStyle='#c0c0c0';c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#000080');g.addColorStop(1,'#1084d0');c.fillStyle=g;c.fillRect(3,3,w-6,top-3);c.fillStyle='#fff';c.font=`bold ${top*.6}px Tahoma, Arial`;c.textBaseline='middle';c.fillText('userbox.exe',top*.4,3+(top-3)/2);c.fillStyle='#c0c0c0';c.fillRect(w-top-2,6,top-6,top-9);c.fillStyle='#000';c.font=`bold ${top*.5}px Tahoma`;c.textAlign='center';c.fillText('×',w-top/2-5,3+(top-3)/2);c.textAlign='left';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(0,h);c.lineTo(0,0);c.lineTo(w,0);c.stroke();c.strokeStyle='#0a0a0a';c.beginPath();c.moveTo(w,0);c.lineTo(w,h);c.lineTo(0,h);c.stroke();top+=4}
+  const bx=st==='win98'?4:0,bh=h-top-(st==='win98'?4:0),bwid=w-bx*2,idw=Math.min(bh,bwid*.4);
+  c.save();if(R){rr(c,bx,top,bwid,bh,R);c.clip()}
+  c.fillStyle=st==='myspace'?'#fff':S2.in;c.fillRect(bx,top,bwid,bh);c.fillStyle=S2.id;c.fillRect(bx,top,idw,bh);
+  if(o.img){c.save();c.beginPath();c.rect(bx,top,idw,bh);c.clip();cover(c,o.img,bx,top,idw,bh);c.restore()}
+  else{c.fillStyle=S2.t==='#ffffff'||S2.id==='#000000'?'#fff':'#000';const gs=o.glyph.length>2?bh*.34:bh*.62;c.font=`bold ${gs}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Tahoma,sans-serif`;c.textAlign='center';c.textBaseline='middle';if(S2.id==='#ffffff'||S2.id==='#00ff9c'||S2.id==='#87ceeb'||S2.id==='#daa520'||S2.id==='#ff8c00')c.fillStyle='#000';c.fillText(o.glyph,bx+idw/2,top+bh/2+bh*.03);c.textAlign='left'}
+  if(st==='glossy'){const g=c.createLinearGradient(0,top,0,top+bh);g.addColorStop(0,'rgba(255,255,255,.65)');g.addColorStop(.48,'rgba(255,255,255,.12)');g.addColorStop(.5,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(bx,top,bwid,bh)}
+  if(st==='myspace'){c.fillStyle=S2.id;c.fillRect(bx+idw,top,bwid-idw,bh*.24);c.fillStyle=S2.t==='#ffffff'||S2.id==='#000000'?'#fff':'#000';c.font=`bold ${bh*.15}px Verdana, Arial`;c.textBaseline='middle';c.fillText("anon's blurbs",bx+idw+bh*.12,top+bh*.12)}
+  // text
+  const pad=bh*.12,tx=bx+idw+pad,tw=bwid-idw-pad*2,ty=top+(st==='myspace'?bh*.26:0),th=bh-(st==='myspace'?bh*.3:0);let fs=bh*.24,lines;
+  const fam=o.font==='VT323'||st==='pixel'?'VT323, monospace':`"${o.font}", Tahoma, sans-serif`;if(st==='pixel')fs*=1.25;
+  for(;fs>8;fs*=.92){c.font=`${st==='pixel'?'':'bold '}${fs}px ${fam}`;lines=wrap(c,o.text,tw);if(lines.length*fs*1.15<=th*.9)break}
+  c.fillStyle=st==='myspace'?'#222':S2.t;c.textBaseline='middle';const y0=ty+th/2-(lines.length-1)*fs*1.15/2;lines.forEach((l,i)=>c.fillText(l,tx,y0+i*fs*1.15));
+  if(st==='myspace'){c.fillStyle='#1a9e1a';c.font=`bold ${bh*.11}px Verdana`;c.textAlign='right';c.fillText('● Online Now!',bx+bwid-bh*.08,top+bh-bh*.1);c.textAlign='left'}
+  c.restore();
+  if(bw&&st!=='win98'){c.strokeStyle=st==='myspace'?S2.id:S2.bd;c.lineWidth=bw;if(o.bd==='dashed'||st==='myspace')c.setLineDash([bw*3,bw*2]);
+   if(st==='pixel'){c.fillStyle=S2.bd;const p=Math.max(4,bw*1.6);for(let i=0;i<w;i+=p*2){c.fillRect(i,0,p,p);c.fillRect(i,h-p,p,p)}for(let i=0;i<h;i+=p*2){c.fillRect(0,i,p,p);c.fillRect(w-p,i,p,p)}}
+   else{rr(c,bx+bw/2,top+bw/2,bwid-bw,bh-bw,R);c.stroke();if(o.bd==='double'){rr(c,bx+bw*2.2,top+bw*2.2,bwid-bw*4.4,bh-bw*4.4,Math.max(0,R-bw*2));c.lineWidth=bw*.6;c.stroke()}}c.setLineDash([])}
+  c.restore()}
+ function draw(){const R=rng(seed),pick=a=>a[Math.floor(R()*a.length)],imgs=IMGS.filter(Boolean),lay=$('ubxlay').value,sch0=$('ubxsch').value,sty=$('ubxsty').value,bd=$('ubxbd').value,font=$('ubxfont').value;
+  const bgk=$('ubxbg').value;ux.setTransform(1,0,0,1,0,0);if(bgk==='main'&&BGC)ux.drawImage(BGC.c,0,0,W,H);else{ux.imageSmoothingEnabled=false;ux.drawImage(background(W/2,H/2,bgk==='main'?S.bgs:bgk),0,0,W,H);ux.imageSmoothingEnabled=true}
+  if($('ubxdim').checked){ux.fillStyle='rgba(0,0,0,.18)';ux.fillRect(0,0,W,H)}
+  const own=$('ubxtxt').value.split('\n').map(s=>s.trim()).filter(Boolean),txt=[...TXT].sort(()=>R()-.5);let ti=0;const nextT=()=>own[ti]!=null?own[ti++]:(ti++,txt[(ti-own.length-1+txt.length)%txt.length]);
+  const schs=[...SK].sort(()=>R()-.5),schOf=i=>sch0==='mix'?schs[i%schs.length]:sch0,gl=[...GLY].sort(()=>R()-.5);let gi=0,ni=0;const img=()=>imgs.length&&$('ubxnft').checked?imgs[ni++%imgs.length]:null;
+  const B=[];const add=(x,y,w,h,useImg,extra={})=>{const im=useImg?img():null;B.push([x,y,w,h,{sch:schOf(B.length),sty,bd,font,img:im,glyph:gl[gi++%gl.length],text:nextT(),r:R(),...extra}])};
+  if(lay==='single')add(260,150,980,200,true);
+  else if(lay==='stack'){[0,1,2].forEach(i=>add(560,60+i*130,860,112,i===0))}
+  else if(lay==='pfp'){const im=imgs[0];if(im&&$('ubxnft').checked){ux.save();ux.shadowColor='rgba(0,0,0,.5)';ux.shadowBlur=24;ux.fillStyle='#fff';ux.fillRect(62,52,396,396);ux.restore();cover(ux,im,70,60,380,380);ux.strokeStyle='#000';ux.lineWidth=3;ux.strokeRect(70,60,380,380)}[0,1,2].forEach(i=>add(520,62+i*130,900,112,false))}
+  else if(lay==='wall'){for(let r=0;r<4;r++)for(let q=0;q<3;q++)add(60+q*470,38+r*110,440,92,r===0&&q===0||R()<.12)}
+  else{for(let i=0;i<5;i++)add(60+R()*900,30+R()*330,420+R()*120,100+R()*30,i<2,{rot:(R()-.5)*.25})}
+  B.forEach(b=>box(ux,...b));
+  if($('ubxsig').checked){ux.font='bold 18px Tahoma, Arial';ux.fillStyle='rgba(255,255,255,.85)';ux.strokeStyle='rgba(0,0,0,.6)';ux.lineWidth=3;ux.textAlign='right';ux.strokeText(BRAND.name,W-16,H-14);ux.fillText(BRAND.name,W-16,H-14);ux.textAlign='left'}
+  const bgn=bgk==='main'?'My banner':(BGS.find(b=>b[0]===bgk)||['',''])[1];LAST={Background:bgn,Box:STY[sty],Border:$('ubxbd').selectedOptions[0].text,ColorScheme:sch0==='mix'?'Mix':SCH[sch0].n,PFP:imgs.length&&$('ubxnft').checked?'Your NFT':'Symbols',Text:B[0][4].text,Layout:LAY[lay]};
+  $('ubxtraits').innerHTML=Object.entries(LAST).map(([k,v])=>`<span><b>${k}</b>${String(v).replace(/</g,'&lt;')}</span>`).join('')}
+ const q2=()=>{if(qd)return;qd=requestAnimationFrame(()=>{qd=0;draw()})};
+ $('ubx').querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',q2));
+ $('ubxrnd').onclick=()=>{const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];seed=1+Math.floor(R()*1e6);$('ubxlay').value=pick(Object.keys(LAY));$('ubxsch').value=R()<.35?'mix':pick(SK);$('ubxsty').value=pick(Object.keys(STY));$('ubxbd').value=pick(['thin','thin','thick','double','dashed','none']);$('ubxfont').value=pick(FONT)[0];const opts=[...$('ubxbg').options];$('ubxbg').value=pick(opts).value;snd('gen');draw()};
+ $('ubxnew').onclick=()=>{seed=1+Math.floor(Math.random()*1e6);snd('drop');draw()};
+ $('ubxdl').onclick=()=>UC.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='userbox_banner.png';document.body.appendChild(a);a.click();a.remove();$('ubxmsg').textContent='💾 Saved userbox_banner.png (1500×500, ready for X)'},'image/png');
+ if(document.fonts)document.fonts.load('20px VT323').then(q2).catch(()=>{});
+ window.__ubxOpen=()=>{show('ubx',true);draw()}}
+
 // ===== tool buttons, board nav, start menu =====
-const TOOLOPEN={brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
+const TOOLOPEN={ubx:()=>window.__ubxOpen(),brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.tool;snd('drop');$('startmenu').classList.remove('open');
  if(TOOLOPEN[k]){TOOLOPEN[k]();const w=wins[k];if(w&&innerWidth<900)w.scrollIntoView({behavior:'smooth'})}else if(k==='gen')$('gen').click();else if(k==='ufo')alienMode();else if(k==='theme')setTheme(S.theme==='galaxy'?'classic':'galaxy');else if(k==='classic')setTheme('classic');else if(k==='art')artMode();else if(k==='holy')holyMode();else if(k==='bg'){tab('bg');$('artthumbs').scrollIntoView({behavior:'smooth',block:'center'})}}));
 // board banner (like the rotating banners on top of a board): a fresh mini art piece, click for another
