@@ -102,7 +102,11 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
 <div class="hero"><canvas class="hpfp" id="hpfp" width="280" height="280" title="Your NFT — click for a new banner"></canvas>
 <div class="hmid"><div class="hlogo rbw" id="hlogo"></div><p class="htag">no rules. no mods. just cousins on the timeline.<br>banners for the solana blockchain.</p><div class="hsub">Banner World Order</div>
-<div class="hbtns"><a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Retardio Classic</a><a href="#" data-tool="gen">Generate</a><a href="#" data-tool="fm">Retardio FM</a><a href="#" data-tool="prices">Prices</a><a href="#" data-tool="ubx">📇 Userbox</a><a href="#" data-tool="pic">🎨 Art tools</a></div></div></div>
+<div class="hlinks">
+<div><b>Retardio</b><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">Magic Eden</a><a href="https://www.tensor.trade/trade/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">Tensor</a><a href="https://dexscreener.com/solana/98ewlhskoxmu9g9ngumykjgufz2rc8wsrscxb67bmubh" target="_blank" rel="noopener noreferrer">$RETARDIO</a><a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Site</a></div>
+<div><b>Milady</b><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">OpenSea</a><a href="https://dexscreener.com/ethereum/0xc4ce8e63921b8b6cbdb8fcb6bd64cc701fb926f2" target="_blank" rel="noopener noreferrer">$CULT</a><a href="https://miladymaker.net/" target="_blank" rel="noopener noreferrer">Site</a></div>
+<div><b>Remilio</b><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">OpenSea</a><a href="https://remilio.org/" target="_blank" rel="noopener noreferrer">Site</a></div>
+</div></div></div></div>
 <div class="board">
 <div class="bnav"><span>[<a href="#" data-tool="gen">rb</a> / <a href="#" data-tool="ufo">ufo</a> / <a href="#" data-tool="art">art</a> / <a href="#" data-tool="holy">holy</a> / <a href="#" data-tool="bg">bg</a>] [<a href="#" data-tool="classic">classic</a>] [<a href="#" data-tool="ubx">userbox</a> / <a href="#" data-tool="brl">braille</a> / <a href="#" data-tool="xen">xeno</a> / <a href="#" data-tool="pic">picasso</a> / <a href="#" data-tool="occ">occult</a> / <a href="#" data-tool="fm">fm</a> / <a href="#" data-tool="prices">biz</a>]</span><span>[<a href="https://retardioclassic.xyz/" target="_blank" rel="noopener noreferrer">Home</a>]</span></div>
 <canvas id="bban" width="300" height="100" aria-label="Board banner — click for another"></canvas>
@@ -126,9 +130,11 @@ body.wall-teal{background:#008080}body.wall-teal #rain,body.wall-holy #rain,body
 </div>
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <div class="screen"><canvas id="out" width="1500" height="500" aria-label="Banner preview — drag things to move them"></canvas></div>
-<p class="tip" id="tip">Click anything on the banner to pick it · drag to move · corner squares = size · top circle = turn · <b>right-click</b> for more · <b>Ctrl+Z</b> undo · keys: <b>G</b> generate, <b>H</b> holy, <b>D</b> download, <b>M</b> music</p>
+<p class="tip" id="tip">Click anything on the banner to move it · <b>right-click</b> for more · keys: <b>G</b> new · <b>D</b> download · <b>Ctrl+Z</b> undo</p>
 <button id="cultbtn" type="button">💊 MAKE YOUR BANNER 💊</button>
-<div class="hint" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled title="Ctrl+Z">↶ Undo</button><button id="fwd" type="button" disabled title="Ctrl+Y">↷ Redo</button><button id="holy" type="button" title="H">✝ Holy mode</button><button id="alien" type="button" title="A">🛸 Alien mode</button><button id="artm" type="button" title="P">🎨 Art mode</button><button id="dl" type="button" style="font-weight:bold">💾 Download banner (PNG)</button><button id="openimg" type="button">Open banner alone</button><span id="dlmsg"></span></div>
+<div class="actbar"><div class="ag"><button id="gen" type="button" style="font-weight:bold">🎲 Generate</button><button id="back" type="button" disabled title="Ctrl+Z">↶ Undo</button><button id="fwd" type="button" disabled title="Ctrl+Y">↷ Redo</button></div>
+<div class="ag"><span class="agl">Modes</span><button id="holy" type="button" title="H">✝ Holy</button><button id="alien" type="button" title="A">🛸 Alien</button><button id="artm" type="button" title="P">🎨 Art</button></div>
+<div class="ag"><button id="dl" type="button" style="font-weight:bold">💾 Download PNG</button></div><span id="dlmsg"></span></div>
 
 <style>
 .panes{margin-top:8px}
@@ -151,18 +157,19 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 </style>
 <div class="panes">
 <menu role="tablist" class="tabs" id="tabs">
-<li role="tab" aria-selected="true"><a href="#tab-post" data-t="post">Post</a></li>
-<li role="tab"><a href="#tab-txt" data-t="txt">Text</a></li>
-<li role="tab"><a href="#tab-bg" data-t="bg">Background</a></li>
-<li role="tab"><a href="#tab-stk" data-t="stk">Stickers</a></li>
-<li role="tab"><a href="#tab-out" data-t="out">Export</a></li>
+<li role="tab" aria-selected="true"><a href="#tab-post" data-t="post">① NFT &amp; post</a></li>
+<li role="tab"><a href="#tab-txt" data-t="txt">② Text style</a></li>
+<li role="tab"><a href="#tab-bg" data-t="bg">③ Background</a></li>
+<li role="tab"><a href="#tab-stk" data-t="stk">④ Stickers</a></li>
+<li role="tab"><a href="#tab-out" data-t="out">⑤ Save</a></li>
+<li role="tab"><a href="#tab-tools" data-t="tools">🧰 Tools</a></li>
 </menu>
 <div class="window" role="tabpanel">
 <div class="tabp" id="p-post">
 <fieldset><legend>Your NFTs (up to 4)</legend>
 <div id="slots" style="display:grid;gap:8px"></div>
 <div class="r"><button id="addslot" type="button">+ Add another NFT</button><button id="cutbtn" type="button" aria-pressed="false">✂️ Remove NFT background</button></div>
-<p class="sub" style="margin:0">🧰 Tools</p><div class="r"><button id="occbtn" type="button">✨ Occult PFP</button><button type="button" data-tool="ubx" style="font-weight:bold">📇 Userbox Banners</button><button type="button" data-tool="pic">🎨 Picasso PFP</button><button type="button" data-tool="brl">⠿ Braille Art</button><button type="button" data-tool="xen">👽 Alien Text</button></div>
+
 <div class="msg" id="msg"></div>
 <div id="cutpanel" style="display:none;gap:6px;padding:6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff">
 <p class="sub" style="margin:0">✂️ Cut-out &amp; blend into the banner</p>
@@ -253,8 +260,9 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div id="layers" style="display:grid;gap:2px;max-height:240px;overflow:auto"></div>
 <p style="margin:0;font-size:11px">Picked item: drag = move · corner squares = size · top circle = turn (hold Shift to snap) · arrow keys nudge · Delete removes · Ctrl+D copies · right-click for more.</p></fieldset>
 </div>
+<div class="tabp" id="p-tools" hidden><div class="tgrid"><div class="tcard"><span class="ti">📇</span><div><b>Userbox Banners</b><p>"This user..." X headers with your NFT, like old wiki userboxes.</p></div><button type="button" data-tool="ubx">Open</button></div><div class="tcard"><span class="ti">✨</span><div><b>Occult PFP</b><p>Sacred-geometry lines over any picture.</p></div><button type="button" id="occbtn">Open</button></div><div class="tcard"><span class="ti">🎨</span><div><b>Picasso PFP</b><p>Your NFT as a cubist painting.</p></div><button type="button" data-tool="pic">Open</button></div><div class="tcard"><span class="ti">⠿</span><div><b>Braille Art</b><p>Your NFT as dot text to paste on X.</p></div><button type="button" data-tool="brl">Open</button></div><div class="tcard"><span class="ti">👽</span><div><b>Alien Text</b><p>Fancy and alien letters for your bio.</p></div><button type="button" data-tool="xen">Open</button></div></div></div>
 <div class="tabp" id="p-out" hidden>
-<fieldset><legend>Size</legend>
+<fieldset><legend>Size</legend><p style="margin:0 0 6px"><button id="openimg" type="button">🔍 Open banner alone (full size)</button></p>
 <div class="field-row"><input type="radio" name="size" id="s1" value="1500x500" checked><label for="s1">X / Twitter header 1500×500</label></div>
 <div class="field-row"><input type="radio" name="size" id="s2" value="1584x396"><label for="s2">LinkedIn 1584×396</label></div>
 <div class="field-row"><input type="radio" name="size" id="s3" value="1920x480"><label for="s3">Discord / YouTube 1920×480</label></div>
@@ -412,6 +420,36 @@ body.th-classic #splash button{color:#6b0033;font:bold 18px Tahoma,Arial,sans-se
 #ubxtraits{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
 #ubxtraits span{background:#fff;box-shadow:inset 1px 1px #808080,inset -1px -1px #dfdfdf;padding:2px 6px;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ubxtraits b{display:block;font-size:9px;color:#555;text-transform:uppercase;letter-spacing:.5px}
+</style>
+<style id="layout-css">
+/* tidy layout */
+.hero .hpfp{width:116px;height:116px}
+body.th-classic .hero{grid-template-columns:130px minmax(0,1fr) 130px;padding:10px 14px;gap:14px}
+body.th-classic .hero .hmid{text-align:center}
+body.th-classic .hlogo{font-size:clamp(30px,4.4vw,50px)}
+body.th-classic .htag{margin:5px 0 2px;font-size:16px}
+body.th-classic .hsub{font-size:clamp(18px,2.2vw,24px)}
+.hlinks{display:none}
+body.th-classic .hlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;font:11px Tahoma,Arial,sans-serif}
+.hlinks>div{display:flex;flex-wrap:wrap;gap:3px;align-items:center;background:rgba(0,0,0,.25);padding:4px 5px;border:1px solid rgba(0,0,0,.35)}
+.hlinks b{color:#ffe600;min-width:52px;text-shadow:1px 1px 0 #000;font-size:12px}
+.hlinks a{background:#c0c0c0;color:#0000a8;text-decoration:none;font-weight:bold;padding:3px 7px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf}
+.hlinks a:hover{color:#c00000}.hlinks a:active{box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #fff}
+body.th-classic #mainwin .links{display:none}
+@media(max-width:900px){body.th-classic .hero{grid-template-columns:100px minmax(0,1fr)}.hero .hpfp{width:92px;height:92px}}
+@media(max-width:520px){body.th-classic .hero{grid-template-columns:1fr}.hero .hpfp{margin:0 auto}}
+.tip{font-size:11px;color:#444;text-align:center;margin:4px 0}
+.actbar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;margin:6px 0 10px}
+.actbar .ag{display:flex;gap:4px;align-items:center;padding:3px 6px;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff}
+.actbar .agl{font-size:11px;color:#444;margin-right:2px}
+body.th-classic .actbar #gen{display:none}
+body.th-classic #cultbtn{margin:6px 0 2px}
+.tgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.tcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;padding:8px 10px;box-shadow:inset 1px 1px #808080,inset -1px -1px #dfdfdf;transition:transform .12s,box-shadow .12s}
+.tcard:hover{transform:translateY(-2px);box-shadow:inset 1px 1px #808080,inset -1px -1px #dfdfdf,0 3px 0 #000080}
+.tcard .ti{font-size:30px;text-align:center}.tcard b{font-size:13px}.tcard p{margin:2px 0 0;font-size:11px;color:#444}
+.tcard button{font-weight:bold}
+#taskbar button[data-task].off{display:none}
 </style>
 <style id="galaxy-theme">
 /* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
@@ -1139,7 +1177,7 @@ function kindUI(){const box=$('kindbox');if(!box.children.length)box.innerHTML=K
 $('kindbox').addEventListener('change',e=>{const key=e.target.dataset.kind;if(!key)return;if(e.target.checked&&activeKinds().length>=6){e.target.checked=false;msg('Max 6 styles at once — untick one first.','err');return}S[key]=e.target.checked;render()});
 $('tabs').onclick=e=>{const a=e.target.closest('[data-t]');if(!a)return;e.preventDefault();
  document.querySelectorAll('#tabs [role=tab]').forEach(li=>li.setAttribute('aria-selected',li.contains(a)));
- for(const t of ['post','txt','bg','stk','out'])$('p-'+t).hidden=t!==a.dataset.t};
+ for(const t of ['post','txt','bg','stk','out','tools'])$('p-'+t).hidden=t!==a.dataset.t};
 const tab=t=>document.querySelector(`#tabs [data-t=${t}]`).click();
 for(const k of ['name','subj','com'])$(k).oninput=e=>{S[k]=e.target.value;render()};
 for(const k of ['card','pos'])$(k).onchange=e=>{S[k]=e.target.value;txUI();render()};
@@ -1597,6 +1635,8 @@ const pickFile=(inp,cb)=>{inp.onchange=e=>{const f=e.target.files[0];if(!f)retur
  if(document.fonts)document.fonts.load('20px VT323').then(q2).catch(()=>{});
  window.__ubxOpen=()=>{show('ubx',true);draw()}}
 
+
+{const TOOLW=['occ','ubx','pic','brl','xen'];const sync=()=>TOOLW.forEach(k=>{const b=document.querySelector(`[data-task=${k}]`),w=wins[k];if(b&&w)b.classList.toggle('off',w.style.display==='none')});sync();setInterval(sync,400)}
 // ===== tool buttons, board nav, start menu =====
 const TOOLOPEN={ubx:()=>window.__ubxOpen(),brl:()=>window.__brlOpen(),xen:()=>window.__xenOpen(),pic:()=>window.__picOpen(),occ:()=>window.__occOpen(),fm:()=>show('fm',true),prices:()=>show('prices',true)};
 document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.tool;snd('drop');$('startmenu').classList.remove('open');
