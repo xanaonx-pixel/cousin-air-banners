@@ -214,6 +214,8 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'image/png', 'content-length': ob.length, 'cache-control': 'no-store' }); return res.end(ob);
     }
     if (u.pathname === '/api/holy') { if (holyList().length < HOLY_LIST.length) getHoly(); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); return res.end(JSON.stringify(holyList())); }
+    const gm = u.pathname.match(/^\/glitchy\/([a-z]+-[a-z]+\.png)$/);
+    if (gm) { const f = path.join(DIR, 'glitchy', gm[1]); if (!fs.existsSync(f)) { res.writeHead(404); return res.end(); } const buf = fs.readFileSync(f); res.writeHead(200, { 'content-type': 'image/png', 'content-length': buf.length, 'cache-control': 'public, max-age=604800' }); return res.end(buf); }
     const hm = u.pathname.match(/^\/holy\/([a-z0-9-]+\.jpg)$/);
     if (hm) {
       const file = path.join(HOLY, hm[1]);

@@ -374,7 +374,7 @@ fieldset{margin:0;display:grid;gap:8px;align-content:start}
 <div class="window" id="errdlg" role="alertdialog" aria-label="Error"><div class="title-bar"><div class="title-bar-text">retardio_banners.exe</div><div class="title-bar-controls"><button aria-label="Close" id="errx"></button></div></div>
 <div class="window-body"><p style="display:flex;gap:10px;align-items:center;margin:8px">❌ <span id="errtxt">You can't close retardio banners. It's too based.</span></p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:6px"><button id="errok" type="button">Abort</button><button type="button" id="errok2">Retry</button><button type="button" id="errok3">Ignore</button></div></div></div>
 <div id="mascot" role="status"><div class="bubble"><button type="button" id="mx" aria-label="Close tip">×</button><span id="mtext"></span></div>
-<svg viewBox="0 -8 80 98" aria-hidden="true"><path d="M30 8 l-7 -12 M50 8 l7 -12" stroke="#000" stroke-width="3"/><circle cx="23" cy="-4" r="3.5" fill="#ff2fa0" stroke="#000"/><circle cx="57" cy="-4" r="3.5" fill="#00e5ff" stroke="#000"/><rect x="24" y="70" width="32" height="18" rx="7" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="40" cy="38" rx="30" ry="34" fill="#7cff6b" stroke="#000" stroke-width="3"/><ellipse cx="27" cy="41" rx="9" ry="15" transform="rotate(-25 27 41)" fill="#000"/><ellipse cx="53" cy="41" rx="9" ry="15" transform="rotate(25 53 41)" fill="#000"/><circle cx="24" cy="35" r="3" fill="#fff"/><circle cx="50" cy="35" r="3" fill="#fff"/><path d="M33 60 q7 5 14 0" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<div id="glitchy" title="Glitchy — click me"></div></div>
 <div class="window" id="startmenu"><div class="window-body"><div class="side">retardio<b>∞</b></div><ul>
 <li><button type="button" data-act="gen">🎲 Generate banner (G)</button></li><li><button type="button" data-act="dl">💾 Download PNG (D)</button></li><li><button type="button" data-act="fm">📻 <span data-brand="fm">Retardio FM</span></button></li><li><button type="button" data-act="prices">📈 Live prices</button></li><li><button type="button" data-act="occ">✨ Occult PFP</button></li><li><button type="button" data-tool="ubx">📇 Userbox Banners</button></li><li><button type="button" data-tool="pic">🎨 Picasso PFP</button></li><li><button type="button" data-tool="brl">⠿ Braille Art</button></li><li><button type="button" data-tool="xen">👽 Alien Text</button></li><li><button type="button" data-tool="theme">🖥️ Switch theme (T)</button></li><li><button type="button" data-tool="layout">🔁 Switch layout (v1 / v2)</button></li><li><button type="button" data-tool="ufo">🛸 Alien mode (A)</button></li><li><button type="button" data-tool="art">🎨 Art mode (P)</button></li><li><button type="button" data-act="tip">💡 Help</button></li><li><hr></li>
 <li><a href="https://magiceden.io/marketplace/retardio_cousins_classic" target="_blank" rel="noopener noreferrer">🛒 Retardio Cousins Classic</a></li><li><a href="https://opensea.io/collection/milady" target="_blank" rel="noopener noreferrer">🛒 Milady Maker</a></li><li><a href="https://opensea.io/collection/remilio-babies" target="_blank" rel="noopener noreferrer">🛒 Remilio Babies</a></li>
@@ -468,7 +468,7 @@ body.th-classic #cultbtn{margin:6px 0 2px}
 #v2app{display:none}
 body.v2{padding:0!important;overflow-x:hidden}
 body.v2 #v2app{display:block;position:relative;z-index:2;min-height:100vh;padding:0 0 40px}
-body.v2 #mainwin,body.v2 #toplogo,body.v2 .float,body.v2 #mascot,body.v2 #prices,body.v2 #fm{display:none!important}
+body.v2 #mainwin,body.v2 #toplogo,body.v2 .float,body.v2 #prices,body.v2 #fm{display:none!important}
 /* top bar */
 #v2top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;background:#c0c0c0;box-shadow:inset 0 -1px #808080,inset 0 1px #fff,0 2px 0 #000}
 #v2logo{font:28px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:1px;white-space:nowrap;cursor:pointer;margin-right:2px}
@@ -531,6 +531,16 @@ body.v2.th-galaxy #v2top .title-bar,body.v2.th-galaxy .v2win>.title-bar{backgrou
 body.v2.th-galaxy #v2rail button[aria-current=true]{background:linear-gradient(#5b12b8,#ff2fa0)}
 #v2nfts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 body.v2 #taskbar [data-task=prices],body.v2 #taskbar [data-task=fm],body.v2 #taskbar [data-task=main]{display:none!important}
+</style>
+<style id="glitchy-css">
+#mascot{display:flex!important}#mascot .bubble{display:none}#mascot.on .bubble{display:block}
+#mascot #glitchy{width:96px;flex:none;cursor:pointer;animation:bob 1.8s ease-in-out infinite;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.4));order:2}
+#mascot #glitchy svg{width:100%!important;height:auto;display:block;animation:none}
+#mascot .bubble{order:1;max-width:240px}
+body.v2 #mascot{right:12px;bottom:44px;top:auto!important;left:auto!important;z-index:24}
+@media(max-width:860px){body.v2 #mascot{bottom:104px!important;right:4px}#mascot #glitchy{width:62px}#mascot .bubble{max-width:200px;font-size:11px}}
+@media(max-width:900px){#mascot{left:auto;right:6px;top:auto!important;bottom:44px!important}}
+.gstk{width:64px;height:80px;padding:2px!important;min-width:0}.gstk img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 </style>
 <style id="galaxy-theme">
 /* GALAXY IMAGEBOARD: 4chan board (Yotsuba cream + maroon) floating in deep space, Win98 windows with nebula title bars */
@@ -614,6 +624,115 @@ const FILLC={rainbow:['#ff3b3b','#ff9f1a','#ffe600','#2bd94f','#2f7bff','#b44dff
 const STK_MAIN=['💀','✨','🔥','👁️','🗿','🤡','🐸','👑','💊','❤️','⭐','💾','🖕','😈','🌸','🍄','🎀','⚠️','🦋','🍒','🌈','🧸','💸','🫧'];
 const STK_SPACE=['🛸','👽','🪐','🌌','☄️','🌠','🚀','👾','🌙','🌍','🔭','🛰️','💫','🌑','⭐','🧑‍🚀'];
 const STK_ART=['🎨','🖌️','🖼️','👁️','👄','👃','🎭','🌀','🔺','🔵','🟥','✒️','🗿','🌻'];
+// ===== 👾 Glitchy — the site mascot (same builder as the PNG pack) =====
+// Glitchy — original character for Retardio Banners. One builder, used for PNG packs and the site mascot.
+// glitchySVG({pose:'idle'|'wave'|'point'|'thumbs'|'cheer'|'think'|'sign'|'jump', mood:'happy'|..., talk:false, sign:'gm', id:'g'})
+(function(root){
+const MOODS={
+ neutral:{c:'#3ff0ff',e:'open',m:'line'}, happy:{c:'#3ff0ff',e:'arc',m:'smile'}, wink:{c:'#3ff0ff',e:'wink',m:'smile'},
+ cool:{c:'#ffe14d',e:'shades',m:'smirk'}, angry:{c:'#ff3b3b',e:'angry',m:'frown'}, sad:{c:'#7fb2ff',e:'sad',m:'frown'},
+ shocked:{c:'#3ff0ff',e:'O',m:'o'}, love:{c:'#ff5ccf',e:'heart',m:'smile'}, error:{c:'#ff3b3b',e:'X',m:'zig'},
+ money:{c:'#4dff7a',e:'dollar',m:'grin'}, sleepy:{c:'#8a8aff',e:'closed',m:'line'}, blink:{c:'#3ff0ff',e:'closed',m:'line'},
+ evil:{c:'#ff3b3b',e:'angry',m:'grin'}, dizzy:{c:'#b38cff',e:'spiral',m:'zig'}};
+const G=s=>s.trim().split('\n').map(r=>r.trim());
+const EYE={
+ open:G(`##
+##
+##`), closed:G(`....
+####`), arc:G(`.##.
+#..#`), O:G(`.##.
+#..#
+#..#
+.##.`), X:G(`#..#
+.##.
+.##.
+#..#`), heart:G(`##.##
+#####
+.###.
+..#..`), dollar:G(`.###.
+#.#..
+.###.
+..#.#
+.###.`), spiral:G(`####
+#..#
+#.##
+#...`), sad:G(`##..
+.##.
+..##`), angryL:G(`#...
+.##.
+.###`), angryR:G(`...#
+.##.
+###.`)};
+const MOUTH={line:G(`######`),smile:G(`#......#
+.######.`),frown:G(`.######.
+#......#`),smirk:G(`.....##
+#####..`),o:G(`.##.
+#..#
+.##.`),grin:G(`########
+#.#.#.#.
+########`),zig:G(`.#.#.#.
+#.#.#.#`),talk:G(`######
+#....#
+######`)};
+function pix(map,ox,oy,cell,col){let s='';map.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')s+=`<rect x="${(ox+x*cell).toFixed(1)}" y="${(oy+y*cell).toFixed(1)}" width="${(cell-1).toFixed(1)}" height="${(cell-1).toFixed(1)}" fill="${col}"/>`}));return s}
+function face(mood,talk,id){const M=MOODS[mood]||MOODS.neutral,c=M.c,cell=9,sx=126,sy=74,W=16;let s='';
+ // eyes
+ const place=(map,cx)=>pix(map,sx+(cx-map[0].length/2)*cell,sy+(3.2-map.length/2)*cell,cell,c);
+ if(M.e==='shades'){s+=`<rect x="${sx+cell*1}" y="${sy+cell*1.4}" width="${cell*6}" height="${cell*3}" fill="${c}"/><rect x="${sx+cell*9}" y="${sy+cell*1.4}" width="${cell*6}" height="${cell*3}" fill="${c}"/><rect x="${sx+cell*7}" y="${sy+cell*2}" width="${cell*2}" height="${cell}" fill="${c}"/><rect x="${sx+cell*2}" y="${sy+cell*2}" width="${cell*2}" height="${cell}" fill="#0a0f1f"/><rect x="${sx+cell*10}" y="${sy+cell*2}" width="${cell*2}" height="${cell}" fill="#0a0f1f"/>`}
+ else if(M.e==='wink'){s+=place(EYE.arc,4.5)+place(EYE.open,11.5)}
+ else if(M.e==='angry'){s+=place(EYE.angryL,4.5)+place(EYE.angryR,11.5)}
+ else if(M.e==='sad'){s+=place(EYE.sad.map(r=>[...r].reverse().join('')),4.5)+place(EYE.sad,11.5)+pix(G(`#
+#`),sx+cell*3,sy+cell*5,cell,'#7fb2ff')}
+ else{const e=EYE[M.e]||EYE.open;s+=place(e,4.5)+place(e,11.5)}
+ if(mood==='sleepy')s+=`<text x="${sx+cell*13.5}" y="${sy+cell*1.2}" font-family="monospace" font-weight="bold" font-size="16" fill="${c}">z</text><text x="${sx+cell*14.6}" y="${sy+cell*0.2}" font-family="monospace" font-weight="bold" font-size="12" fill="${c}">z</text>`;
+ if(mood==='error')s+=`<text x="${sx+cell*8}" y="${sy+cell*9.4}" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="11" fill="${c}">ERR</text>`;
+ const mm=talk?MOUTH.talk:MOUTH[M.m];s+=pix(mm,sx+(8-mm[0].length/2)*cell,sy+cell*(mood==='error'?6:6.6),cell,c);
+ return `<g filter="url(#${id}glow)">${s}</g>`}
+const POSE={idle:{L:[[120,312],[124,366]],R:[[280,312],[276,366]]},wave:{L:[[120,312],[124,366]],R:[[318,236],[338,170]]},point:{L:[[120,312],[124,366]],R:[[318,262],[372,250]]},
+ thumbs:{L:[[120,312],[124,366]],R:[[312,306],[304,252]]},cheer:{L:[[84,232],[52,168]],R:[[316,232],[348,168]]},think:{L:[[120,312],[124,366]],R:[[312,316],[296,236]]},
+ sign:{L:[[118,300],[150,312]],R:[[282,300],[250,312]]},jump:{L:[[84,240],[50,186]],R:[[316,240],[350,186]]}};
+function glitchySVG(o={}){const pose=o.pose||'idle',mood=o.mood||'happy',id=o.id||'g',P=POSE[pose]||POSE.idle,jump=pose==='jump',dy=jump?-12:0,K='#111',HO='#1b1b22',SK='#efe3c8',SK2='#d3c19c',PINK='#ff4fae',CY='#3ff0ff';
+ const arm=(sh,[el,ha])=>`<path d="M${sh[0]},${sh[1]} L${el[0]},${el[1]} L${ha[0]},${ha[1]}" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M${sh[0]},${sh[1]} L${el[0]},${el[1]} L${ha[0]},${ha[1]}" fill="none" stroke="${HO}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const hand=([el,ha],kind)=>{let s=`<circle cx="${ha[0]}" cy="${ha[1]}" r="17" fill="${SK}" stroke="${K}" stroke-width="6"/>`;
+  if(kind==='point')s+=`<rect x="${ha[0]+8}" y="${ha[1]-6}" width="26" height="12" rx="6" fill="${SK}" stroke="${K}" stroke-width="5"/>`;
+  if(kind==='thumbs')s+=`<rect x="${ha[0]-6}" y="${ha[1]-34}" width="12" height="26" rx="6" fill="${SK}" stroke="${K}" stroke-width="5"/>`;
+  if(kind==='wave')s+=`<path d="M${ha[0]+26},${ha[1]-26} q8,8 0,16 M${ha[0]+36},${ha[1]-34} q12,14 0,30" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;return s};
+ const legs=jump?`<path d="M176,${388+dy} L162,${430+dy} L180,${452+dy}" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M176,${388+dy} L162,${430+dy} L180,${452+dy}" fill="none" stroke="#2d2f3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M224,${388+dy} L238,${430+dy} L220,${452+dy}" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M224,${388+dy} L238,${430+dy} L220,${452+dy}" fill="none" stroke="#2d2f3a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`
+  :`<rect x="160" y="384" width="34" height="64" rx="8" fill="#2d2f3a" stroke="${K}" stroke-width="6"/><rect x="206" y="384" width="34" height="64" rx="8" fill="#2d2f3a" stroke="${K}" stroke-width="6"/>`;
+ const fy=jump?452+dy:448;const shoes=`<path d="M146,${fy+22} q0,-22 22,-22 h24 q10,0 10,12 v10 z" fill="${PINK}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M254,${fy+22} q0,-22 -22,-22 h-24 q-10,0 -10,12 v10 z" fill="${PINK}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><rect x="144" y="${fy+16}" width="60" height="9" rx="4" fill="#fff" stroke="${K}" stroke-width="4"/><rect x="196" y="${fy+16}" width="60" height="9" rx="4" fill="#fff" stroke="${K}" stroke-width="4"/>`;
+ const shL=[138,252+dy],shR=[262,252+dy],sh=k=>P[k].map(p=>[p[0],p[1]+dy]);
+ let sign='';if(pose==='sign'){const t=String(o.sign==null?'gm':o.sign).slice(0,18);sign=`<g><rect x="86" y="${262+dy}" width="228" height="112" rx="10" fill="#fff8e6" stroke="${K}" stroke-width="7"/><text x="200" y="${330+dy}" text-anchor="middle" font-family="'Luckiest Guy',Impact,'Arial Black',sans-serif" font-weight="bold" font-size="${t.length>12?26:t.length>9?32:44}" fill="${K}">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text></g>`}
+ const bodyArms=pose==='sign'?'':arm(shL,sh('L'))+arm(shR,sh('R'));
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="${o.size||400}" height="${(o.size||400)*1.25}">
+<defs><filter id="${id}glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="${id}scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1530"/><stop offset="1" stop-color="#05070f"/></linearGradient>
+<pattern id="${id}scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="rgba(255,255,255,.06)"/></pattern></defs>
+${o.shadow===false?'':`<ellipse cx="200" cy="478" rx="${jump?70:96}" ry="12" fill="rgba(0,0,0,.22)"/>`}
+${legs}${shoes}
+${pose==='sign'?arm(shL,[[118,300+dy],[150,312+dy]])+arm(shR,[[282,300+dy],[250,312+dy]]):''}
+<path d="M140,${238+dy} Q200,${222+dy} 260,${238+dy} L276,${392+dy} Q200,${404+dy} 124,${392+dy} Z" fill="${HO}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M158,${330+dy} h84 l8,48 h-100 z" fill="#25252e" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+<line x1="200" y1="${244+dy}" x2="200" y2="${394+dy}" stroke="#c9ccd6" stroke-width="4"/><circle cx="200" cy="${262+dy}" r="6" fill="none" stroke="#e6e8ef" stroke-width="3"/>
+<path d="M228,${268+dy} v26 l7,-7 l6,11 l5,-3 l-6,-10 h10 z" fill="#fff" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M150,${238+dy} Q200,${262+dy} 250,${238+dy} Q246,${222+dy} 200,${220+dy} Q154,${222+dy} 150,${238+dy} Z" fill="#2a2a33" stroke="${K}" stroke-width="5"/>
+${bodyArms}${pose==='sign'?'':hand(sh('L'),'')+hand(sh('R'),pose==='point'?'point':pose==='thumbs'?'thumbs':pose==='wave'?'wave':'')}
+<rect x="186" y="${206+dy}" width="28" height="22" fill="#3a3a44" stroke="${K}" stroke-width="5"/>
+<path d="M232,${46+dy} Q246,${20+dy} 266,${10+dy}" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="268" cy="${9+dy}" r="10" fill="${PINK}" stroke="${K}" stroke-width="5"/><circle cx="265" cy="${6+dy}" r="3" fill="#fff"/>
+<rect x="92" y="${40+dy}" width="216" height="176" rx="28" fill="${SK}" stroke="${K}" stroke-width="6"/>
+<path d="M286,${44+dy} q20,6 20,30 v112 q0,26 -26,28 h-6 q22,-4 22,-30 v-108 q0,-24 -10,-32z" fill="${SK2}"/>
+<rect x="114" y="${60+dy}" width="172" height="128" rx="16" fill="url(#${id}scr)" stroke="${K}" stroke-width="5"/>
+<g transform="translate(0,${dy})">${face(mood,o.talk,id)}</g>
+<rect x="114" y="${60+dy}" width="172" height="128" rx="16" fill="url(#${id}scan)"/>
+<path d="M126,${70+dy} q40,-6 80,0" stroke="rgba(255,255,255,.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="276" cy="${201+dy}" r="5" fill="#4dff7a" stroke="${K}" stroke-width="2.5"/><text x="122" y="${207+dy}" font-family="monospace" font-weight="bold" font-size="12" fill="#8a7a58">rb98</text>
+${sign}${pose==='sign'?`<circle cx="94" cy="${306+dy}" r="17" fill="${SK}" stroke="${K}" stroke-width="6"/><circle cx="306" cy="${306+dy}" r="17" fill="${SK}" stroke="${K}" stroke-width="6"/>`:''}
+</svg>`}
+const api={glitchySVG,MOODS:Object.keys(MOODS),POSES:Object.keys(POSE)};
+if(typeof module!=='undefined')module.exports=api;else root.Glitchy=api})(window);
+
+const GLSTK=["wave-happy", "idle-happy", "cheer-shocked", "jump-love", "thumbs-cool", "point-happy", "think-neutral", "idle-love", "idle-cool", "idle-angry", "idle-sad", "idle-error", "idle-money", "idle-sleepy", "idle-evil", "idle-dizzy", "wave-love", "point-money", "cheer-money", "think-dizzy"];
+const glSrc=v=>HOSTED?'/glitchy/'+v+'.png':'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Glitchy.glitchySVG({pose:v.split('-')[0],mood:v.split('-')[1],shadow:false,id:'q'+v.replace(/-/g,'')}));
+const GLC={};function glImg(v){if(GLC[v])return GLC[v];const im=new Image();im.onload=()=>render();im.src=glSrc(v);return GLC[v]=im}
 const STK_HOLY=['✝️','🙏','😇','🕊️','⛪','📿','🕯️','👼','🌹','⚜️','🔔','💒','❤️‍🔥','🌟','☦️','🩸'];
 const HOLYTXT=['>be me','>blessed','pray for the floor','deus vult','have faith anon','saint cousin, pray for us','god is good','he is risen','ora pro nobis','in floor we trust','blessed are the cousins','peace be with you anon','amen','the timeline is my parish','forgive them, they sold','light a candle for the chart'];
 function fam(f){f=f||'Arial';return `"${f}", ${/Courier|VT323|Press|Silk/.test(f)?'monospace':/Times|Georgia|Cinzel|Unifraktur|Pirata/.test(f)?'serif':'sans-serif'}`}
@@ -1199,7 +1318,8 @@ function render(){
   c.save();if(rot||sc!==1){c.translate(cx,cy);c.rotate(rot);c.scale(sc,sc);c.translate(-cx,-cy)}
   DRAW[k](c,r,ln,u);c.restore()}
  (S.stk||[]).forEach((st,i)=>{const k='stk'+i,o=OF[k]||[0,0],x=st.x*W+o[0],y=st.y*H+o[1];c.save();c.translate(x,y);c.rotate(st.r||0);
-  if(st.t==='e'){const sz=90*u*st.s;if(st.flip)c.scale(-1,1);c.globalAlpha=(st.op??100)/100;c.textAlign='center';c.textBaseline='middle';c.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=8*u;c.fillText(st.v,0,0);const w=sz*1.1;RECTS.push({k,r:[x-w/2,y-w/2,w,w],cx:x,cy:y,rot:st.r||0,sc:1})}
+  if(st.t==='g'){const im=glImg(st.v),w=230*u*st.s,h=w*1.25;if(st.flip)c.scale(-1,1);c.globalAlpha=(st.op??100)/100;if(im.complete&&im.naturalWidth)c.drawImage(im,-w/2,-h/2,w,h);c.globalAlpha=1;RECTS.push({k,r:[x-w/2,y-h/2,w,h],cx:x,cy:y,rot:st.r||0,sc:1})}
+  else if(st.t==='e'){const sz=90*u*st.s;if(st.flip)c.scale(-1,1);c.globalAlpha=(st.op??100)/100;c.textAlign='center';c.textBaseline='middle';c.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=8*u;c.fillText(st.v,0,0);const w=sz*1.1;RECTS.push({k,r:[x-w/2,y-w/2,w,w],cx:x,cy:y,rot:st.r||0,sc:1})}
   else{const d=drawLayer(c,st,u);RECTS.push({k,r:[x-d.w/2,y-d.h/2,d.w,d.h],cx:x,cy:y,rot:st.r||0,sc:1})}
   c.restore()});
  CV=cv;
@@ -1421,7 +1541,7 @@ $('lyed').addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(
 // ---------- layers list ----------
 function layersUI(){const el=$('layers'),rows=[];if(S.nlay!=='none'&&IMGS.some(Boolean)&&S.bgs!=='nftext')rows.push(['nft','🖼️ NFTs']);
  activeKinds().forEach(k=>{const d=KINDS.find(x=>x[0]===k);rows.push([k,d[3]+' '+d[2]])});
- (S.stk||[]).forEach((st,i)=>rows.push(['stk'+i,st.t==='w'?'🔤 '+String(st.v).split('\n')[0].slice(0,24):st.v+'  sticker']));
+ (S.stk||[]).forEach((st,i)=>rows.push(['stk'+i,st.t==='w'?'🔤 '+String(st.v).split('\n')[0].slice(0,24):st.t==='g'?'👾 Glitchy ('+st.v+')':st.v+'  sticker']));
  el.innerHTML=rows.reverse().map(([k,n])=>`<div class="lrow${SEL===k?' sel':''}" data-k="${k}"><span>${esc(n)}</span>${isL(k)?'<button type="button" data-l2="up" title="Forward">▲</button><button type="button" data-l2="dn" title="Backward">▼</button><button type="button" data-l2="del" title="Delete">✕</button>':'<button type="button" data-l2="hide" title="Hide">✕</button>'}</div>`).join('')||'<p style="font-size:11px;margin:0">Nothing on the banner yet.</p>'}
 $('layers').onclick=e=>{const row=e.target.closest('.lrow');if(!row)return;const k=row.dataset.k,a=e.target.closest('[data-l2]');SEL=k;
  if(a){const t=a.dataset.l2;if(t==='up')zmove(1);else if(t==='dn')zmove(-1);else if(t==='del')delItem(k);else if(t==='hide')hideItem(k)}else{lyUI();render();if(isL(k)&&LY(k).t==='w')openLayerEditor()}};
@@ -1482,7 +1602,7 @@ const clk=()=>{const d=new Date();$('clock').textContent=`${pad(d.getHours())}:$
 // ticker
 $('tick').textContent=('★ '+BRAND.name+' ★ '+POOL.slice(0,24).join(' ★ ')+' ★ retardio cousins classic ★ milady ★ remilio ★ never log off ★ ').toUpperCase();
 // mascot tips
-const TIPS=['New: Userbox Banners — "This user..." X headers with your NFT inside, like the old wiki userboxes.','Press T to switch between the Retardio Classic and Galaxy themes.','Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
+const TIPS=['I\'m Glitchy — find me in step ④ Stickers and put me on your banner!','New: Userbox Banners — "This user..." X headers with your NFT inside, like the old wiki userboxes.','Press T to switch between the Retardio Classic and Galaxy themes.','Press A for Alien mode — space backgrounds, hologram NFTs and alien stickers.','Press P for Art mode — Picasso-style and other painted backgrounds.','Try Braille Art: turn your NFT into dot text you can paste on X.','Alien Text turns your words into alien letters for your bio.','Picasso PFP breaks your NFT into a cubist painting.','Catch the UFO flying across the desktop for a surprise.','Click the little banner at the top for a new art piece.',"It looks like you're making a banner. Press G for a brand new one!","Drag the NFTs on the banner to move them. Scroll on them to resize.","Add up to 4 NFTs — mix Retardio, Milady and Remilio.","Double-click a text box on the banner to edit the phrases.","Try the Neon grid or VHS tape background.","Hit Download when you like it — it saves just the banner.","Click the floating icons. Something happens.","lurk moar. then generate.","Right-click anything on the banner — there is a whole menu.","Press H for Holy mode ✝","Zoom the background, then drag an empty spot to move it.","Pick a text layer to change its font, colours, curve and 3D.","Right-click the desktop to change the wallpaper.","Made a mistake? Ctrl+Z."];
 let tipT=0;function tip(){$('mtext').textContent=TIPS[tipT++%TIPS.length];$('mascot').classList.add('on');snd('drop')}
 $('mx').onclick=()=>$('mascot').classList.remove('on');setInterval(()=>{if(innerWidth>=900&&!$('mascot').classList.contains('on'))tip()},45000);
 // live prices
@@ -1521,8 +1641,8 @@ setTimeout(prices,800);setInterval(prices,60000);
  window.__fmToggle=()=>on?stop():start()}
 // ===== stickers & WordArt on the banner =====
 {const btn=v=>`<button type="button" data-e="${v}" aria-label="Add ${v}">${v}</button>`;
- $('stkpal').innerHTML='<p class="sub" style="width:100%">Classic</p>'+STK_MAIN.map(btn).join('')+'<p class="sub" style="width:100%">✝ Holy</p>'+STK_HOLY.map(btn).join('')+'<p class="sub" style="width:100%">🛸 Space</p>'+STK_SPACE.map(btn).join('')+'<p class="sub" style="width:100%">🎨 Art</p>'+STK_ART.map(btn).join('');$('stkpal').style.cssText='display:flex;flex-wrap:wrap;gap:4px';
- $('stkpal').onclick=e=>{const b=e.target.closest('[data-e]');if(b)addLayer({t:'e',v:b.dataset.e})};
+ $('stkpal').innerHTML='<p class="sub" style="width:100%">Classic</p>'+STK_MAIN.map(btn).join('')+'<p class="sub" style="width:100%">✝ Holy</p>'+STK_HOLY.map(btn).join('')+'<p class="sub" style="width:100%">👾 Glitchy — our mascot</p>'+GLSTK.map(v=>`<button type="button" class="gstk" data-g="${v}" title="Glitchy ${v.replace('-',' ')}"><img alt="" src="${glSrc(v)}"></button>`).join('')+'<p class="sub" style="width:100%">🛸 Space</p>'+STK_SPACE.map(btn).join('')+'<p class="sub" style="width:100%">🎨 Art</p>'+STK_ART.map(btn).join('');$('stkpal').style.cssText='display:flex;flex-wrap:wrap;gap:4px';
+ $('stkpal').onclick=e=>{const g=e.target.closest('[data-g]');if(g){addLayer({t:'g',v:g.dataset.g,s:.9});window.__glReact&&window.__glReact('wave','love');return}const b=e.target.closest('[data-e]');if(b)addLayer({t:'e',v:b.dataset.e})};
  $('waadd').onclick=()=>{const v=$('watext').value.trim();if(!v)return;addLayer({t:'w',v:v.slice(0,120),st:$('wastyle').value,font:S.tx.font!=='Arial'?S.tx.font:'Arial Black'});$('watext').value='';openLayerEditor()};
  $('watext').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('waadd').click()}};
  $('stkclear').onclick=()=>{S.stk=[];Object.keys(S.off||{}).forEach(k=>{if(k.startsWith('stk'))delete S.off[k]});SEL=null;render();lyUI()}}
@@ -1773,6 +1893,22 @@ function setTheme(t,quiet){S.theme=t;document.body.classList.toggle('th-classic'
  if(S.layout!=='v1'){document.body.classList.add('v2');go('post')}else{rail.remove();app.remove();$('tabs').classList.remove('v2hide');
   // put moved parts back for v1
   const mb=document.querySelector('#mainwin .window-body'),tabs=$('tabs');tabs.before(sc,$('tip'),$('cultbtn'),document.querySelector('.actbar'));tabs.after(tp)}}
+
+// Glitchy mascot: blinks, talks when a tip shows, reacts to what you do, falls asleep when you leave
+{const el=$('glitchy');let st={pose:'idle',mood:'happy',talk:false},back=0,talkT=0,last=Date.now();
+ const draw=()=>{el.innerHTML=Glitchy.glitchySVG({...st,id:'gm',shadow:false})};
+ const react=(pose,mood,ms=1600)=>{st.pose=pose;st.mood=mood;draw();clearTimeout(back);back=setTimeout(()=>{st.pose='idle';st.mood='happy';draw()},ms)};window.__glReact=react;
+ const talk=ms=>{clearInterval(talkT);const end=Date.now()+ms;talkT=setInterval(()=>{st.talk=Date.now()<end?!st.talk:false;draw();if(Date.now()>=end)clearInterval(talkT)},130)};
+ setInterval(()=>{if(RM||st.talk||!['happy','neutral'].includes(st.mood))return;const m=st.mood;st.mood='blink';draw();setTimeout(()=>{if(st.mood==='blink'){st.mood=m;draw()}},140)},3200);
+ new MutationObserver(()=>talk(1500)).observe($('mtext'),{childList:true,characterData:true,subtree:true});
+ document.addEventListener('click',e=>{last=Date.now();const b=e.target.closest('button,a');if(!b||b.closest('#mascot'))return;const id=b.id,tl=b.dataset&&b.dataset.tool;
+  if(id==='gen'||id==='cultbtn'||id==='v2logo')react(rnd(['cheer','jump']),rnd(['shocked','happy','love']),1500);else if(id==='dl'||id==='picdl'||id==='ubxdl')react('thumbs','money',2000);else if(id==='alien')react('point','cool');else if(id==='holy')react('cheer','love');else if(id==='artm')react('think','dizzy');else if(id==='back')react('think','neutral',1000);else if(tl)react('point','happy',1200)},true);
+ addEventListener('pointermove',()=>{if(st.mood==='sleepy'){st.mood='happy';st.pose='wave';draw();react('wave','happy',900)}last=Date.now()},{passive:true});
+ setInterval(()=>{if(Date.now()-last>45000&&st.mood!=='sleepy'){st.pose='idle';st.mood='sleepy';draw()}},5000);
+ addEventListener('error',()=>react('idle','error',2500));
+ el.onmouseenter=()=>{if(st.pose==='idle')react('wave','happy',1100)};
+ el.onclick=()=>{react(rnd(['wave','cheer','thumbs','point','jump','think']),rnd(['happy','love','cool','money','wink','shocked','dizzy']),1800);tip()};
+ draw();setTimeout(()=>{$('mtext').textContent="hi, I'm Glitchy 👾 click me for tips";$('mascot').classList.add('on')},2500)}
 }
 </script>
 </body>
